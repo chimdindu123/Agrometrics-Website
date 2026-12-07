@@ -1,0 +1,8 @@
+{
+  "name": "agrometrics-figma-beginner",
+  "version": "1.0.0",
+  "description": "Beginner-friendly Agrometrics website with Node.js authentication backend",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "9c59d276-83fe-450f-aa4a-5d137ac298e9",
+    "name": "Orji Stella",
+    "email": "chimdinduakpom1@gmail.com",
+    "passwordSalt": "bf87aff47af998e32cb7ef1f3ba4eff8",
+    "passwordHash": "791ebebbb3032cef97983a24a0ae4f6c367544669f55f124e7017c37740258de9c604716f0707ddff930cb5c5e70c67381903e0bf243ebab3e5498d04dcf9fa9",
+    "farmType": "Smallholder",
+    "location": "",
+    "verified": true,
+    "createdAt": "2026-12-07T10:33:46.944Z",
+    "phone": "",
+    "farmSize": "",
+    "cropsGrown": ""
+  }
+]

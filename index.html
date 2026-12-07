@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#24451a">
+  <title>AgroMetrics — Grow with better signals</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <section class="loginPage" id="loginPage">
+    <a class="logo" href="#"><span class="brandSymbol">✿</span><span>Agro<span>Metrics</span></span></a>
+    <div class="bgPhoto" aria-hidden="true"></div>
+    <div class="loginBox">
+      <div class="stepText" id="stepText">WELCOME TO AGROMETRICS</div>
+      <h1 id="pageTitle">Grow with better signals.</h1>
+      <p class="introText" id="pageIntro">Make confident farm decisions with useful insights and simple records.</p>
+
+      <form id="signupForm" class="userForm">
+        <label>Full Name*<input id="signName" name="name" autocomplete="name" placeholder="e.g. Ngozi Eze" required minlength="2"></label>
+        <label>Email*<input id="signEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password*<input id="signPass" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required></label>
+        <label>Confirm Password*<input id="signConfirm" type="password" autocomplete="new-password" placeholder="Repeat your password" minlength="8" required></label>
+        <button class="btn mainBtn fullWidth" type="submit">Sign up <span>→</span></button>
+        <div class="orLine"><span></span>or<span></span></div><div class="socialBtns"><button type="button" class="socialBtn" data-provider="Google"><b class="googleMark">G</b> Continue with Google</button><button type="button" class="socialBtn" data-provider="Apple"><b>●</b> Continue with Apple</button></div><p class="formSwitch">Already have an account? <button type="button" class="textBtn" data-auth="login">Sign in</button></p>
+      </form>
+
+      <form id="loginForm" class="userForm hide">
+        <label>Email*<input id="logEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password*<input id="logPass" type="password" autocomplete="current-password" placeholder="Your password" required></label>
+        <div class="formRow between"><label class="checkLabel"><input type="checkbox" id="rememberMe"> Remember me</label><button type="button" class="textBtn" data-auth="forgot">Forgot password?</button></div>
+        <button class="btn mainBtn fullWidth" type="submit">Login <span>→</span></button>
+        <div class="orLine"><span></span>or<span></span></div><div class="socialBtns"><button type="button" class="socialBtn" data-provider="Google"><b class="googleMark">G</b> Continue with Google</button><button type="button" class="socialBtn" data-provider="Apple"><b>●</b> Continue with Apple</button></div><p class="formSwitch">New to AgroMetrics? <button type="button" class="textBtn" data-auth="signup">Create an account</button></p>
+      </form>
+
+      <form id="verifyForm" class="userForm hide">
+        <div class="mailPic">✉</div>
+        <p class="verifyText">We have sent code to <strong id="codeEmail">your email</strong>. In this local demo, the code appears below and in your server terminal.</p>
+        <label>Verification code*<div class="codeBoxes" aria-label="Enter your six digit verification code"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 1"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 2"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 3"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 4"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 5"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 6"></div><input id="codeValue" type="hidden"></label>
+        <div id="testCode" class="testCode hide"></div>
+        <button class="btn mainBtn fullWidth" type="submit">Verify email <span>→</span></button>
+        <p class="formSwitch"><button type="button" class="textBtn" data-auth="signup">Back to sign up</button></p>
+      </form>
+
+      <form id="forgotForm" class="userForm hide">
+        <label>Email*<input id="forgotMail" type="email" placeholder="Email" required></label>
+        <button class="btn mainBtn fullWidth" type="submit">Send link</button>
+        <p class="formSwitch"><button type="button" class="textBtn" id="mailHelp">Forgot your email?</button></p>
+        <p class="formSwitch">Remember your password? <button type="button" class="textBtn" data-auth="login">Sign in</button></p>
+      </form>
+
+      <form id="resetForm" class="userForm hide">
+        <label>Reset code*<input id="newCode" inputmode="numeric" maxlength="6" placeholder="000000" required></label>
+        <label>Password*<input id="newPass" type="password" minlength="6" placeholder="At least 6 characters" required></label><label>Confirm Password*<input id="confirmPass" type="password" minlength="6" placeholder="Confirm new password" required></label>
+        <button class="btn mainBtn fullWidth" type="submit">Confirm <span>→</span></button>
+      </form>
+      <p class="messageBox" id="messageText" role="status"></p>
+      <p class="legalText">By continuing, you agree to use AgroMetrics responsibly and keep your account details safe.</p>
+    </div>
+    <div class="formFooter">AGROMETRICS · BETTER FARM DECISIONS</div>
+  </section>
+
+  
+  <div class="app hide" id="app">
+    <aside class="sideMenu" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard"><span class="brandSymbol">✿</span><span>Agro<span>Metrics</span></span></a>
+      <button class="navLink active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+      <button class="navLink" data-page="marketplace"><span>▦</span> Marketplace</button>
+      <button class="navLink" data-page="farm"><span>♧</span> My Farm</button>
+      <div class="sideBottom">
+        <div class="sideUser"><span class="avatar" id="sidePic">NE</span><div><b id="farmerName">Farmer</b><small id="farmerType">Smallholder farmer</small></div></div>
+        <button class="navLink signout" id="signOut"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="mainArea">
+      <header class="topBar">
+        <button class="iconBtn menuBtn" id="menuBtn" aria-label="Open navigation">☰</button>
+        <div class="searchBox"><span>⌕</span><input id="searchAll" placeholder="Search crops, insights..." aria-label="Search"></div>
+        <div class="topRight"><span class="topDate">Historical insights · 2018–2023</span><button class="iconBtn" id="noticeBtn" aria-label="Notifications">♧</button><button class="avatar avatarBtn" id="userShortcut">NE</button></div>
+      </header>
+
+      <div class="phoneGreeting"><span class="brandSymbol">✿</span> AgroMetrics</div>
+      <section class="page active" id="dashboardPage">
+        <div class="pageTitleRow">
+          <div><p class="smallTitle">DASHBOARD</p><h1>Welcome back, <span id="helloName">Farmer</span></h1><p class="muted">4,900 records · 50 farms · 18 crops · 32 LGAs · 2018–2023</p></div>
+          <div class="titleButtons"><span class="periodChip">2018–2023 <span>⌄</span></span></div>
+        </div>
+        <div class="statsGrid dashStats" id="statsGrid">
+          <article class="statCard"><div class="statTop"><span>Total revenue</span><span class="statIcon gold">↗</span></div><strong>₦173.74bn</strong><small>+8.4%</small></article>
+          <article class="statCard"><div class="statTop"><span>Total profit</span><span class="statIcon green">↗</span></div><strong>₦152.46bn</strong><small>+7.9%</small></article>
+          <article class="statCard"><div class="statTop"><span>Profit margin</span><span class="statIcon lightGreen">◉</span></div><strong>87.75%</strong><small>Strong</small></article>
+          <article class="statCard"><div class="statTop"><span>Yield achieved</span><span class="statIcon green">♧</span></div><strong>84.87%</strong><small>15.1% gap</small></article>
+          <article class="statCard"><div class="statTop"><span>Total loss</span><span class="statIcon brown">⌁</span></div><strong>64.13K <small>tons</small></strong><small>Watch</small></article>
+        </div>
+        <article class="opportunityBox"><div><span class="smallTitle light">TOP OPPORTUNITY</span><h2>Three crops drive <em>38%</em><br>of platform revenue.</h2><p>Pepper, Onion and Yam bring in ₦66.61bn of ₦173.74bn.</p><button class="btn greenBtn" data-page="crops">Explore top crops <span>→</span></button></div></article>
+
+        <div class="dashGrid">
+          <article class="panel cropTable"><div class="panelTitle"><div><p class="smallTitle">CROP PERFORMANCE</p><h2>Top crops</h2></div><button class="smallSelect" data-page="marketplace">View market ↗</button></div><div class="tableWrap"><table class="statsTable"><thead><tr><th>Crop</th><th>Revenue</th><th>Margin</th><th>Yield</th></tr></thead><tbody><tr><td><i class="tableDot pepperDot"></i>Pepper</td><td>₦24.25bn</td><td>93.95%</td><td>84.81%</td></tr><tr><td><i class="tableDot onionDot"></i>Onion</td><td>₦24.01bn</td><td>94.19%</td><td>78.39%</td></tr><tr><td><i class="tableDot yamDot"></i>Yam</td><td>₦18.45bn</td><td>92.18%</td><td>83.58%</td></tr><tr><td><i class="tableDot tomatoDot"></i>Tomato</td><td>Featured crop</td><td>—</td><td>—</td></tr></tbody></table></div></article>
+        <div class="panel revenuePanel"><div class="panelTitle"><div><p class="smallTitle">REVENUE SHARE</p><h2>Who earns what</h2></div></div><div class="shareContent"><div class="revenueDonut"><div><strong>₦173.74bn</strong><small>Total revenue</small></div></div><div class="shareLegend"><p><i class="shareDot commercial"></i>Commercial <b>88.18%</b></p><p><i class="shareDot cooperative"></i>Cooperative <b>4.53%</b></p><p><i class="shareDot contract"></i>Contract farm <b>4.39%</b></p><p><i class="shareDot smallholder"></i>Smallholder <b>2.89%</b></p></div></div><p class="shareNote">28 of 50 farms are smallholders, but they earn only 2.89% of revenue.</p></div>
+        </div>
+
+        <div class="dashGrid lowerGrid">
+          <article class="panel cropStats">
+            <div class="panelTitle"><div><h2>Yield performance</h2><p class="muted">Actual production compared with expected</p></div><span class="softTag">84.9% achieved</span></div>
+            <div class="yieldMeter"><div class="yieldFill"></div></div>
+            <div class="yieldLabels"><span>Actual <b>1.23M tons</b></span><span>Expected <b>1.44M tons</b></span></div>
+            <div class="yieldNote"><span class="noticeMark">!</span><div><b>15.1% yield gap</b><p>Production was below expected output in the historical data.</p></div></div>
+          </article>
+          <article class="panel coveragePanel">
+            <div class="panelTitle"><div><h2>Data coverage</h2><p class="muted">Records used in the analysis</p></div><span class="coverageIcon">▤</span></div>
+            <div class="coverageNumber">4,900 <small>unique records</small></div>
+            <div class="coverageGrid"><div><b>50</b><span>Farms</span></div><div><b>18</b><span>Crops</span></div><div><b>32</b><span>LGAs</span></div><div><b>6</b><span>Regions</span></div></div>
+          </article>
+        </div>
+        <div class="seasonPulse panel dashSeason"><div><p class="smallTitle">SEASON PULSE</p><h2>Three moments to watch</h2><p class="muted">Peaks in March, July and October. May and November are quieter.</p></div><div class="seasonBars"><span style="height:38%">Jan</span><span style="height:42%">Feb</span><span class="peak" style="height:88%">Mar</span><span style="height:54%">Apr</span><span class="quiet" style="height:22%">May</span><span style="height:48%">Jun</span><span class="peak" style="height:100%">Jul</span><span style="height:66%">Aug</span><span style="height:48%">Sep</span><span class="peak" style="height:91%">Oct</span><span class="quiet" style="height:20%">Nov</span><span style="height:45%">Dec</span></div></div>
+        <div class="panel recommendStrip"><div class="recommendIcon">✦</div><div><b>Three crops contribute around 38% of reported revenue</b><p>Pepper, Onion and Yam lead the revenue summary. Explore their performance and related recommendations.</p></div><button class="btn secondBtn" data-page="insights">See insights <span>→</span></button></div>
+      </section>
+
+      <section class="page" id="cropsPage">
+        <div class="pageTitleRow"><div><p class="smallTitle">CROP BOARD</p><h1>Find strength in numbers</h1><p class="muted">Explore crop revenue and yield-gap highlights from the analysis.</p></div><button class="btn mainBtn" data-page="insights">View insights <span>→</span></button></div>
+        <div class="cropHero"><div><span class="smallTitle light">CROP REVENUE HIGHLIGHTS</span><h2>Know what the numbers are saying.</h2><p>Compare leading crops and explore the historical data.</p></div><img src="assets/vegetables.png" alt="Fresh vegetables harvested for market"></div>
+        <div class="filterRow"><div class="filterTabs" id="cropFilters"><button class="filterBtn active" data-filter="all">All crops</button><button class="filterBtn" data-filter="revenue">Revenue leaders</button><button class="filterBtn" data-filter="gap">Yield gap</button></div><label class="cropFind"><span>⌕</span><input id="cropFind" placeholder="Search crop name"></label></div>
+        <div class="cropCards" id="cropCards">
+          <article class="cropTile" data-name="pepper" data-type="revenue"><div class="cropPic pepperImage"><span>PEPPER</span></div><div class="cropInfo"><div><small>TOP REVENUE</small><h3>Pepper</h3></div><strong>₦24.15B</strong></div><div class="cropProgress"><span style="width:100%"></span></div><p class="cropGap">Reported yield gap <b>Not stated</b></p></article>
+          <article class="cropTile" data-name="onion" data-type="revenue gap"><div class="cropPic onionImage"><span>ONION</span></div><div class="cropInfo"><div><small>TOP REVENUE</small><h3>Onion</h3></div><strong>₦24.01B</strong></div><div class="cropProgress"><span style="width:99%"></span></div><p class="cropGap">Reported yield gap <b>21.6%</b></p></article>
+          <article class="cropTile" data-name="yam" data-type="revenue"><div class="cropPic yamImage"><span>YAM</span></div><div class="cropInfo"><div><small>TOP REVENUE</small><h3>Yam</h3></div><strong>₦18.47B</strong></div><div class="cropProgress"><span style="width:76%"></span></div><p class="cropGap">Reported yield gap <b>16.4%</b></p></article>
+          <article class="cropTile" data-name="plantain" data-type="gap"><div class="cropPic plantainImage"><span>PLANTAIN</span></div><div class="cropInfo"><div><small>LOWEST GAP</small><h3>Plantain</h3></div><strong>5.2% gap</strong></div><div class="cropProgress"><span style="width:35%"></span></div><p class="cropGap">Lowest reported gap <b>5.2%</b></p></article>
+          <article class="cropTile" data-name="maize" data-type="revenue gap"><div class="cropPic maizeImage"><span>MAIZE</span></div><div class="cropInfo"><div><small>REVENUE + YIELD GAP</small><h3>Maize</h3></div><strong>₦2.68B</strong></div><div class="cropProgress"><span style="width:22%"></span></div><p class="cropGap">Reported yield gap <b>18.9%</b></p></article>
+          <article class="cropTile" data-name="banana" data-type="gap"><div class="cropPic bananaImage"><span>BANANA</span></div><div class="cropInfo"><div><small>YIELD GAP</small><h3>Banana</h3></div><strong>16.9% gap</strong></div><div class="cropProgress"><span style="width:66%"></span></div><p class="cropGap">Reported yield gap <b>16.9%</b></p></article>
+          <article class="cropTile" data-name="groundnut" data-type="gap"><div class="cropPic groundnutImage"><span>GROUNDNUT</span></div><div class="cropInfo"><div><small>YIELD GAP</small><h3>Groundnut</h3></div><strong>9.5% gap</strong></div><div class="cropProgress"><span style="width:42%"></span></div><p class="cropGap">Reported yield gap <b>9.5%</b></p></article>
+          <article class="cropTile" data-name="sorghum" data-type="revenue"><div class="cropPic sorghumImage"><span>SORGHUM</span></div><div class="cropInfo"><div><small>REVENUE HIGHLIGHT</small><h3>Sorghum</h3></div><strong>₦1.59B</strong></div><div class="cropProgress"><span style="width:18%"></span></div><p class="cropGap">Revenue value from report</p></article>
+          <article class="cropTile" data-name="millet" data-type="revenue"><div class="cropPic milletImage"><span>MILLET</span></div><div class="cropInfo"><div><small>REVENUE HIGHLIGHT</small><h3>Millet</h3></div><strong>₦1.44B</strong></div><div class="cropProgress"><span style="width:15%"></span></div><p class="cropGap">Revenue value from report</p></article>
+        </div>
+        <p class="smallNote">The crop cards show selected reported values, not live market prices. Some crops in the full dataset do not have a value displayed on this board.</p>
+        <div class="panel lotPanel"><div><p class="smallTitle">SELL TOGETHER</p><h2>Pooled lots and buyer requests</h2><p class="muted">This part of the design is a marketplace concept. It is not connected to real buyers or listings yet.</p></div><div class="lotCards"><div class="smallLot"><span>YAM</span><b>Yam pooled lot</b><small>Example cooperative listing</small></div><div class="smallLot"><span>PEPPER</span><b>Pepper pooled lot</b><small>Example cooperative listing</small></div><div class="smallLot buyerLot"><span>↗</span><b>Buyer requests</b><small>Find a suitable match</small></div></div></div>
+      </section>
+
+      <section class="page" id="marketplacePage">
+        <div class="pageTitleRow"><div><p class="smallTitle">THE MARKET</p><h1>Find strength in numbers</h1><p class="muted">See what’s moving, join pooled lots and respond to buyer demand.</p></div><button class="btn mainBtn" id="marketAdd">List a harvest <span>→</span></button></div>
+        <div class="seasonPulse panel"><div><p class="smallTitle">SEASON PULSE</p><h2>Three moments to watch</h2><p class="muted">Peaks in March, July and October. May and November are quieter.</p></div><div class="seasonBars"><span style="height:38%">Jan</span><span style="height:42%">Feb</span><span class="peak" style="height:88%">Mar</span><span style="height:54%">Apr</span><span class="quiet" style="height:22%">May</span><span style="height:48%">Jun</span><span class="peak" style="height:100%">Jul</span><span style="height:66%">Aug</span><span style="height:48%">Sep</span><span class="peak" style="height:91%">Oct</span><span class="quiet" style="height:20%">Nov</span><span style="height:45%">Dec</span></div></div>
+        <div class="sectionTitle"><div><p class="smallTitle">MARKET SHARE BY REVENUE</p><h2>The crop board</h2></div></div>
+        <div class="marketCrops"><article class="marketCrop pepperMarket"><small>Top crop</small><h3>Pepper</h3><b>₦24.15bn</b></article><article class="marketCrop onionMarket"><small>Top crop</small><h3>Onion</h3><b>₦24.01bn</b></article><article class="marketCrop yamMarket"><small>Top crop</small><h3>Yam</h3><b>₦18.45bn</b></article><article class="marketCrop maizeMarket"><small>Market crop</small><h3>Maize</h3><b>₦18.92bn</b></article><article class="marketCrop tomatoMarket"><small>Market crop</small><h3>Tomato</h3><b>Featured crop</b></article><article class="marketCrop milletMarket"><small>Discover</small><h3>Millet</h3><b>₦1.44bn</b></article></div>
+        <div class="marketSearchRow"><input id="lotFind" placeholder="Search pooled lots..."><select id="lotCrop"><option value="all">All crops</option><option>Pepper</option><option>Onion</option><option>Yam</option></select><select id="lotPlace"><option value="all">All locations</option><option>Nsukka LGA</option><option>Udi LGA</option><option>Enugu North LGA</option></select><select id="lotType"><option value="all">All farm types</option><option>Smallholder</option><option>Cooperative</option></select></div>
+        <div class="marketBottom"><div><div class="sectionTitle"><div><p class="smallTitle">SELL TOGETHER</p><h2>Pooled lots</h2></div><small class="muted">Cooperatives earn ₦7.88bn, more than smallholders at ₦5.03bn.</small></div><div class="lotCards" id="pooledLots"><article class="smallLot" data-crop="Pepper" data-location="Nsukka LGA" data-farm-type="Smallholder"><span>PEPPER</span><b>Pepper pooled lot</b><small>Nsukka LGA · 00 kg · 0 farmers</small><button class="btn secondBtn joinLot" data-lot="Pepper">Join lot</button></article><article class="smallLot" data-crop="Onion" data-location="Udi LGA" data-farm-type="Smallholder"><span>ONION</span><b>Onion pooled lot</b><small>Udi LGA · 00 kg · 0 farmers</small><button class="btn secondBtn joinLot" data-lot="Onion">Join lot</button></article><article class="smallLot" data-crop="Yam" data-location="Enugu North LGA" data-farm-type="Smallholder"><span>YAM</span><b>Yam pooled lot</b><small>Enugu North LGA · 00 kg · 0 farmers</small><button class="btn secondBtn joinLot" data-lot="Yam">Join lot</button></article></div></div><aside class="panel buyerPanel"><p class="smallTitle">LIVE DEMAND</p><h2>Buyer requests</h2><div class="buyerEmpty">↗</div><b>No requests yet</b><p class="muted">New buyer demand will appear here with crop, quantity and needed-by date.</p></aside></div>
+      </section>
+      <section class="page" id="farmPage">
+        <div class="pageTitleRow"><div><p class="smallTitle">MY FARM</p><h1>Grow with better signals</h1><p class="muted">Track your harvest, understand losses and plan around the season.</p></div><button class="btn mainBtn" id="farmAddHarvest">Add harvest <span>→</span></button></div>
+        <div class="farmEmpty"><div class="farmIcon">♧</div><div><p class="smallTitle">YOUR HARVEST</p><h2 id="harvestTitle">Add your first harvest</h2><p id="harvestText">You have not added a harvest yet. Start tracking yield and find farmers to sell with.</p></div><button class="btn brownBtn" id="firstHarvest">Add your first harvest</button></div>
+        <div class="farmTabs"><button class="active" data-farm-tab="yield">Yield tracker</button><button data-farm-tab="health">Farm health</button><button data-farm-tab="calendar">Seasonal calendar</button><button data-farm-tab="coops">My cooperatives</button></div>
+        <div class="farmContent" id="farmTabContent"><div class="benchPanel"><div><p class="smallTitle">BENCHMARKS</p><h2>Know what good looks like</h2></div><div><small>Platform average gap</small><strong>15.1%</strong></div><div><small>Widest gap</small><strong>Onion - 21.6%</strong></div><div><small>Best result</small><strong>Plantain - 5.2%</strong></div></div><div class="farmNote"><div class="farmIcon">◉</div><div><h3>No single cause dominates</h3><p>Poor soil, disease, labour shortage, storage loss and pest attack each appear in 330–352 records.</p></div></div><div class="panel accountHarvest"><div class="panelTitle"><div><h2>My harvest records</h2><p class="muted">Harvests you save will appear here.</p></div><button class="btn secondBtn" id="recordHarvest">＋ Add harvest</button></div><div id="farmHarvestList" class="harvestList"><p class="muted">Sign in to view your saved records.</p></div></div></div>
+      </section>
+      <section class="page" id="insightsPage">
+        <div class="pageTitleRow"><div><p class="smallTitle">AGRICULTURAL INSIGHTS</p><h1>Grow with better signals</h1><p class="muted">Use historical patterns to ask better questions and plan ahead.</p></div><span class="periodChip">Analysis period · 2018–2023</span></div>
+        <div class="insightBox"><div><span class="smallTitle light">INSIGHT SUMMARY</span><h2>Turn farm data into next steps.</h2><p>These recommendations are based on the supplied historical report, not real-time farm monitoring.</p></div><span class="bannerLeaf">✿</span></div>
+        <div class="insightGrid"><article class="insightText"><small>YIELD GAP</small><strong>15.1%</strong><p>Expected production compared with actual.</p></article><article class="insightText"><small>DIRECT LOSS</small><strong>64,520 t</strong><p>Reported direct quantity lost.</p></article><article class="insightText"><small>REVENUE LEADERS</small><strong>Pepper · Onion · Yam</strong><p>Top three by reported revenue.</p></article><article class="insightText"><small>FARM TYPE GAP</small><strong>88.1% / 2.8%</strong><p>Commercial vs smallholder revenue share.</p></article></div>
+        <div class="sectionTitle"><div><h2>Recommendations</h2><p class="muted">Practical topics to review with your farm team</p></div><span class="softTag">Report-based</span></div>
+        <div class="recommendList">
+          <article class="recommendCard"><span class="recNumber">01</span><div><span class="recTag">YIELD IMPROVEMENT</span><h3>Review the yield gap crop by crop</h3><p>Compare actual and expected yield for each crop and investigate input, soil, labour and weather conditions before deciding on an intervention.</p><div class="recMeta"><span>↗ Yield tracking</span><span>Data-based review</span></div></div><span class="recArrow">↗</span></article>
+          <article class="recommendCard"><span class="recNumber">02</span><div><span class="recTag goldTag">POST-HARVEST</span><h3>Plan storage and transport earlier</h3><p>The report records 64,520 tons of direct losses. Review handling, storage capacity, collection timing and transport arrangements around harvest.</p><div class="recMeta"><span>↗ Loss prevention</span><span>Harvest planning</span></div></div><span class="recArrow">↗</span></article>
+          <article class="recommendCard"><span class="recNumber">03</span><div><span class="recTag greenTag">CROP REVENUE</span><h3>Study high-revenue crop opportunities</h3><p>Pepper, Onion and Yam lead reported revenue. Compare costs, yield gaps and local demand before changing crop choices.</p><div class="recMeta"><span>↗ Revenue review</span><span>Crop comparison</span></div></div><span class="recArrow">↗</span></article>
+          <article class="recommendCard"><span class="recNumber">04</span><div><span class="recTag brownTag">DATA QUALITY</span><h3>Keep farm records consistent</h3><p>Record crop, location, dates, quantity and loss details in a consistent format to make future comparisons more reliable.</p><div class="recMeta"><span>↗ Record keeping</span><span>Data quality</span></div></div><span class="recArrow">↗</span></article>
+          <article class="recommendCard"><span class="recNumber">05</span><div><span class="recTag">SMALLHOLDER SUPPORT</span><h3>Make the platform easier for smallholder farmers</h3><p>The report says smallholders are 56% of farms but account for 2.8% of revenue, while commercial farms account for 88.1%. A simpler low-data mobile flow and group selling tools can help address this gap.</p><div class="recMeta"><span>↗ Mobile-first design</span><span>Group selling</span></div></div><span class="recArrow">↗</span></article>
+        </div>
+        <div class="noticePanel"><span class="noticeMark">i</span><p><b>Interpretation note:</b> These are planning prompts from a historical dataset. They do not identify the cause of a particular farmer’s yield or loss.</p></div>
+      </section>
+
+      <section class="page" id="accountPage">
+        <div class="pageTitleRow"><div><p class="smallTitle">ACCOUNT</p><h1>Your account</h1><p class="muted">Keep your profile information up to date.</p></div></div>
+        <div class="accountInfo panel"><span class="accountAvatar" id="userPic">NE</span><div><h2 id="userName">Farmer Name</h2><p id="userEmail" class="muted">email@example.com</p><span class="verifiedPill">✓ Account verified</span></div><button class="btn outlineBtn" id="editProfile">Edit profile</button></div>
+        <div class="accountCols">
+          <form class="panel profileForm" id="profileForm"><div class="panelTitle"><div><h2>Personal information</h2><p class="muted">Update your farm profile</p></div></div><label>Name<input id="myName" required minlength="2"></label><label>Phone number<input id="myPhone" type="tel" placeholder="Not added"></label><label>LGA<input id="myPlace" placeholder="Select your LGA"></label><label>Farm type<select id="myFarmType"><option>Smallholder</option><option>Commercial</option><option>Cooperative</option><option>Contract farmer</option></select></label><label>Farm size<input id="myFarmSize" placeholder="e.g. 2 hectares"></label><label>Crops grown<select id="myCrops" multiple size="3"><option>Pepper</option><option>Onion</option><option>Yam</option><option>Maize</option><option>Tomato</option><option>Plantain</option><option>Millet</option><option>Groundnut</option><option>Sorghum</option></select></label><label class="emailField">Email<input id="myEmail" type="email" disabled></label><button class="btn mainBtn" type="submit">Save changes <span>→</span></button><p class="formStatus" id="myStatus"></p></form>
+          <div class="panel accountPrefs"><div class="panelTitle"><div><h2>Preferences</h2><p class="muted">Basic account settings</p></div></div><label class="settingRow"><span><b>Language</b><small>English</small></span><select id="myLanguage" aria-label="Language"><option>English</option><option>Igbo</option><option>Yoruba</option><option>Hausa</option></select></label><label class="settingRow"><span><b>Notifications</b><small>Past alerts, seasonal reminders, offers</small></span><input type="checkbox" id="myNotifications" checked></label><label class="settingRow"><span><b>Data saver</b><small>Reduce image and chart data</small></span><input type="checkbox" id="saveData"></label><button class="settingRow settingBtn" id="helpButton"><span><b>How AgroMetrics works</b><small>Learn about the dashboard</small></span><span>→</span></button><button class="settingRow settingBtn" id="contactButton"><span><b>Contact support</b><small>Support contact can be added later</small></span><span>→</span></button><button class="settingRow settingBtn dangerRow" id="logoutAccount"><span><b>Sign out</b><small>End this session on this browser</small></span><span>↪</span></button></div>
+        </div>
+        <div class="panel accountHarvest"><div class="panelTitle"><div><h2>Your harvest records</h2><p class="muted">Saved to the project backend for this account</p></div><button class="btn secondBtn" id="addHarvest">＋ Add harvest</button></div><div id="harvestList" class="harvestList"><p class="muted">Loading your harvests...</p></div></div>
+      </section>
+    </main>
+    <nav class="phoneNav"><button class="active" data-page="dashboard"><span>⌂</span>Home</button><button data-page="marketplace"><span>▦</span>Market</button><button data-page="farm"><span>♧</span>My Farm</button><button data-page="account"><span>◉</span>Profile</button></nav>
+  </div>
+
+  <div class="modalBg" id="harvestBox">
+    <div class="modalBox"><button class="closeModal" id="closeHarvestBox" aria-label="Close">×</button><p class="smallTitle">FARM RECORD</p><h2>Add a harvest</h2><p class="muted">Save a harvest entry to your account.</p><form id="harvestForm" class="harvestForm"><label>Crop<select id="cropName" required><option value="">Choose crop</option><option>Pepper</option><option>Onion</option><option>Yam</option><option>Maize</option><option>Millet</option><option>Sorghum</option><option>Plantain</option><option>Groundnut</option><option>Banana</option></select></label><label>Quantity (tons)<input id="cropAmount" type="number" min="0.01" step="0.01" required placeholder="e.g. 2.5"></label><label>Harvest date<input id="cropDate" type="date" required></label><label>Location / LGA<input id="cropPlace" placeholder="Enter LGA"></label><button class="btn mainBtn fullWidth" type="submit">Save harvest <span>→</span></button><p class="formStatus" id="cropStatus"></p></form></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
