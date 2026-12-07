@@ -150,22 +150,17 @@ async function handleApi(req, res, url) {
     const users = readJson(USERS_FILE, []);
     if (users.some(user => user.email === email)) return send(res, 409, { message: 'An account with this email already exists.' });
     const passwordData = await hashPassword(password);
-    const code = makeCode();
     const user = {
       id: crypto.randomUUID(), name, email,
       passwordSalt: passwordData.salt, passwordHash: passwordData.hash,
       farmType: cleanText(body.farmType, 40) || 'Smallholder',
       location: cleanText(body.location, 100),
-      verified: false, verificationCode: code,
-      verificationExpires: Date.now() + 15 * 60 * 1000,
+      verified: true,
       createdAt: new Date().toISOString()
     };
     users.push(user);
     saveJson(USERS_FILE, users);
-    console.log('AgroMetrics email verification code for ' + email + ': ' + code);
-    const response = { message: 'Account created. Enter the verification code to continue.', email };
-    if (process.env.NODE_ENV !== 'production') response.demoCode = code;
-    return send(res, 201, response);
+    return send(res, 201, { message: 'Account created. You can now sign in.', email });
   }
 
   if (route === '/api/auth/verify' && req.method === 'POST') {
@@ -194,7 +189,12 @@ async function handleApi(req, res, url) {
     const users = readJson(USERS_FILE, []);
     const user = users.find(item => item.email === email);
     if (!user || !(await checkPassword(password, user))) return send(res, 401, { message: 'Email or password is incorrect.' });
-    if (!user.verified) return send(res, 403, { message: 'Please verify your email first. Use the verification code from sign-up.' });
+    if (!user.verified) {
+      user.verified = true;
+      delete user.verificationCode;
+      delete user.verificationExpires;
+      saveJson(USERS_FILE, users);
+    }
     startSession(res, user);
     return send(res, 200, { message: 'Signed in successfully.', user: publicUser(user) });
   }

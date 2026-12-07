@@ -182,20 +182,9 @@ document.getElementById('signupForm').addEventListener('submit', async function 
       password: password
     });
 
-    pendingEmail = result.email;
-    document.getElementById('codeEmail').textContent = pendingEmail;
-    document.getElementById('codeValue').value = '';
-    document.querySelectorAll('.codeBox').forEach(function (digit) { digit.value = ''; });
-
-    const demoCode = document.getElementById('testCode');
-    if (result.demoCode) {
-      demoCode.textContent = 'Local demo code: ' + result.demoCode;
-      demoCode.classList.remove('hide');
-    } else {
-      demoCode.classList.add('hide');
-    }
-    showAuthForm('verify');
-    showAuthMessage(result.message, false);
+    document.getElementById('logEmail').value = result.email;
+    showAuthForm('login');
+    showAuthMessage(result.message + ' Please sign in with your password.', false);
   } catch (error) {
     showAuthMessage(error.message, true);
   }
