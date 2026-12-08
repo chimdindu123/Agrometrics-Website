@@ -1,3 +1,4 @@
+
 const authScreen = document.getElementById('loginPage');
 const app = document.getElementById('app');
 const authMessage = document.getElementById('messageText');
@@ -104,6 +105,7 @@ function showApp(user) {
   showPage('dashboard');
   loadHarvests();
 }
+
 
 function showPage(pageName) {
   document.querySelectorAll('.page').forEach(function (page) {
@@ -218,11 +220,13 @@ document.getElementById('verifyForm').addEventListener('submit', async function 
   }
 });
 
+
 const rememberedEmail = localStorage.getItem('agrometricsRememberedEmail');
 if (rememberedEmail) {
   document.getElementById('logEmail').value = rememberedEmail;
   document.getElementById('rememberMe').checked = true;
 }
+
 
 document.getElementById('loginForm').addEventListener('submit', async function (event) {
   event.preventDefault();
@@ -281,11 +285,12 @@ document.getElementById('resetForm').addEventListener('submit', async function (
   }
 });
 
+
 async function signOut() {
   try {
     await apiRequest('/api/auth/logout', 'POST', {});
   } catch (error) {
-
+  
   }
   showAuth();
   showToast('You have signed out.');
@@ -379,6 +384,7 @@ document.querySelectorAll('[data-farm-tab]').forEach(function (button) {
     content.querySelector('.farmNote p').textContent = info[1];
   });
 });
+
 
 document.getElementById('profileForm').addEventListener('submit', async function (event) {
   event.preventDefault();
