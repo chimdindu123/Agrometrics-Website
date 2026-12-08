@@ -49,3 +49,99 @@
 #accountPage.page{padding-top:14px}
 #accountPage .pageTitleRow{margin-bottom:16px}
 @media(max-width:820px){#accountPage.page{padding-top:8px}#accountPage .pageTitleRow{margin-bottom:14px}}
+
+
+.logo img{display:block;width:166px;height:auto;max-width:48vw}
+.brand{padding-top:0;padding-bottom:32px}
+.brand img{display:block;width:166px;max-width:100%;height:auto}
+.phoneGreeting img{display:block;width:142px;max-width:58vw;height:auto}
+@media(max-width:820px){
+  .mainArea{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  .topBar{position:sticky;top:0;background:var(--cream);z-index:12}
+  .phoneGreeting{padding-top:15px;padding-bottom:3px}
+  .phoneGreeting img{width:136px}
+  .page{padding-top:18px}
+  .pageTitleRow{gap:12px;margin-bottom:17px}
+  .dashStats{display:flex;overflow-x:auto;overflow-y:hidden;gap:10px;padding:0 2px 8px;margin:0 -1px 16px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .dashStats::-webkit-scrollbar{display:none}
+  .dashStats .statCard{flex:0 0 68vw;width:68vw;max-width:245px;min-width:190px;scroll-snap-align:start;padding:14px 15px}
+  .dashStats .statCard>strong{font-size:clamp(20px,5.3vw,25px)}
+  .dashStats .statTop{font-size:10px}
+  .dashStats .statCard>small{font-size:9px}
+  .dashGrid,.lowerGrid{grid-template-columns:minmax(0,1fr);gap:13px}
+  .opportunityBox{background-position:62% center}
+  .seasonPulse{padding:17px}
+  .accountInfo{gap:12px}
+  .accountInfo .btn{margin-left:0}
+  .accountCols{grid-template-columns:minmax(0,1fr);gap:13px}
+  .profileForm{grid-template-columns:minmax(0,1fr)}
+  .profileForm .panelTitle,.profileForm .btn,.profileForm .formStatus,.emailField{grid-column:1}
+  .profileForm label{grid-column:1}
+  .accountPrefs{order:2}
+  .accountHarvest{margin-top:13px}
+  .marketCrops{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(112px,auto))}
+  .marketCrop{min-height:112px}
+  .marketBottom{grid-template-columns:minmax(0,1fr)}
+  .farmTabs{gap:19px;scrollbar-width:none}
+  .farmTabs::-webkit-scrollbar{display:none}
+  .benchPanel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .benchPanel>div:first-child{grid-column:1/-1}
+  .phoneNav{height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:520px){
+  .logo img{width:150px}
+  .loginPage{padding:88px 16px 30px}
+  .loginBox{width:100%;padding:23px 18px;border-radius:18px}
+  .loginBox h1{font-size:23px}
+  .introText{font-size:11px;line-height:1.5;margin-bottom:20px}
+  .userForm{gap:11px}
+  .userForm input,.userForm select{min-height:43px}
+  .mainArea{padding-left:14px;padding-right:14px}
+  .searchBox{width:calc(100% - 105px);max-width:none}
+  .topRight{gap:6px}
+  .pageTitleRow h1{font-size:25px}
+  .pageTitleRow .muted{font-size:11px}
+  .dashStats .statCard{flex-basis:70vw;max-width:235px;min-width:195px}
+  .panel{padding:15px;border-radius:13px}
+  .opportunityBox{min-height:176px;padding:17px}
+  .opportunityBox h2{font-size:22px;max-width:250px}
+  .opportunityBox p{max-width:240px;font-size:10px}
+  .seasonBars{gap:5px}
+  .seasonBars span{font-size:7px}
+  .shareContent{align-items:center}
+  .revenueDonut{width:108px;height:108px}
+  .revenueDonut>div{width:66px;height:66px}
+  .revenueDonut strong{font-size:8px}
+  .shareLegend p{font-size:8px}
+  .shareLegend b{font-size:8px}
+  .accountInfo{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;padding:15px}
+  .accountAvatar{width:48px;height:48px}
+  .accountInfo h2{font-size:17px}
+  .accountInfo .btn{grid-column:1/-1;justify-self:start;margin:0}
+  .profileForm{gap:12px}
+  .profileForm .panelTitle h2{font-size:17px}
+  .profileForm select[multiple]{min-height:96px}
+  .accountPrefs .panelTitle h2{font-size:16px}
+  .marketSearchRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .marketSearchRow input{grid-column:1/-1}
+  .marketCrops{gap:8px;grid-template-rows:repeat(3,112px)}
+  .marketCrop{padding:11px}
+  .marketCrop h3{font-size:14px}
+  .marketCrop b{font-size:9px}
+  .farmEmpty{grid-template-columns:34px minmax(0,1fr);padding:14px}
+  .farmIcon{width:34px;height:34px;font-size:19px}
+  .farmEmpty>.btn{grid-column:1/-1;justify-self:stretch}
+  .farmTabs button{padding:12px 2px}
+  .benchPanel{padding:15px;gap:12px}
+  .benchPanel strong{font-size:11px}
+  .coverageGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .phoneNav button{min-width:54px}
+}
+@media(max-width:360px){
+  .dashStats .statCard{flex-basis:76vw;min-width:185px}
+  .phoneNav button{min-width:48px;font-size:8px}
+  .phoneNav button span{font-size:17px}
+  .shareContent{gap:10px}
+  .revenueDonut{width:94px;height:94px}
+  .revenueDonut>div{width:58px;height:58px}
+}

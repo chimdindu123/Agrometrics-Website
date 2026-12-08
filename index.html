@@ -8,9 +8,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
- 
+  
   <section class="loginPage" id="loginPage">
-    <a class="logo" href="#"><span class="brandSymbol">✿</span><span>Agro<span>Metrics</span></span></a>
+    <a class="logo" href="#" aria-label="AgroMetrics"><img src="assets/agrometrics-figma-logo.png" alt="AgroMetrics"></a>
     <div class="bgPhoto" aria-hidden="true"></div>
     <div class="loginBox">
       <div class="stepText" id="stepText">WELCOME TO AGROMETRICS</div>
@@ -38,7 +38,7 @@
         <div class="mailPic">✉</div>
         <span class="demoBadge">DEMO MODE · CODE SHOWN BELOW</span>
         <p class="verifyText">Demo verification code for <strong id="codeEmail">your email</strong> will appear below.</p>
-        <label>Verification code*<div class="codeBoxes" aria-label="Enter your six digit verification code"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 1"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 2"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 3"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 4"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 5"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 6"></div><input id="codeValue" type="hidden"></label>
+        <label>Verification code*<div class="codeBoxes" aria-label="Enter your five digit verification code"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 1"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 2"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 3"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 4"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 5"></div><input id="codeValue" type="hidden"></label>
         <div id="testCode" class="testCode hide"></div>
         <button class="btn mainBtn fullWidth" type="submit">Verify email <span>→</span></button>
         <p class="formSwitch"><button type="button" class="textBtn" data-auth="signup">Back to sign up</button></p>
@@ -62,10 +62,10 @@
     <div class="formFooter">AGROMETRICS · BETTER FARM DECISIONS</div>
   </section>
 
-
+  
   <div class="app hide" id="app">
     <aside class="sideMenu" id="sidebar">
-      <a class="brand" href="#" data-page="dashboard"><span class="brandSymbol">✿</span><span>Agro<span>Metrics</span></span></a>
+      <a class="brand" href="#" data-page="dashboard" aria-label="AgroMetrics"><img src="assets/agrometrics-figma-logo.png" alt="AgroMetrics"></a>
       <button class="navLink active" data-page="dashboard"><span>⌂</span> Dashboard</button>
       <button class="navLink" data-page="marketplace"><span>▦</span> Marketplace</button>
       <button class="navLink" data-page="farm"><span>♧</span> My Farm</button>
@@ -82,7 +82,7 @@
         <div class="topRight"><span class="topDate">Historical insights · 2018–2023</span><button class="iconBtn" id="noticeBtn" aria-label="Notifications">♧</button><button class="avatar avatarBtn" id="userShortcut">NE</button></div>
       </header>
 
-      <div class="phoneGreeting"><span class="brandSymbol">✿</span> AgroMetrics</div>
+      <div class="phoneGreeting"><img src="assets/agrometrics-figma-logo.png" alt="AgroMetrics"></div>
       <section class="page active" id="dashboardPage">
         <div class="pageTitleRow">
           <div><p class="smallTitle">DASHBOARD</p><h1>Welcome back, <span id="helloName">Farmer</span></h1><p class="muted">4,900 records · 50 farms · 18 crops · 32 LGAs · 2018–2023</p></div>

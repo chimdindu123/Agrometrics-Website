@@ -1,11 +1,9 @@
-
 const authScreen = document.getElementById('loginPage');
 const app = document.getElementById('app');
 const authMessage = document.getElementById('messageText');
 let pendingEmail = '';
 let currentUser = null;
 let toastTimer;
-
 
 function showToast(message) {
   const toast = document.getElementById('toast');
@@ -16,7 +14,6 @@ function showToast(message) {
     toast.classList.remove('show');
   }, 2800);
 }
-
 
 async function apiRequest(url, method, data) {
   const options = {
@@ -34,7 +31,6 @@ async function apiRequest(url, method, data) {
   }
   return result;
 }
-
 
 function showAuthForm(formName) {
   const forms = document.querySelectorAll('.userForm');
@@ -75,7 +71,6 @@ function initials(name) {
   }).join('').substring(0, 2).toUpperCase();
 }
 
-
 function showApp(user) {
   currentUser = user;
   authScreen.classList.add('hide');
@@ -105,7 +100,6 @@ function showApp(user) {
   showPage('dashboard');
   loadHarvests();
 }
-
 
 function showPage(pageName) {
   document.querySelectorAll('.page').forEach(function (page) {
@@ -141,7 +135,6 @@ document.querySelectorAll('[data-provider]').forEach(function (button) {
   });
 });
 
-
 const codeDigits = document.querySelectorAll('.codeBox');
 codeDigits.forEach(function (digit, index) {
   digit.addEventListener('input', function () {
@@ -153,15 +146,14 @@ codeDigits.forEach(function (digit, index) {
     if (event.key === 'Backspace' && !this.value && index > 0) codeDigits[index - 1].focus();
   });
   digit.addEventListener('paste', function (event) {
-    const pasted = (event.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+    const pasted = (event.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 5);
     if (!pasted) return;
     event.preventDefault();
     codeDigits.forEach(function (box, boxIndex) { box.value = pasted[boxIndex] || ''; });
     document.getElementById('codeValue').value = pasted;
-    codeDigits[Math.min(pasted.length, 5)].focus();
+    codeDigits[Math.min(pasted.length, 4)].focus();
   });
 });
-
 
 document.getElementById('signupForm').addEventListener('submit', async function (event) {
   event.preventDefault();
@@ -201,11 +193,10 @@ document.getElementById('signupForm').addEventListener('submit', async function 
   }
 });
 
-
 document.getElementById('verifyForm').addEventListener('submit', async function (event) {
   event.preventDefault();
-  if (document.getElementById('codeValue').value.trim().length !== 6) {
-    showAuthMessage('Enter all six digits of your verification code.', true);
+  if (document.getElementById('codeValue').value.trim().length !== 5) {
+    showAuthMessage('Enter all five digits of your verification code.', true);
     return;
   }
   try {
@@ -220,13 +211,11 @@ document.getElementById('verifyForm').addEventListener('submit', async function 
   }
 });
 
-
 const rememberedEmail = localStorage.getItem('agrometricsRememberedEmail');
 if (rememberedEmail) {
   document.getElementById('logEmail').value = rememberedEmail;
   document.getElementById('rememberMe').checked = true;
 }
-
 
 document.getElementById('loginForm').addEventListener('submit', async function (event) {
   event.preventDefault();
@@ -245,7 +234,6 @@ document.getElementById('loginForm').addEventListener('submit', async function (
   }
 });
 
-
 document.getElementById('forgotForm').addEventListener('submit', async function (event) {
   event.preventDefault();
   try {
@@ -263,7 +251,6 @@ document.getElementById('forgotForm').addEventListener('submit', async function 
     showAuthMessage(error.message, true);
   }
 });
-
 
 document.getElementById('resetForm').addEventListener('submit', async function (event) {
   event.preventDefault();
@@ -285,19 +272,16 @@ document.getElementById('resetForm').addEventListener('submit', async function (
   }
 });
 
-
 async function signOut() {
   try {
     await apiRequest('/api/auth/logout', 'POST', {});
   } catch (error) {
-  
   }
   showAuth();
   showToast('You have signed out.');
 }
 document.getElementById('signOut').addEventListener('click', signOut);
 document.getElementById('logoutAccount').addEventListener('click', signOut);
-
 
 document.getElementById('menuBtn').addEventListener('click', function () {
   document.getElementById('sidebar').classList.toggle('open');
@@ -308,7 +292,6 @@ document.getElementById('userShortcut').addEventListener('click', function () {
 document.getElementById('noticeBtn').addEventListener('click', function () {
   showToast('You are all caught up.');
 });
-
 
 let activeCropFilter = 'all';
 function filterCropCards() {
@@ -345,7 +328,6 @@ document.getElementById('searchAll').addEventListener('input', function () {
     filterCropCards();
   }
 });
-
 
 function filterLots() {
   const search = document.getElementById('lotFind').value.toLowerCase().trim();
@@ -385,7 +367,6 @@ document.querySelectorAll('[data-farm-tab]').forEach(function (button) {
   });
 });
 
-
 document.getElementById('profileForm').addEventListener('submit', async function (event) {
   event.preventDefault();
   try {
@@ -422,7 +403,6 @@ document.getElementById('saveData').addEventListener('change', function () {
   showToast(this.checked ? 'Data saver enabled.' : 'Data saver disabled.');
 });
 
-
 const harvestModal = document.getElementById('harvestBox');
 function openHarvestModal() {
   harvestModal.classList.add('show');
@@ -443,7 +423,6 @@ document.getElementById('closeHarvestBox').addEventListener('click', closeHarves
 harvestModal.addEventListener('click', function (event) {
   if (event.target === harvestModal) closeHarvestModal();
 });
-
 
 document.getElementById('harvestForm').addEventListener('submit', async function (event) {
   event.preventDefault();
@@ -505,7 +484,6 @@ async function loadHarvests() {
   }
 }
 
-
 async function loadDashboardData() {
   try {
     const data = await apiRequest('/api/dashboard', 'GET');
@@ -521,7 +499,6 @@ async function loadDashboardData() {
     showToast('Dashboard summary is using the built-in historical values.');
   }
 }
-
 
 async function startWebsite() {
   try {

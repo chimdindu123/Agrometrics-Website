@@ -1,4 +1,5 @@
-
+// AgroMetrics beginner backend. Uses only Node.js built-in modules.
+// Start with: node server.js
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -102,7 +103,7 @@ function startSession(res, user) {
   setSessionCookie(res, token);
 }
 function makeCode() {
-  return String(crypto.randomInt(100000, 1000000));
+  return String(crypto.randomInt(10000, 100000));
 }
 
 const dashboardData = {
@@ -171,7 +172,7 @@ async function handleApi(req, res, url) {
     if (tooManyAttempts(req, res)) return;
     const body = await readBody(req);
     const email = cleanText(body.email, 160).toLowerCase();
-    const code = cleanText(body.code, 6);
+    const code = cleanText(body.code, 5);
     const users = readJson(USERS_FILE, []);
     const user = users.find(item => item.email === email);
     if (!user || !user.verificationCode || user.verificationCode !== code || user.verificationExpires < Date.now()) {
@@ -232,7 +233,7 @@ async function handleApi(req, res, url) {
     if (tooManyAttempts(req, res)) return;
     const body = await readBody(req);
     const email = cleanText(body.email, 160).toLowerCase();
-    const code = cleanText(body.code, 6);
+    const code = cleanText(body.code, 5);
     const password = String(body.password || '');
     if (password.length < 6) return send(res, 400, { message: 'New password must be at least 6 characters.' });
     const users = readJson(USERS_FILE, []);
