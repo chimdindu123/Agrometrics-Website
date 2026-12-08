@@ -170,7 +170,7 @@ async function handleApi(req, res, url) {
     if (tooManyAttempts(req, res)) return;
     const body = await readBody(req);
     const email = cleanText(body.email, 160).toLowerCase();
-    const code = cleanText(body.code, 5);
+    const code = cleanText(body.code, 6);
     const users = readJson(USERS_FILE, []);
     const user = users.find(item => item.email === email);
     if (!user || !user.verificationCode || user.verificationCode !== code || user.verificationExpires < Date.now()) {
@@ -231,7 +231,7 @@ async function handleApi(req, res, url) {
     if (tooManyAttempts(req, res)) return;
     const body = await readBody(req);
     const email = cleanText(body.email, 160).toLowerCase();
-    const code = cleanText(body.code, 5);
+    const code = cleanText(body.code, 6);
     const password = String(body.password || '');
     if (password.length < 6) return send(res, 400, { message: 'New password must be at least 6 characters.' });
     const users = readJson(USERS_FILE, []);
