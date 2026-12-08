@@ -418,5 +418,5 @@
     padding: 13px;
   }
 }
-/* Sign-up email field: keep the placeholder comfortably inset. */
-#signEmail{padding-left:18px;padding-right:18px}
+/* Keep email placeholder comfortably spaced after the email icon on sign-up and sign-in. */
+#signEmail,#logEmail{padding-left:44px;padding-right:18px}
