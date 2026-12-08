@@ -1,4 +1,3 @@
-// AgroMetrics front-end. This file uses simple functions and fetch() to talk to server.js.
 const authScreen = document.getElementById('loginPage');
 const app = document.getElementById('app');
 const authMessage = document.getElementById('messageText');
@@ -6,7 +5,7 @@ let pendingEmail = '';
 let currentUser = null;
 let toastTimer;
 
-// Show a small message at the bottom of the page.
+
 function showToast(message) {
   const toast = document.getElementById('toast');
   toast.textContent = message;
@@ -17,7 +16,7 @@ function showToast(message) {
   }, 2800);
 }
 
-// Send a request to our Node.js backend and read its response.
+
 async function apiRequest(url, method, data) {
   const options = {
     method: method || 'GET',
@@ -35,7 +34,7 @@ async function apiRequest(url, method, data) {
   return result;
 }
 
-// Switch between sign up, sign in, verify, forgot and reset screens.
+
 function showAuthForm(formName) {
   const forms = document.querySelectorAll('.userForm');
   forms.forEach(function (form) { form.classList.add('hide'); });
@@ -75,7 +74,7 @@ function initials(name) {
   }).join('').substring(0, 2).toUpperCase();
 }
 
-// Open the main website after the backend confirms the account session.
+
 function showApp(user) {
   currentUser = user;
   authScreen.classList.add('hide');
@@ -106,7 +105,6 @@ function showApp(user) {
   loadHarvests();
 }
 
-// Main app navigation. Every page is an individual section in index.html.
 function showPage(pageName) {
   document.querySelectorAll('.page').forEach(function (page) {
     page.classList.remove('active');
@@ -141,7 +139,7 @@ document.querySelectorAll('[data-provider]').forEach(function (button) {
   });
 });
 
-// The six visible code boxes combine into one value for the backend.
+
 const codeDigits = document.querySelectorAll('.codeBox');
 codeDigits.forEach(function (digit, index) {
   digit.addEventListener('input', function () {
@@ -162,7 +160,7 @@ codeDigits.forEach(function (digit, index) {
   });
 });
 
-// Sign up: save the account in the backend, then ask for a verification code.
+
 document.getElementById('signupForm').addEventListener('submit', async function (event) {
   event.preventDefault();
   const password = document.getElementById('signPass').value;
@@ -201,7 +199,7 @@ document.getElementById('signupForm').addEventListener('submit', async function 
   }
 });
 
-// Verify the email code and then enter the dashboard.
+
 document.getElementById('verifyForm').addEventListener('submit', async function (event) {
   event.preventDefault();
   if (document.getElementById('codeValue').value.trim().length !== 6) {
@@ -220,14 +218,12 @@ document.getElementById('verifyForm').addEventListener('submit', async function 
   }
 });
 
-// Remember-me stores only the email address, never the password.
 const rememberedEmail = localStorage.getItem('agrometricsRememberedEmail');
 if (rememberedEmail) {
   document.getElementById('logEmail').value = rememberedEmail;
   document.getElementById('rememberMe').checked = true;
 }
 
-// Sign in using the email and password stored by the backend.
 document.getElementById('loginForm').addEventListener('submit', async function (event) {
   event.preventDefault();
   const loginEmail = document.getElementById('logEmail').value.trim();
@@ -245,7 +241,7 @@ document.getElementById('loginForm').addEventListener('submit', async function (
   }
 });
 
-// Password reset code request.
+
 document.getElementById('forgotForm').addEventListener('submit', async function (event) {
   event.preventDefault();
   try {
@@ -264,7 +260,7 @@ document.getElementById('forgotForm').addEventListener('submit', async function 
   }
 });
 
-// Save the new password after the reset code is checked by the backend.
+
 document.getElementById('resetForm').addEventListener('submit', async function (event) {
   event.preventDefault();
   if (document.getElementById('newPass').value !== document.getElementById('confirmPass').value) {
@@ -285,12 +281,11 @@ document.getElementById('resetForm').addEventListener('submit', async function (
   }
 });
 
-// Sign out clears the server session cookie.
 async function signOut() {
   try {
     await apiRequest('/api/auth/logout', 'POST', {});
   } catch (error) {
-    // Even if the network fails, return to the sign-in screen.
+
   }
   showAuth();
   showToast('You have signed out.');
@@ -298,7 +293,7 @@ async function signOut() {
 document.getElementById('signOut').addEventListener('click', signOut);
 document.getElementById('logoutAccount').addEventListener('click', signOut);
 
-// Mobile menu and account shortcut.
+
 document.getElementById('menuBtn').addEventListener('click', function () {
   document.getElementById('sidebar').classList.toggle('open');
 });
@@ -309,7 +304,7 @@ document.getElementById('noticeBtn').addEventListener('click', function () {
   showToast('You are all caught up.');
 });
 
-// Crop board filters and search.
+
 let activeCropFilter = 'all';
 function filterCropCards() {
   const searchText = document.getElementById('cropFind').value.toLowerCase().trim();
@@ -346,7 +341,7 @@ document.getElementById('searchAll').addEventListener('input', function () {
   }
 });
 
-// Marketplace filters show the matching concept lots. Real buyer listings are not connected yet.
+
 function filterLots() {
   const search = document.getElementById('lotFind').value.toLowerCase().trim();
   const crop = document.getElementById('lotCrop').value;
@@ -385,7 +380,6 @@ document.querySelectorAll('[data-farm-tab]').forEach(function (button) {
   });
 });
 
-// Save account profile details to the backend.
 document.getElementById('profileForm').addEventListener('submit', async function (event) {
   event.preventDefault();
   try {
@@ -422,7 +416,7 @@ document.getElementById('saveData').addEventListener('change', function () {
   showToast(this.checked ? 'Data saver enabled.' : 'Data saver disabled.');
 });
 
-// Harvest modal.
+
 const harvestModal = document.getElementById('harvestBox');
 function openHarvestModal() {
   harvestModal.classList.add('show');
@@ -444,7 +438,7 @@ harvestModal.addEventListener('click', function (event) {
   if (event.target === harvestModal) closeHarvestModal();
 });
 
-// Add a harvest to the backend for the signed-in user.
+
 document.getElementById('harvestForm').addEventListener('submit', async function (event) {
   event.preventDefault();
   try {
@@ -505,7 +499,7 @@ async function loadHarvests() {
   }
 }
 
-// Load the historical dashboard numbers from the backend.
+
 async function loadDashboardData() {
   try {
     const data = await apiRequest('/api/dashboard', 'GET');
@@ -522,7 +516,7 @@ async function loadDashboardData() {
   }
 }
 
-// Check for an existing login session when the page first opens.
+
 async function startWebsite() {
   try {
     const result = await apiRequest('/api/auth/me', 'GET');
