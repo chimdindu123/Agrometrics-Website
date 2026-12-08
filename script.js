@@ -1,3 +1,16 @@
+document.querySelectorAll('[data-toggle-password]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    const input = document.getElementById(button.dataset.togglePassword);
+    if (!input) return;
+    const showPassword = input.type === 'password';
+    input.type = showPassword ? 'text' : 'password';
+    button.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
+    button.innerHTML = showPassword
+      ? '<svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'
+      : '<svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 4 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  });
+});
+
 const authScreen = document.getElementById('loginPage');
 const app = document.getElementById('app');
 const authMessage = document.getElementById('messageText');
@@ -87,7 +100,7 @@ function showApp(user) {
   document.getElementById('userShortcut').textContent = userInitials;
   document.getElementById('userPic').textContent = userInitials;
   document.getElementById('userName').textContent = name;
-  document.getElementById('userEmail').textContent = user.email;
+  document.getElementById('userEmail').textContent = (user.farmType || 'Smallholder') + ' Farmer - ' + (user.location || 'Enugu State');
   document.getElementById('myName').value = name;
   document.getElementById('myEmail').value = user.email;
   document.getElementById('myFarmType').value = user.farmType || 'Smallholder';

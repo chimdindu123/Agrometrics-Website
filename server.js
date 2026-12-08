@@ -1,5 +1,3 @@
-// AgroMetrics beginner backend. Uses only Node.js built-in modules.
-// Start with: node server.js
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
