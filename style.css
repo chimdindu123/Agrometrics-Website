@@ -418,3 +418,5 @@
     padding: 13px;
   }
 }
+/* Sign-up email field: keep the placeholder comfortably inset. */
+#signEmail{padding-left:18px;padding-right:18px}

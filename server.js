@@ -101,7 +101,7 @@ function startSession(res, user) {
   setSessionCookie(res, token);
 }
 function makeCode() {
-  return String(crypto.randomInt(10000, 100000));
+  return String(crypto.randomInt(100000, 1000000));
 }
 
 const dashboardData = {

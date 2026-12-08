@@ -159,12 +159,12 @@ codeDigits.forEach(function (digit, index) {
     if (event.key === 'Backspace' && !this.value && index > 0) codeDigits[index - 1].focus();
   });
   digit.addEventListener('paste', function (event) {
-    const pasted = (event.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 5);
+    const pasted = (event.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
     if (!pasted) return;
     event.preventDefault();
     codeDigits.forEach(function (box, boxIndex) { box.value = pasted[boxIndex] || ''; });
     document.getElementById('codeValue').value = pasted;
-    codeDigits[Math.min(pasted.length, 4)].focus();
+    codeDigits[Math.min(pasted.length, 5)].focus();
   });
 });
 
@@ -208,8 +208,8 @@ document.getElementById('signupForm').addEventListener('submit', async function 
 
 document.getElementById('verifyForm').addEventListener('submit', async function (event) {
   event.preventDefault();
-  if (document.getElementById('codeValue').value.trim().length !== 5) {
-    showAuthMessage('Enter all five digits of your verification code.', true);
+  if (document.getElementById('codeValue').value.trim().length !== 6) {
+    showAuthMessage('Enter all six digits of your verification code.', true);
     return;
   }
   try {
