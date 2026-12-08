@@ -164,7 +164,7 @@ async function handleApi(req, res, url) {
     saveJson(USERS_FILE, users);
     console.log('AgroMetrics email verification code for ' + email + ': ' + code);
     const response = { message: 'Account created. Enter the verification code to continue.', email };
-    if (process.env.NODE_ENV !== 'production') response.demoCode = code;
+    if (process.env.DEMO_MODE === 'true' || process.env.NODE_ENV !== 'production') response.demoCode = code;
     return send(res, 201, response);
   }
 
@@ -224,7 +224,7 @@ async function handleApi(req, res, url) {
       user.resetExpires = Date.now() + 15 * 60 * 1000;
       saveJson(USERS_FILE, users);
       console.log('AgroMetrics password reset code for ' + email + ': ' + user.resetCode);
-      if (process.env.NODE_ENV !== 'production') response.demoCode = user.resetCode;
+      if (process.env.DEMO_MODE === 'true' || process.env.NODE_ENV !== 'production') response.demoCode = user.resetCode;
     }
     return send(res, 200, response);
   }

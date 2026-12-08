@@ -189,7 +189,7 @@ document.getElementById('signupForm').addEventListener('submit', async function 
 
     const demoCode = document.getElementById('testCode');
     if (result.demoCode) {
-      demoCode.textContent = 'Local demo code: ' + result.demoCode;
+      demoCode.textContent = 'Demo verification code: ' + result.demoCode;
       demoCode.classList.remove('hide');
     } else {
       demoCode.classList.add('hide');
@@ -255,7 +255,7 @@ document.getElementById('forgotForm').addEventListener('submit', async function 
     showAuthForm('reset');
     if (result.demoCode) {
       document.getElementById('newCode').value = result.demoCode;
-      showAuthMessage(result.message + ' Local demo code: ' + result.demoCode, false);
+      showAuthMessage(result.message + ' Demo reset code: ' + result.demoCode, false);
     } else {
       showAuthMessage(result.message, false);
     }

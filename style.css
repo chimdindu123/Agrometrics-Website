@@ -41,3 +41,6 @@
 .cropTable{padding:20px}.tableWrap{overflow-x:auto}.statsTable{width:100%;border-collapse:collapse;min-width:360px}.statsTable th{font-size:8px;text-transform:uppercase;letter-spacing:.08em;color:#9ba291;text-align:left;padding:10px 7px;border-bottom:1px solid #dfe4d8}.statsTable td{font-size:10px;padding:14px 7px;border-bottom:1px solid #ecefe7;white-space:nowrap}.statsTable tr:last-child td{border-bottom:0}.statsTable td:first-child{font-weight:700}.tableDot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px}.pepperDot{background:#b77b1d}.onionDot{background:#986a37}.yamDot{background:#6c8b4b}.tomatoDot{background:#bb6c2a}.revenuePanel{margin:0}.dashSeason{margin:16px 0}.dashGrid.lower-grid{margin-bottom:16px}
 @media(max-width:820px){.statsTable th{font-size:8px}.statsTable td{font-size:9px;padding:12px 6px}.cropTable{padding:15px}}
 .dataSaver .marketCrop{background-image:linear-gradient(135deg,#35532a,#6b804c)!important}.dataSaver .cropHero img{display:none}.dataSaver .loginPage{background-image:linear-gradient(135deg,#1b3512,#324b24)}
+
+/* Demo verification label */
+.demoBadge{display:block;width:max-content;max-width:100%;margin:0 auto 8px;padding:6px 10px;border:1px solid #c5d19a;border-radius:999px;background:#e5edc7;color:#354a22;font-size:9px;font-weight:800;letter-spacing:.08em;text-align:center}
