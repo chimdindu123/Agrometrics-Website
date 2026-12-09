@@ -443,6 +443,11 @@ document.getElementById('profileForm').addEventListener('submit', async function
     });
     showApp(result.user);
     showPage('account');
+    document.getElementById('accountPage').classList.remove('editing');
+    ['myName', 'myPhone', 'myPlace', 'myFarmType', 'myFarmSize', 'myCrops'].forEach(function (id) {
+      document.getElementById(id).disabled = true;
+    });
+    document.getElementById('editProfile').textContent = 'Edit details';
     document.getElementById('myStatus').textContent = result.message;
     showToast('Profile updated.');
   } catch (error) {
@@ -450,8 +455,17 @@ document.getElementById('profileForm').addEventListener('submit', async function
   }
 });
 document.getElementById('editProfile').addEventListener('click', function () {
-  document.getElementById('myName').focus();
-  document.getElementById('myName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const page = document.getElementById('accountPage');
+  const editing = !page.classList.contains('editing');
+  page.classList.toggle('editing', editing);
+  ['myName', 'myPhone', 'myPlace', 'myFarmType', 'myFarmSize', 'myCrops'].forEach(function (id) {
+    document.getElementById(id).disabled = !editing;
+  });
+  this.textContent = editing ? 'Cancel' : 'Edit details';
+  if (editing) {
+    document.getElementById('myName').focus();
+    document.getElementById('myName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
 });
 document.getElementById('helpButton').addEventListener('click', function () {
   showPage('insights');

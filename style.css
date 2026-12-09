@@ -775,3 +775,69 @@
   .loginPage .logo img { width:126px; }
   .loginBox:has(#loginForm:not(.hide)) { transform:translateY(0); }
 }
+
+
+/* Profile screen alignment: desktop reference */
+#accountPage .accountCols{grid-template-columns:minmax(0,2.15fr) minmax(270px,.85fr);align-items:start;gap:16px}
+#accountPage .accountSide{display:flex;flex-direction:column;gap:16px;min-width:0}
+#accountPage .accountPrefs{padding:19px}
+#accountPage .supportPrefs{padding:19px}
+#accountPage .supportPrefs>.smallTitle{margin:0 0 12px}
+#accountPage .supportPrefs .settingRow{padding:12px 0}
+#accountPage .profileForm{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:14px}
+#accountPage .profileForm label{font-size:14px;gap:8px}
+#accountPage .profileForm input,#accountPage .profileForm select{min-height:40px;height:40px;padding:9px 12px;border:1px solid #e0e4df;background:#f9fafb;border-radius:9px;font-size:12px;font-weight:400}
+#accountPage .profileForm .panelTitle{margin-bottom:0}
+#accountPage .profileForm .panelTitle h2{font-size:30px;letter-spacing:-.035em}
+#accountPage .profileForm .btn,#accountPage .profileForm .formStatus,#accountPage .profileForm .panelTitle,#accountPage .profileForm .emailField{grid-column:1/-1}
+#accountPage .accountInfo{min-height:140px;padding:27px 38px;border-radius:16px;margin-bottom:18px}
+#accountPage .accountAvatar{width:82px;height:82px;font-size:28px;background:#c88d00}
+#accountPage .accountInfo h2{font-size:32px;letter-spacing:-.035em}
+#accountPage .accountInfo .muted{font-size:14px;margin:0}
+#accountPage .accountInfo .btn{margin-left:auto;background:#a3b765;color:#26371a;border:0;border-radius:13px;padding:13px 23px}
+#accountPage .profileSummaryGrid{margin-top:0}
+#accountPage .profileEditMark{color:#343b32}
+#accountPage .accountPrefs .settingRow{padding:14px 0}
+#accountPage .accountPrefs .settingLead b{font-size:13px}
+#accountPage .accountPrefs .settingLead small{font-size:9px}
+@media(max-width:820px){
+  #accountPage.page{display:none;padding-top:8px}
+  #accountPage.page.active{display:flex;flex-direction:column;gap:0}
+  #accountPage .pageTitleRow{order:0;margin:0 0 14px}
+  #accountPage .pageTitleRow h1{font-size:24px}
+  #accountPage .accountInfo{order:1;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;padding:12px 14px;min-height:0;margin-bottom:13px;background:#f8f0dc;border:0;border-radius:13px}
+  #accountPage .accountAvatar{width:48px;height:48px;font-size:16px}
+  #accountPage .accountInfo h2{font-size:15px;letter-spacing:0}
+  #accountPage .accountInfo .muted{font-size:9px;line-height:1.4}
+  #accountPage .accountInfo .btn{grid-column:3;grid-row:1;align-self:center;margin:0;padding:7px 14px;background:transparent;border:1px solid #35432a;border-radius:9px;font-size:10px}
+  #accountPage .accountCols{display:contents}
+  #accountPage .profileForm{order:2;display:flex;flex-direction:column;gap:10px;padding:15px;margin-bottom:13px;border-radius:14px}
+  #accountPage .profileForm .panelTitle{display:none}
+  #accountPage .profileForm label{font-size:13px;gap:6px}
+  #accountPage .profileForm input,#accountPage .profileForm select{height:37px;min-height:37px;font-size:11px;background:#f9fafb}
+  #accountPage .profileForm .emailField{display:none}
+  #accountPage .profileForm .btn,#accountPage .profileForm .formStatus{display:none}
+  #accountPage .profileSummaryGrid{order:3;display:grid;grid-template-columns:1fr;gap:9px;margin:0 0 13px}
+  #accountPage .profileSummary{padding:13px 15px;background:#f8f0dc;border:0;border-radius:13px;box-shadow:none}
+  #accountPage .profileSummary .smallTitle{font-size:8px;letter-spacing:.16em}
+  #accountPage .profileSummary h3{font-size:14px;margin:4px 0 0;font-weight:600}
+  #accountPage .profileSummary .summaryEmpty{display:none}
+  #accountPage .accountSide{order:4;display:flex;flex-direction:column;gap:0}
+  #accountPage .accountPrefs{padding:8px 15px;margin-bottom:13px;border-radius:14px}
+  #accountPage .accountPrefs .panelTitle{display:none}
+  #accountPage .accountPrefs .settingRow{padding:13px 0}
+  #accountPage .accountPrefs .settingLead b{font-size:13px}
+  #accountPage .accountPrefs .settingLead small{font-size:9px}
+  #accountPage .supportPrefs{padding:14px 15px;background:#f8f0dc;border:0;border-radius:14px;box-shadow:none}
+  #accountPage .supportPrefs>.smallTitle{font-size:8px;letter-spacing:.16em}
+  #accountPage .supportPrefs .settingRow{padding:10px 0}
+  #accountPage .supportPrefs .settingLead b{font-size:11px}
+  #accountPage .supportPrefs .dangerRow b{color:#b85e50}
+}
+
+#accountPage .profileForm .btn{display:none}
+#accountPage.editing .profileForm .btn{display:inline-flex}
+#accountPage .profileForm input:disabled,#accountPage .profileForm select:disabled{opacity:1;color:#9ca39b;background:#f9fafb}
+@media(max-width:820px){
+  #accountPage.editing .profileForm .btn{display:inline-flex;align-self:stretch;justify-content:center}
+}
