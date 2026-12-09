@@ -104,6 +104,12 @@ function showAuthMessage(message, isError) {
 
 function showAuth() {
   currentUser = null;
+  const accountMenu = document.getElementById('sideAccountMenu');
+  const logoutPrompt = document.getElementById('logoutConfirm');
+  if (accountMenu) accountMenu.hidden = true;
+  if (logoutPrompt) logoutPrompt.hidden = true;
+  const accountToggle = document.getElementById('sideUserToggle');
+  if (accountToggle) accountToggle.setAttribute('aria-expanded', 'false');
   app.classList.add('hide');
   authScreen.classList.remove('hide');
   showAuthForm('login');
@@ -335,16 +341,77 @@ document.getElementById('resetForm').addEventListener('submit', async function (
   }
 });
 
+function closeAccountMenu() {
+  const menu = document.getElementById('sideAccountMenu');
+  const toggle = document.getElementById('sideUserToggle');
+  menu.hidden = true;
+  toggle.setAttribute('aria-expanded', 'false');
+}
+
+function openLogoutConfirmation() {
+  closeAccountMenu();
+  document.getElementById('logoutConfirm').hidden = false;
+}
+
+function closeLogoutConfirmation() {
+  document.getElementById('logoutConfirm').hidden = true;
+}
+
 async function signOut() {
+  closeAccountMenu();
+  closeLogoutConfirmation();
   try {
     await apiRequest('/api/auth/logout', 'POST', {});
   } catch (error) {
+    // Clear the local signed-in view even if the session has already expired.
   }
   showAuth();
   showToast('You have signed out.');
 }
-document.getElementById('signOut').addEventListener('click', signOut);
-document.getElementById('logoutAccount').addEventListener('click', signOut);
+
+const sideUserToggle = document.getElementById('sideUserToggle');
+const sideAccountMenu = document.getElementById('sideAccountMenu');
+sideUserToggle.addEventListener('click', function () {
+  const willOpen = sideAccountMenu.hidden;
+  sideAccountMenu.hidden = !willOpen;
+  sideUserToggle.setAttribute('aria-expanded', String(willOpen));
+  closeLogoutConfirmation();
+});
+
+document.querySelectorAll('[data-account-action]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    const action = button.dataset.accountAction;
+    closeAccountMenu();
+    if (action === 'profile') {
+      showPage('account');
+    } else if (action === 'help') {
+      showPage('account');
+      window.setTimeout(function () {
+        const support = document.querySelector('#accountPage .supportPrefs');
+        if (support) support.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 80);
+    } else if (action === 'logout') {
+      openLogoutConfirmation();
+    }
+  });
+});
+
+document.getElementById('cancelLogout').addEventListener('click', closeLogoutConfirmation);
+document.getElementById('confirmLogout').addEventListener('click', signOut);
+document.getElementById('logoutAccount').addEventListener('click', openLogoutConfirmation);
+document.addEventListener('click', function (event) {
+  const sideBottom = document.querySelector('.sideBottom');
+  if (!sideBottom.contains(event.target)) {
+    closeAccountMenu();
+    closeLogoutConfirmation();
+  }
+});
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape') {
+    closeAccountMenu();
+    closeLogoutConfirmation();
+  }
+});
 
 document.getElementById('menuBtn').addEventListener('click', function () {
   document.getElementById('sidebar').classList.toggle('open');

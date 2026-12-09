@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,12 +7,10 @@
   <title>AgroMetrics — Grow with better signals</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
+  
   <section class="loginPage" id="loginPage">
-    <a class="logo" href="#" aria-label="AgroMetrics"><img src="assets/agrometrics-figma-logo.png"
-        alt="AgroMetrics"></a>
+    <a class="logo" href="#" aria-label="AgroMetrics"><img src="assets/agrometrics-figma-logo.png" alt="AgroMetrics"></a>
     <div class="bgPhoto" aria-hidden="true"></div>
     <div class="loginBox">
       <div class="stepText" id="stepText">WELCOME TO AGROMETRICS</div>
@@ -21,1125 +18,182 @@
       <p class="introText" id="pageIntro">Make confident farm decisions with useful insights and simple records.</p>
 
       <form id="signupForm" class="userForm hide">
-        <label>Full Name*<input id="signName" name="name" autocomplete="name" placeholder="Full Name" required
-            minlength="2"></label>
-        <label>Email*<input id="signEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com"
-            required></label>
-        <label>Password*<div class="authInputWrap"><input id="signPass" type="password" autocomplete="new-password"
-              placeholder="At least 8 characters" minlength="8" required><button type="button" class="passwordToggle"
-              data-toggle-password="signPass" aria-label="Show password"><svg class="uiIcon" viewBox="0 0 24 24"
-                aria-hidden="true">
-                <path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor"
-                  stroke-width="1.7" />
-                <circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7" />
-                <path d="m4 4 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-              </svg></button></div></label>
-        <label>Confirm Password*<div class="authInputWrap"><input id="signConfirm" type="password"
-              autocomplete="new-password" placeholder="Repeat your password" minlength="8" required><button
-              type="button" class="passwordToggle" data-toggle-password="signConfirm" aria-label="Show password"><svg
-                class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor"
-                  stroke-width="1.7" />
-                <circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7" />
-                <path d="m4 4 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-              </svg></button></div></label>
-        <button class="btn mainBtn fullWidth" type="submit">Sign up <span><svg class="uiIcon inlineArrow"
-              viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" />
-            </svg></span></button>
-        <div class="orLine"><span></span>or<span></span></div>
-        <div class="socialBtns"><button type="button" class="socialBtn" data-provider="Google"><svg
-              class="uiIcon socialIcon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M21.2 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.2a4.5 4.5 0 0 1-1.9 2.9v2.5h3.1c1.8-1.7 2.8-4.2 2.8-7.2Z"
-                fill="#4285F4" />
-              <path
-                d="M12 21.5c2.6 0 4.8-.9 6.4-2.4l-3.1-2.5c-.9.6-2 .9-3.3.9-2.5 0-4.6-1.7-5.4-4H3.4v2.6a9.7 9.7 0 0 0 8.6 5.4Z"
-                fill="#34A853" />
-              <path d="M6.6 13.5a5.8 5.8 0 0 1 0-3V7.9H3.4a9.7 9.7 0 0 0 0 8.2l3.2-2.6Z" fill="#FBBC05" />
-              <path
-                d="M12 6.5c1.4 0 2.7.5 3.7 1.5l2.8-2.8A9.4 9.4 0 0 0 12 2.5a9.7 9.7 0 0 0-8.6 5.4l3.2 2.6c.8-2.3 2.9-4 5.4-4Z"
-                fill="#EA4335" />
-            </svg> Continue with Google</button><button type="button" class="socialBtn" data-provider="Apple"><svg
-              class="uiIcon socialIcon" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M16.8 12.8c0-2 1.6-3 1.7-3.1a3.7 3.7 0 0 0-2.9-1.6c-1.2-.1-2.3.7-2.9.7s-1.5-.7-2.5-.7a3.9 3.9 0 0 0-3.3 2c-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2.1s1.4-.7 2.6-.7 1.6.7 2.6.7 1.7-1 2.4-2a9 9 0 0 0 1.1-2.2 3.5 3.5 0 0 1-2.3-3.2ZM14.9 6.7a3.7 3.7 0 0 0 .9-2.6 3.8 3.8 0 0 0-2.4 1.2 3.5 3.5 0 0 0-.9 2.5 3.2 3.2 0 0 0 2.4-1.1Z"
-                fill="currentColor" />
-            </svg> Continue with Apple</button></div>
-        <p class="formSwitch">Have an account? <button type="button" class="textBtn" data-auth="login">Login</button>
-        </p>
+        <label>Full Name*<input id="signName" name="name" autocomplete="name" placeholder="Full Name" required minlength="2"></label>
+        <label>Email*<input id="signEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password*<div class="authInputWrap"><input id="signPass" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required><button type="button" class="passwordToggle" data-toggle-password="signPass" aria-label="Show password"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 4 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></label>
+        <label>Confirm Password*<div class="authInputWrap"><input id="signConfirm" type="password" autocomplete="new-password" placeholder="Repeat your password" minlength="8" required><button type="button" class="passwordToggle" data-toggle-password="signConfirm" aria-label="Show password"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 4 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></label>
+        <button class="btn mainBtn fullWidth" type="submit">Sign up <span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="orLine"><span></span>or<span></span></div><div class="socialBtns"><button type="button" class="socialBtn" data-provider="Google"><svg class="uiIcon socialIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.2a4.5 4.5 0 0 1-1.9 2.9v2.5h3.1c1.8-1.7 2.8-4.2 2.8-7.2Z" fill="#4285F4"/><path d="M12 21.5c2.6 0 4.8-.9 6.4-2.4l-3.1-2.5c-.9.6-2 .9-3.3.9-2.5 0-4.6-1.7-5.4-4H3.4v2.6a9.7 9.7 0 0 0 8.6 5.4Z" fill="#34A853"/><path d="M6.6 13.5a5.8 5.8 0 0 1 0-3V7.9H3.4a9.7 9.7 0 0 0 0 8.2l3.2-2.6Z" fill="#FBBC05"/><path d="M12 6.5c1.4 0 2.7.5 3.7 1.5l2.8-2.8A9.4 9.4 0 0 0 12 2.5a9.7 9.7 0 0 0-8.6 5.4l3.2 2.6c.8-2.3 2.9-4 5.4-4Z" fill="#EA4335"/></svg> Continue with Google</button><button type="button" class="socialBtn" data-provider="Apple"><svg class="uiIcon socialIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 12.8c0-2 1.6-3 1.7-3.1a3.7 3.7 0 0 0-2.9-1.6c-1.2-.1-2.3.7-2.9.7s-1.5-.7-2.5-.7a3.9 3.9 0 0 0-3.3 2c-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2.1s1.4-.7 2.6-.7 1.6.7 2.6.7 1.7-1 2.4-2a9 9 0 0 0 1.1-2.2 3.5 3.5 0 0 1-2.3-3.2ZM14.9 6.7a3.7 3.7 0 0 0 .9-2.6 3.8 3.8 0 0 0-2.4 1.2 3.5 3.5 0 0 0-.9 2.5 3.2 3.2 0 0 0 2.4-1.1Z" fill="currentColor"/></svg> Continue with Apple</button></div><p class="formSwitch">Have an account? <button type="button" class="textBtn" data-auth="login">Login</button></p>
       </form>
 
       <form id="loginForm" class="userForm">
-        <label>Email*<input id="logEmail" type="email" autocomplete="email" placeholder="you@example.com"
-            required></label>
-        <label>Password*<div class="authInputWrap"><input id="logPass" type="password" autocomplete="current-password"
-              placeholder="Your password" required><button type="button" class="passwordToggle"
-              data-toggle-password="logPass" aria-label="Show password"><svg class="uiIcon" viewBox="0 0 24 24"
-                aria-hidden="true">
-                <path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor"
-                  stroke-width="1.7" />
-                <circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7" />
-                <path d="m4 4 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-              </svg></button></div></label>
-        <div class="formRow between"><label class="checkLabel"><input type="checkbox" id="rememberMe"> Remember
-            me</label><button type="button" class="textBtn" data-auth="forgot">Forgot password?</button></div>
-        <button class="btn mainBtn fullWidth" type="submit">Login <span><svg class="uiIcon inlineArrow"
-              viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" />
-            </svg></span></button>
-        <div class="orLine"><span></span>or<span></span></div>
-        <div class="socialBtns"><button type="button" class="socialBtn" data-provider="Google"><svg
-              class="uiIcon socialIcon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M21.2 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.2a4.5 4.5 0 0 1-1.9 2.9v2.5h3.1c1.8-1.7 2.8-4.2 2.8-7.2Z"
-                fill="#4285F4" />
-              <path
-                d="M12 21.5c2.6 0 4.8-.9 6.4-2.4l-3.1-2.5c-.9.6-2 .9-3.3.9-2.5 0-4.6-1.7-5.4-4H3.4v2.6a9.7 9.7 0 0 0 8.6 5.4Z"
-                fill="#34A853" />
-              <path d="M6.6 13.5a5.8 5.8 0 0 1 0-3V7.9H3.4a9.7 9.7 0 0 0 0 8.2l3.2-2.6Z" fill="#FBBC05" />
-              <path
-                d="M12 6.5c1.4 0 2.7.5 3.7 1.5l2.8-2.8A9.4 9.4 0 0 0 12 2.5a9.7 9.7 0 0 0-8.6 5.4l3.2 2.6c.8-2.3 2.9-4 5.4-4Z"
-                fill="#EA4335" />
-            </svg> Continue with Google</button><button type="button" class="socialBtn" data-provider="Apple"><svg
-              class="uiIcon socialIcon" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M16.8 12.8c0-2 1.6-3 1.7-3.1a3.7 3.7 0 0 0-2.9-1.6c-1.2-.1-2.3.7-2.9.7s-1.5-.7-2.5-.7a3.9 3.9 0 0 0-3.3 2c-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2.1s1.4-.7 2.6-.7 1.6.7 2.6.7 1.7-1 2.4-2a9 9 0 0 0 1.1-2.2 3.5 3.5 0 0 1-2.3-3.2ZM14.9 6.7a3.7 3.7 0 0 0 .9-2.6 3.8 3.8 0 0 0-2.4 1.2 3.5 3.5 0 0 0-.9 2.5 3.2 3.2 0 0 0 2.4-1.1Z"
-                fill="currentColor" />
-            </svg> Continue with Apple</button></div>
-        <p class="formSwitch">New user? <button type="button" class="textBtn" data-auth="signup">Create account</button>
-        </p>
+        <label>Email*<input id="logEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password*<div class="authInputWrap"><input id="logPass" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="passwordToggle" data-toggle-password="logPass" aria-label="Show password"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 4 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></label>
+        <div class="formRow between"><label class="checkLabel"><input type="checkbox" id="rememberMe"> Remember me</label><button type="button" class="textBtn" data-auth="forgot">Forgot password?</button></div>
+        <button class="btn mainBtn fullWidth" type="submit">Login <span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="orLine"><span></span>or<span></span></div><div class="socialBtns"><button type="button" class="socialBtn" data-provider="Google"><svg class="uiIcon socialIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.2a4.5 4.5 0 0 1-1.9 2.9v2.5h3.1c1.8-1.7 2.8-4.2 2.8-7.2Z" fill="#4285F4"/><path d="M12 21.5c2.6 0 4.8-.9 6.4-2.4l-3.1-2.5c-.9.6-2 .9-3.3.9-2.5 0-4.6-1.7-5.4-4H3.4v2.6a9.7 9.7 0 0 0 8.6 5.4Z" fill="#34A853"/><path d="M6.6 13.5a5.8 5.8 0 0 1 0-3V7.9H3.4a9.7 9.7 0 0 0 0 8.2l3.2-2.6Z" fill="#FBBC05"/><path d="M12 6.5c1.4 0 2.7.5 3.7 1.5l2.8-2.8A9.4 9.4 0 0 0 12 2.5a9.7 9.7 0 0 0-8.6 5.4l3.2 2.6c.8-2.3 2.9-4 5.4-4Z" fill="#EA4335"/></svg> Continue with Google</button><button type="button" class="socialBtn" data-provider="Apple"><svg class="uiIcon socialIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 12.8c0-2 1.6-3 1.7-3.1a3.7 3.7 0 0 0-2.9-1.6c-1.2-.1-2.3.7-2.9.7s-1.5-.7-2.5-.7a3.9 3.9 0 0 0-3.3 2c-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2.1s1.4-.7 2.6-.7 1.6.7 2.6.7 1.7-1 2.4-2a9 9 0 0 0 1.1-2.2 3.5 3.5 0 0 1-2.3-3.2ZM14.9 6.7a3.7 3.7 0 0 0 .9-2.6 3.8 3.8 0 0 0-2.4 1.2 3.5 3.5 0 0 0-.9 2.5 3.2 3.2 0 0 0 2.4-1.1Z" fill="currentColor"/></svg> Continue with Apple</button></div><p class="formSwitch">New user? <button type="button" class="textBtn" data-auth="signup">Create account</button></p>
       </form>
 
       <form id="verifyForm" class="userForm hide">
-        <div class="mailPic"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7.5 12 13l8-5.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7.5Z" fill="currentColor" />
-            <path d="M4 7.5 12 13l8-5.5" fill="none" stroke="#e5edcf" stroke-width="1.3" />
-            <path d="M4 7.5A2 2 0 0 1 6 5.5h12a2 2 0 0 1 2 2" fill="none" stroke="currentColor" stroke-width="1.4" />
-          </svg></div>
+        <div class="mailPic"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 13l8-5.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7.5Z" fill="currentColor"/><path d="M4 7.5 12 13l8-5.5" fill="none" stroke="#e5edcf" stroke-width="1.3"/><path d="M4 7.5A2 2 0 0 1 6 5.5h12a2 2 0 0 1 2 2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></div>
         <p class="verifyText"><strong id="codeEmail">your email</strong></p>
-        <label class="visuallyHiddenLabel">Verification code<div class="codeBoxes"
-            aria-label="Enter your five digit verification code"><input class="codeBox" inputmode="numeric"
-              maxlength="1" aria-label="Code digit 1"><input class="codeBox" inputmode="numeric" maxlength="1"
-              aria-label="Code digit 2"><input class="codeBox" inputmode="numeric" maxlength="1"
-              aria-label="Code digit 3"><input class="codeBox" inputmode="numeric" maxlength="1"
-              aria-label="Code digit 4"><input class="codeBox" inputmode="numeric" maxlength="1"
-              aria-label="Code digit 5"></div><input id="codeValue" type="hidden"></label>
+        <label class="visuallyHiddenLabel">Verification code<div class="codeBoxes" aria-label="Enter your five digit verification code"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 1"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 2"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 3"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 4"><input class="codeBox" inputmode="numeric" maxlength="1" aria-label="Code digit 5"></div><input id="codeValue" type="hidden"></label>
         <div id="testCode" class="testCode hide"></div>
         <button class="btn mainBtn fullWidth" type="submit">Verify account</button>
-        <p class="resendLine"><button type="button" id="resendCode" class="textBtn" disabled>Resend code in <strong
-              id="resendTimer">05:00</strong></button></p>
+        <p class="resendLine"><button type="button" id="resendCode" class="textBtn" disabled>Resend code in <strong id="resendTimer">05:00</strong></button></p>
       </form>
 
       <form id="forgotForm" class="userForm hide">
-        <div class="mailPic"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
-            <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-          </svg></div>
+        <div class="mailPic"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
         <label>Email*<input id="forgotMail" type="email" placeholder="Email" required></label>
         <button class="btn mainBtn fullWidth" type="submit">Send link</button>
         <p class="formSwitch"><button type="button" class="textBtn" id="mailHelp">Forgot your email?</button></p>
       </form>
 
       <form id="resetForm" class="userForm hide">
-        <div class="mailPic lockPic" aria-hidden="true"><svg class="uiIcon" viewBox="0 0 24 24">
-            <path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="1.8" />
-            <rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor" />
-            <circle cx="12" cy="15" r="1.4" fill="#e5edcf" />
-          </svg></div>
+        <div class="mailPic lockPic" aria-hidden="true"><svg class="uiIcon" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor"/><circle cx="12" cy="15" r="1.4" fill="#e5edcf"/></svg></div>
         <input id="newCode" type="hidden">
-        <label>Password*<div class="authInputWrap"><input id="newPass" type="password" minlength="6"
-              placeholder="At least 6 characters" required><button type="button" class="passwordToggle"
-              data-toggle-password="newPass" aria-label="Show password"><svg class="uiIcon" viewBox="0 0 24 24"
-                aria-hidden="true">
-                <path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor"
-                  stroke-width="1.7" />
-                <circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7" />
-                <path d="m4 4 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-              </svg></button></div></label><label>Confirm Password*<div class="authInputWrap"><input id="confirmPass"
-              type="password" minlength="6" placeholder="Confirm new password" required><button type="button"
-              class="passwordToggle" data-toggle-password="confirmPass" aria-label="Show password"><svg class="uiIcon"
-                viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor"
-                  stroke-width="1.7" />
-                <circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7" />
-                <path d="m4 4 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-              </svg></button></div></label>
-        <button class="btn mainBtn fullWidth" type="submit">Confirm <span><svg class="uiIcon inlineArrow"
-              viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" />
-            </svg></span></button>
+        <label>Password*<div class="authInputWrap"><input id="newPass" type="password" minlength="6" placeholder="At least 6 characters" required><button type="button" class="passwordToggle" data-toggle-password="newPass" aria-label="Show password"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 4 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></label><label>Confirm Password*<div class="authInputWrap"><input id="confirmPass" type="password" minlength="6" placeholder="Confirm new password" required><button type="button" class="passwordToggle" data-toggle-password="confirmPass" aria-label="Show password"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 4 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></label>
+        <button class="btn mainBtn fullWidth" type="submit">Confirm <span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       </form>
       <p class="messageBox" id="messageText" role="status"></p>
-      <p class="legalText">By continuing, you agree to use AgroMetrics responsibly and keep your account details safe.
-      </p>
+      <p class="legalText">By continuing, you agree to use AgroMetrics responsibly and keep your account details safe.</p>
     </div>
     <div class="formFooter">AGROMETRICS · BETTER FARM DECISIONS</div>
   </section>
 
-
+  
   <div class="app hide" id="app">
     <aside class="sideMenu" id="sidebar">
-      <a class="brand" href="#" data-page="dashboard" aria-label="AgroMetrics"><img
-          src="assets/agrometrics-figma-logo.png" alt="AgroMetrics"></a>
-      <button class="navLink active" data-page="dashboard"><span><svg class="uiIcon" viewBox="0 0 24 24"
-            aria-hidden="true">
-            <path d="M3 10.8 12 3l9 7.8v9.1a1.1 1.1 0 0 1-1.1 1.1H4.1A1.1 1.1 0 0 1 3 19.9z" fill="currentColor" />
-            <path d="M9 21v-7h6v7" fill="#24451a" stroke="#24451a" stroke-width=".5" />
-          </svg></span> Dashboard</button>
-      <button class="navLink" data-page="marketplace"><span><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 9.5h16v10.8H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-            <path
-              d="M3 9.5 5.1 4h13.8L21 9.5a2.4 2.4 0 0 1-4.2 1.3 2.4 2.4 0 0 1-4.8 0 2.4 2.4 0 0 1-4.8 0A2.4 2.4 0 0 1 3 9.5Z"
-              fill="currentColor" />
-            <path d="M8 20.3v-5.6h4.5v5.6" fill="none" stroke="currentColor" stroke-width="1.6" />
-          </svg></span> Marketplace</button>
-      <button class="navLink" data-page="farm"><span><svg class="uiIcon tractorIcon" viewBox="0 0 24 24"
-            aria-hidden="true">
-            <path d="M3 13.2h9.1l2.4 3.2h3.7v-5.1l-3-2.4h-4.1V6.5H6.4v6.7" fill="none" stroke="currentColor"
-              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M12.2 8.9h3.2l3 2.4h2.1v5.1h-2.5" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="6.6" cy="17.1" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8" />
-            <circle cx="17.2" cy="17.1" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8" />
-            <path d="M2.5 13.2h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-          </svg></span> My Farm</button>
+      <a class="brand" href="#" data-page="dashboard" aria-label="AgroMetrics"><img src="assets/agrometrics-figma-logo.png" alt="AgroMetrics"></a>
+      <button class="navLink active" data-page="dashboard"><span><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.1a1.1 1.1 0 0 1-1.1 1.1H4.1A1.1 1.1 0 0 1 3 19.9z" fill="currentColor"/><path d="M9 21v-7h6v7" fill="#24451a" stroke="#24451a" stroke-width=".5"/></svg></span> Dashboard</button>
+      <button class="navLink" data-page="marketplace"><span><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16v10.8H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 9.5 5.1 4h13.8L21 9.5a2.4 2.4 0 0 1-4.2 1.3 2.4 2.4 0 0 1-4.8 0 2.4 2.4 0 0 1-4.8 0A2.4 2.4 0 0 1 3 9.5Z" fill="currentColor"/><path d="M8 20.3v-5.6h4.5v5.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span> Marketplace</button>
+      <button class="navLink" data-page="farm"><span><svg class="uiIcon tractorIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.2h9.1l2.4 3.2h3.7v-5.1l-3-2.4h-4.1V6.5H6.4v6.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 8.9h3.2l3 2.4h2.1v5.1h-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.6" cy="17.1" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="17.1" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 13.2h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span> My Farm</button>
       <div class="sideBottom">
-        <div class="sideUser"><span class="avatar" id="sidePic">NE</span>
-          <div><b id="farmerName">Farmer</b><small id="farmerType">Smallholder farmer</small></div><span
-            class="sideUserChevron"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg></span>
+        <div class="sideAccountMenu" id="sideAccountMenu" role="menu" hidden>
+          <button type="button" class="sideAccountAction" data-account-action="profile" role="menuitem"><span class="menuActionIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.5-3.8 2.8-5.8 7-5.8s6.5 2 7 5.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>Profile</button>
+          <button type="button" class="sideAccountAction" data-account-action="help" role="menuitem"><span class="menuActionIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 9a2.6 2.6 0 1 1 4.3 2c-1.1.9-1.8 1.2-1.8 2.7M12 17.2v.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>Help and Support</button>
+          <button type="button" class="sideAccountAction menuLogout" data-account-action="logout" role="menuitem"><span class="menuActionIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M13 8l4 4-4 4M17 12H8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Log out</button>
         </div>
-        <button class="navLink signout" id="signOut"><span><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10" fill="none" stroke="currentColor"
-                stroke-width="1.8" stroke-linecap="round" />
-              <path d="M13 8l4 4-4 4M17 12H8" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" />
-            </svg></span> Sign out</button>
+        <div class="logoutConfirm" id="logoutConfirm" role="dialog" aria-label="Confirm log out" hidden>
+          <p>Are you sure you want<br>to log out?</p>
+          <div class="logoutConfirmActions"><button type="button" id="cancelLogout">Cancel</button><button type="button" id="confirmLogout">Log out</button></div>
+        </div>
+        <button type="button" class="sideUser" id="sideUserToggle" aria-haspopup="menu" aria-expanded="false" aria-controls="sideAccountMenu">
+          <span class="avatar" id="sidePic">NE</span><span class="sideUserText"><b id="farmerName">Farmer</b><small id="farmerType">Smallholder farmer</small></span><span class="sideUserChevron"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
       </div>
     </aside>
 
     <main class="mainArea">
       <header class="topBar">
-        <button class="iconBtn menuBtn" id="menuBtn" aria-label="Open navigation"><svg class="uiIcon"
-            viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-          </svg></button>
+        <button class="iconBtn menuBtn" id="menuBtn" aria-label="Open navigation"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
         <div class="phoneGreeting"><img src="assets/agrometrics-figma-logo.png" alt="AgroMetrics"></div>
-        <div class="searchBox"><span><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="10.8" cy="10.8" r="6.7" fill="none" stroke="currentColor" stroke-width="1.8" />
-              <path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            </svg></span><input id="searchAll" placeholder="Search crops, lots, help..." aria-label="Search"></div>
-        <div class="topRight"><span class="topDate">Historical insights · 2018–2023</span><button
-            class="avatar avatarBtn" id="userShortcut">NE</button><button class="iconBtn" id="noticeBtn"
-            aria-label="Notifications"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18 9.8a6 6 0 0 0-12 0c0 7-2.2 7-2.2 8.5h16.4C20.2 16.8 18 16.8 18 9.8Z" fill="currentColor" />
-              <path d="M9.5 21h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            </svg></button></div>
+        <div class="searchBox"><span><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><input id="searchAll" placeholder="Search crops, lots, help..." aria-label="Search"></div>
+        <div class="topRight"><span class="topDate">Historical insights · 2018–2023</span><button class="avatar avatarBtn" id="userShortcut">NE</button><button class="iconBtn" id="noticeBtn" aria-label="Notifications"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9.8a6 6 0 0 0-12 0c0 7-2.2 7-2.2 8.5h16.4C20.2 16.8 18 16.8 18 9.8Z" fill="currentColor"/><path d="M9.5 21h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
       </header>
       <section class="page active" id="dashboardPage">
         <div class="pageTitleRow">
-          <div>
-            <p class="smallTitle">DASHBOARD</p>
-            <h1>Welcome back, <span id="helloName">Farmer</span></h1>
-            <p class="muted">4,900 records · 50 farms · 18 crops · 32 LGAs · 2018–2023</p>
-          </div>
-          <div class="titleButtons"><span class="periodChip"><svg class="uiIcon dateIcon" viewBox="0 0 24 24"
-                aria-hidden="true">
-                <rect x="3.5" y="5" width="17" height="16" rx="2" fill="none" stroke="currentColor"
-                  stroke-width="1.8" />
-                <path d="M7.5 3v4M16.5 3v4M4 9h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-              </svg> 2018–2023 <span><svg class="uiIcon tinyIcon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg></span></span></div>
+          <div><p class="smallTitle">DASHBOARD</p><h1>Welcome back, <span id="helloName">Farmer</span></h1><p class="muted">4,900 records · 50 farms · 18 crops · 32 LGAs · 2018–2023</p></div>
+          <div class="titleButtons"><span class="periodChip"><svg class="uiIcon dateIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3v4M16.5 3v4M4 9h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> 2018–2023 <span><svg class="uiIcon tinyIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div>
         </div>
         <div class="statsGrid dashStats" id="statsGrid">
-          <article class="statCard">
-            <div class="statTop"><span>Total revenue</span><span class="statIcon gold"><svg class="uiIcon"
-                  viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 17 10 11l4 3 6-7M15 7h5v5" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg></span></div><strong>₦173.74bn</strong><small>+8.4%</small>
-          </article>
-          <article class="statCard">
-            <div class="statTop"><span>Total profit</span><span class="statIcon green"><svg class="uiIcon"
-                  viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 17 10 11l4 3 6-7M15 7h5v5" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg></span></div><strong>₦152.46bn</strong><small>+7.9%</small>
-          </article>
-          <article class="statCard">
-            <div class="statTop"><span>Profit margin</span><span class="statIcon lightgreen"><svg class="uiIcon"
-                  viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m12 3 7 3v5c0 4.3-2.8 7.7-7 10-4.2-2.3-7-5.7-7-10V6z" fill="none" stroke="currentColor"
-                    stroke-width="1.8" stroke-linejoin="round" />
-                  <path d="m8.5 12 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg></span></div><strong>87.75%</strong><small>Strong</small>
-          </article>
-          <article class="statCard">
-            <div class="statTop"><span>Yield achieved</span><span class="statIcon green"><svg class="uiIcon wheatIcon"
-                  viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M4 21C8 15 12 10 19 3M8 15c-3.8.1-5.5-1.8-5.6-5.3 3.7-.1 5.6 1.6 5.6 5.3ZM12 11c-.1-3.8 1.8-5.5 5.3-5.6.1 3.7-1.6 5.6-5.3 5.6ZM9 16c3.8-.1 5.5 1.8 5.6 5.3-3.7.1-5.6-1.6-5.6-5.3Z"
-                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg></span></div><strong>84.87%</strong><small>15.1% gap</small>
-          </article>
-          <article class="statCard">
-            <div class="statTop"><span>Total loss</span><span class="statIcon brown"><svg class="uiIcon"
-                  viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 6v12h16M6 9l4 4 4-2 5 5" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg></span></div><strong>64.13K <small>tons</small></strong><small>Watch</small>
-          </article>
+          <article class="statCard"><div class="statTop"><span>Total revenue</span><span class="statIcon gold"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 10 11l4 3 6-7M15 7h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><strong>₦173.74bn</strong><small>+8.4%</small></article>
+          <article class="statCard"><div class="statTop"><span>Total profit</span><span class="statIcon green"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 10 11l4 3 6-7M15 7h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><strong>₦152.46bn</strong><small>+7.9%</small></article>
+          <article class="statCard"><div class="statTop"><span>Profit margin</span><span class="statIcon lightgreen"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7 3v5c0 4.3-2.8 7.7-7 10-4.2-2.3-7-5.7-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><strong>87.75%</strong><small>Strong</small></article>
+          <article class="statCard"><div class="statTop"><span>Yield achieved</span><span class="statIcon green"><svg class="uiIcon wheatIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21C8 15 12 10 19 3M8 15c-3.8.1-5.5-1.8-5.6-5.3 3.7-.1 5.6 1.6 5.6 5.3ZM12 11c-.1-3.8 1.8-5.5 5.3-5.6.1 3.7-1.6 5.6-5.3 5.6ZM9 16c3.8-.1 5.5 1.8 5.6 5.3-3.7.1-5.6-1.6-5.6-5.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><strong>84.87%</strong><small>15.1% gap</small></article>
+          <article class="statCard"><div class="statTop"><span>Total loss</span><span class="statIcon brown"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12h16M6 9l4 4 4-2 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><strong>64.13K <small>tons</small></strong><small>Watch</small></article>
         </div>
-        <article class="opportunityBox">
-          <div><span class="smallTitle light">TOP OPPORTUNITY</span>
-            <h2>Three crops drive <em>38%</em><br>of platform revenue.</h2>
-            <p>Pepper, Onion and Yam bring in ₦66.61bn of ₦173.74bn.</p><button class="btn greenBtn"
-              data-page="crops">Explore top crops <span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24"
-                  aria-hidden="true">
-                  <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg></span></button>
-          </div>
-        </article>
+        <article class="opportunityBox"><div><span class="smallTitle light">TOP OPPORTUNITY</span><h2>Three crops drive <em>38%</em><br>of platform revenue.</h2><p>Pepper, Onion and Yam bring in ₦66.61bn of ₦173.74bn.</p><button class="btn greenBtn" data-page="crops">Explore top crops <span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div></article>
 
         <div class="dashGrid">
-          <article class="panel cropTable">
-            <div class="panelTitle">
-              <div>
-                <p class="smallTitle">CROP PERFORMANCE</p>
-                <h2>Top crops</h2>
-              </div><button class="smallSelect" data-page="marketplace">View market <svg class="uiIcon inlineArrow"
-                  viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg></button>
-            </div>
-            <div class="tableWrap">
-              <table class="statsTable">
-                <thead>
-                  <tr>
-                    <th>Crop</th>
-                    <th>Revenue</th>
-                    <th>Margin</th>
-                    <th>Yield</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><i class="tableDot pepperDot"></i>Pepper</td>
-                    <td>₦24.25bn</td>
-                    <td>93.95%</td>
-                    <td>84.81%</td>
-                  </tr>
-                  <tr>
-                    <td><i class="tableDot onionDot"></i>Onion</td>
-                    <td>₦24.01bn</td>
-                    <td>94.19%</td>
-                    <td>78.39%</td>
-                  </tr>
-                  <tr>
-                    <td><i class="tableDot yamDot"></i>Yam</td>
-                    <td>₦18.45bn</td>
-                    <td>92.18%</td>
-                    <td>83.58%</td>
-                  </tr>
-                  <tr>
-                    <td><i class="tableDot tomatoDot"></i>Tomato</td>
-                    <td>Featured crop</td>
-                    <td>—</td>
-                    <td>—</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </article>
-          <div class="panel revenuePanel">
-            <div class="panelTitle">
-              <div>
-                <p class="smallTitle">REVENUE SHARE</p>
-                <h2>Who earns what</h2>
-              </div>
-            </div>
-            <div class="shareContent">
-              <div class="revenueDonut">
-                <div><strong>₦173.74bn</strong><small>Total revenue</small></div>
-              </div>
-              <div class="shareLegend">
-                <p><i class="shareDot commercial"></i>Commercial <b>88.18%</b></p>
-                <p><i class="shareDot cooperative"></i>Cooperative <b>4.53%</b></p>
-                <p><i class="shareDot contract"></i>Contract farm <b>4.39%</b></p>
-                <p><i class="shareDot smallholder"></i>Smallholder <b>2.89%</b></p>
-              </div>
-            </div>
-            <p class="shareNote">28 of 50 farms are smallholders, but they earn only 2.89% of revenue.</p>
-          </div>
+          <article class="panel cropTable"><div class="panelTitle"><div><p class="smallTitle">CROP PERFORMANCE</p><h2>Top crops</h2></div><button class="smallSelect" data-page="marketplace">View market <svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="tableWrap"><table class="statsTable"><thead><tr><th>Crop</th><th>Revenue</th><th>Margin</th><th>Yield</th></tr></thead><tbody><tr><td><i class="tableDot pepperDot"></i>Pepper</td><td>₦24.25bn</td><td>93.95%</td><td>84.81%</td></tr><tr><td><i class="tableDot onionDot"></i>Onion</td><td>₦24.01bn</td><td>94.19%</td><td>78.39%</td></tr><tr><td><i class="tableDot yamDot"></i>Yam</td><td>₦18.45bn</td><td>92.18%</td><td>83.58%</td></tr><tr><td><i class="tableDot tomatoDot"></i>Tomato</td><td>Featured crop</td><td>—</td><td>—</td></tr></tbody></table></div></article>
+        <div class="panel revenuePanel"><div class="panelTitle"><div><p class="smallTitle">REVENUE SHARE</p><h2>Who earns what</h2></div></div><div class="shareContent"><div class="revenueDonut"><div><strong>₦173.74bn</strong><small>Total revenue</small></div></div><div class="shareLegend"><p><i class="shareDot commercial"></i>Commercial <b>88.18%</b></p><p><i class="shareDot cooperative"></i>Cooperative <b>4.53%</b></p><p><i class="shareDot contract"></i>Contract farm <b>4.39%</b></p><p><i class="shareDot smallholder"></i>Smallholder <b>2.89%</b></p></div></div><p class="shareNote">28 of 50 farms are smallholders, but they earn only 2.89% of revenue.</p></div>
         </div>
 
         <div class="dashGrid lowerGrid">
           <article class="panel cropStats">
-            <div class="panelTitle">
-              <div>
-                <h2>Yield performance</h2>
-                <p class="muted">Actual production compared with expected</p>
-              </div><span class="softTag">84.9% achieved</span>
-            </div>
-            <div class="yieldMeter">
-              <div class="yieldFill"></div>
-            </div>
+            <div class="panelTitle"><div><h2>Yield performance</h2><p class="muted">Actual production compared with expected</p></div><span class="softTag">84.9% achieved</span></div>
+            <div class="yieldMeter"><div class="yieldFill"></div></div>
             <div class="yieldLabels"><span>Actual <b>1.23M tons</b></span><span>Expected <b>1.44M tons</b></span></div>
-            <div class="yieldNote"><span class="noticeMark">!</span>
-              <div><b>15.1% yield gap</b>
-                <p>Production was below expected output in the historical data.</p>
-              </div>
-            </div>
+            <div class="yieldNote"><span class="noticeMark">!</span><div><b>15.1% yield gap</b><p>Production was below expected output in the historical data.</p></div></div>
           </article>
           <article class="panel coveragePanel">
-            <div class="panelTitle">
-              <div>
-                <h2>Data coverage</h2>
-                <p class="muted">Records used in the analysis</p>
-              </div><span class="coverageIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-                  <ellipse cx="12" cy="5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="1.7" />
-                  <path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" fill="none"
-                    stroke="currentColor" stroke-width="1.7" />
-                </svg></span>
-            </div>
+            <div class="panelTitle"><div><h2>Data coverage</h2><p class="muted">Records used in the analysis</p></div><span class="coverageIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></div>
             <div class="coverageNumber">4,900 <small>unique records</small></div>
-            <div class="coverageGrid">
-              <div><b>50</b><span>Farms</span></div>
-              <div><b>18</b><span>Crops</span></div>
-              <div><b>32</b><span>LGAs</span></div>
-              <div><b>6</b><span>Regions</span></div>
-            </div>
+            <div class="coverageGrid"><div><b>50</b><span>Farms</span></div><div><b>18</b><span>Crops</span></div><div><b>32</b><span>LGAs</span></div><div><b>6</b><span>Regions</span></div></div>
           </article>
         </div>
-        <div class="seasonPulse panel dashSeason">
-          <div><span class="seasonIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3.5" y="5" width="17" height="16" rx="2" fill="none" stroke="currentColor"
-                  stroke-width="1.8" />
-                <path d="M7.5 3v4M16.5 3v4M4 9h16M8 12.5h2M14 12.5h2M8 16.5h2M14 16.5h2" stroke="currentColor"
-                  stroke-width="1.8" stroke-linecap="round" />
-              </svg></span>
-            <p class="smallTitle">SEASON PULSE</p>
-            <h2>Three moments to watch</h2>
-            <p class="muted">Peaks in March, July and October. May and November are quieter.</p>
-          </div>
-          <div class="seasonBars"><span style="height:38%">Jan</span><span style="height:42%">Feb</span><span
-              class="peak" style="height:88%">Mar</span><span style="height:54%">Apr</span><span class="quiet"
-              style="height:22%">May</span><span style="height:48%">Jun</span><span class="peak"
-              style="height:100%">Jul</span><span style="height:66%">Aug</span><span style="height:48%">Sep</span><span
-              class="peak" style="height:91%">Oct</span><span class="quiet" style="height:20%">Nov</span><span
-              style="height:45%">Dec</span></div>
-        </div>
-        <div class="panel recommendStrip">
-          <div class="recommendIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.5 3.5C11 3.2 5.1 5.2 4 11c-.8 4.3 2.2 7.2 6.1 6.2 6-1.5 8.5-7.4 10.4-13.7Z" fill="none"
-                stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-              <path d="M3.5 21c4-6 8.1-9.2 13.5-12.5" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" />
-            </svg></div>
-          <div><b>Three crops contribute around 38% of reported revenue</b>
-            <p>Pepper, Onion and Yam lead the revenue summary. Explore their performance and related recommendations.
-            </p>
-          </div><button class="btn secondBtn" data-page="insights">See insights <span><svg class="uiIcon inlineArrow"
-                viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg></span></button>
-        </div>
+        <div class="seasonPulse panel dashSeason"><div><span class="seasonIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3v4M16.5 3v4M4 9h16M8 12.5h2M14 12.5h2M8 16.5h2M14 16.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><p class="smallTitle">SEASON PULSE</p><h2>Three moments to watch</h2><p class="muted">Peaks in March, July and October. May and November are quieter.</p></div><div class="seasonBars"><span style="height:38%">Jan</span><span style="height:42%">Feb</span><span class="peak" style="height:88%">Mar</span><span style="height:54%">Apr</span><span class="quiet" style="height:22%">May</span><span style="height:48%">Jun</span><span class="peak" style="height:100%">Jul</span><span style="height:66%">Aug</span><span style="height:48%">Sep</span><span class="peak" style="height:91%">Oct</span><span class="quiet" style="height:20%">Nov</span><span style="height:45%">Dec</span></div></div>
+        <div class="panel recommendStrip"><div class="recommendIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5C11 3.2 5.1 5.2 4 11c-.8 4.3 2.2 7.2 6.1 6.2 6-1.5 8.5-7.4 10.4-13.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 21c4-6 8.1-9.2 13.5-12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><b>Three crops contribute around 38% of reported revenue</b><p>Pepper, Onion and Yam lead the revenue summary. Explore their performance and related recommendations.</p></div><button class="btn secondBtn" data-page="insights">See insights <span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
       </section>
 
       <section class="page" id="cropsPage">
-        <div class="pageTitleRow">
-          <div>
-            <p class="smallTitle">CROP BOARD</p>
-            <h1>Find strength in numbers</h1>
-            <p class="muted">Explore crop revenue and yield-gap highlights from the analysis.</p>
-          </div><button class="btn mainBtn" data-page="insights">View insights <span><svg class="uiIcon inlineArrow"
-                viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg></span></button>
-        </div>
-        <div class="cropHero">
-          <div><span class="smallTitle light">CROP REVENUE HIGHLIGHTS</span>
-            <h2>Know what the numbers are saying.</h2>
-            <p>Compare leading crops and explore the historical data.</p>
-          </div><img src="assets/vegetables.png" alt="Fresh vegetables harvested for market">
-        </div>
-        <div class="filterRow">
-          <div class="filterTabs" id="cropFilters"><button class="filterBtn active" data-filter="all">All
-              crops</button><button class="filterBtn" data-filter="revenue">Revenue leaders</button><button
-              class="filterBtn" data-filter="gap">Yield gap</button></div><label class="cropFind"><span><svg
-                class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="10.8" cy="10.8" r="6.7" fill="none" stroke="currentColor" stroke-width="1.8" />
-                <path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-              </svg></span><input id="cropFind" placeholder="Search crop name"></label>
-        </div>
+        <div class="pageTitleRow"><div><p class="smallTitle">CROP BOARD</p><h1>Find strength in numbers</h1><p class="muted">Explore crop revenue and yield-gap highlights from the analysis.</p></div><button class="btn mainBtn" data-page="insights">View insights <span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+        <div class="cropHero"><div><span class="smallTitle light">CROP REVENUE HIGHLIGHTS</span><h2>Know what the numbers are saying.</h2><p>Compare leading crops and explore the historical data.</p></div><img src="assets/vegetables.png" alt="Fresh vegetables harvested for market"></div>
+        <div class="filterRow"><div class="filterTabs" id="cropFilters"><button class="filterBtn active" data-filter="all">All crops</button><button class="filterBtn" data-filter="revenue">Revenue leaders</button><button class="filterBtn" data-filter="gap">Yield gap</button></div><label class="cropFind"><span><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><input id="cropFind" placeholder="Search crop name"></label></div>
         <div class="cropCards" id="cropCards">
-          <article class="cropTile" data-name="pepper" data-type="revenue">
-            <div class="cropPic pepperImage"><span>PEPPER</span></div>
-            <div class="cropInfo">
-              <div><small>TOP REVENUE</small>
-                <h3>Pepper</h3>
-              </div><strong>₦24.15B</strong>
-            </div>
-            <div class="cropProgress"><span style="width:100%"></span></div>
-            <p class="cropGap">Reported yield gap <b>Not stated</b></p>
-          </article>
-          <article class="cropTile" data-name="onion" data-type="revenue gap">
-            <div class="cropPic onionImage"><span>ONION</span></div>
-            <div class="cropInfo">
-              <div><small>TOP REVENUE</small>
-                <h3>Onion</h3>
-              </div><strong>₦24.01B</strong>
-            </div>
-            <div class="cropProgress"><span style="width:99%"></span></div>
-            <p class="cropGap">Reported yield gap <b>21.6%</b></p>
-          </article>
-          <article class="cropTile" data-name="yam" data-type="revenue">
-            <div class="cropPic yamImage"><span>YAM</span></div>
-            <div class="cropInfo">
-              <div><small>TOP REVENUE</small>
-                <h3>Yam</h3>
-              </div><strong>₦18.47B</strong>
-            </div>
-            <div class="cropProgress"><span style="width:76%"></span></div>
-            <p class="cropGap">Reported yield gap <b>16.4%</b></p>
-          </article>
-          <article class="cropTile" data-name="plantain" data-type="gap">
-            <div class="cropPic plantainImage"><span>PLANTAIN</span></div>
-            <div class="cropInfo">
-              <div><small>LOWEST GAP</small>
-                <h3>Plantain</h3>
-              </div><strong>5.2% gap</strong>
-            </div>
-            <div class="cropProgress"><span style="width:35%"></span></div>
-            <p class="cropGap">Lowest reported gap <b>5.2%</b></p>
-          </article>
-          <article class="cropTile" data-name="maize" data-type="revenue gap">
-            <div class="cropPic maizeImage"><span>MAIZE</span></div>
-            <div class="cropInfo">
-              <div><small>REVENUE + YIELD GAP</small>
-                <h3>Maize</h3>
-              </div><strong>₦2.68B</strong>
-            </div>
-            <div class="cropProgress"><span style="width:22%"></span></div>
-            <p class="cropGap">Reported yield gap <b>18.9%</b></p>
-          </article>
-          <article class="cropTile" data-name="banana" data-type="gap">
-            <div class="cropPic bananaImage"><span>BANANA</span></div>
-            <div class="cropInfo">
-              <div><small>YIELD GAP</small>
-                <h3>Banana</h3>
-              </div><strong>16.9% gap</strong>
-            </div>
-            <div class="cropProgress"><span style="width:66%"></span></div>
-            <p class="cropGap">Reported yield gap <b>16.9%</b></p>
-          </article>
-          <article class="cropTile" data-name="groundnut" data-type="gap">
-            <div class="cropPic groundnutImage"><span>GROUNDNUT</span></div>
-            <div class="cropInfo">
-              <div><small>YIELD GAP</small>
-                <h3>Groundnut</h3>
-              </div><strong>9.5% gap</strong>
-            </div>
-            <div class="cropProgress"><span style="width:42%"></span></div>
-            <p class="cropGap">Reported yield gap <b>9.5%</b></p>
-          </article>
-          <article class="cropTile" data-name="sorghum" data-type="revenue">
-            <div class="cropPic sorghumImage"><span>SORGHUM</span></div>
-            <div class="cropInfo">
-              <div><small>REVENUE HIGHLIGHT</small>
-                <h3>Sorghum</h3>
-              </div><strong>₦1.59B</strong>
-            </div>
-            <div class="cropProgress"><span style="width:18%"></span></div>
-            <p class="cropGap">Revenue value from report</p>
-          </article>
-          <article class="cropTile" data-name="millet" data-type="revenue">
-            <div class="cropPic milletImage"><span>MILLET</span></div>
-            <div class="cropInfo">
-              <div><small>REVENUE HIGHLIGHT</small>
-                <h3>Millet</h3>
-              </div><strong>₦1.44B</strong>
-            </div>
-            <div class="cropProgress"><span style="width:15%"></span></div>
-            <p class="cropGap">Revenue value from report</p>
-          </article>
+          <article class="cropTile" data-name="pepper" data-type="revenue"><div class="cropPic pepperImage"><span>PEPPER</span></div><div class="cropInfo"><div><small>TOP REVENUE</small><h3>Pepper</h3></div><strong>₦24.15B</strong></div><div class="cropProgress"><span style="width:100%"></span></div><p class="cropGap">Reported yield gap <b>Not stated</b></p></article>
+          <article class="cropTile" data-name="onion" data-type="revenue gap"><div class="cropPic onionImage"><span>ONION</span></div><div class="cropInfo"><div><small>TOP REVENUE</small><h3>Onion</h3></div><strong>₦24.01B</strong></div><div class="cropProgress"><span style="width:99%"></span></div><p class="cropGap">Reported yield gap <b>21.6%</b></p></article>
+          <article class="cropTile" data-name="yam" data-type="revenue"><div class="cropPic yamImage"><span>YAM</span></div><div class="cropInfo"><div><small>TOP REVENUE</small><h3>Yam</h3></div><strong>₦18.47B</strong></div><div class="cropProgress"><span style="width:76%"></span></div><p class="cropGap">Reported yield gap <b>16.4%</b></p></article>
+          <article class="cropTile" data-name="plantain" data-type="gap"><div class="cropPic plantainImage"><span>PLANTAIN</span></div><div class="cropInfo"><div><small>LOWEST GAP</small><h3>Plantain</h3></div><strong>5.2% gap</strong></div><div class="cropProgress"><span style="width:35%"></span></div><p class="cropGap">Lowest reported gap <b>5.2%</b></p></article>
+          <article class="cropTile" data-name="maize" data-type="revenue gap"><div class="cropPic maizeImage"><span>MAIZE</span></div><div class="cropInfo"><div><small>REVENUE + YIELD GAP</small><h3>Maize</h3></div><strong>₦2.68B</strong></div><div class="cropProgress"><span style="width:22%"></span></div><p class="cropGap">Reported yield gap <b>18.9%</b></p></article>
+          <article class="cropTile" data-name="banana" data-type="gap"><div class="cropPic bananaImage"><span>BANANA</span></div><div class="cropInfo"><div><small>YIELD GAP</small><h3>Banana</h3></div><strong>16.9% gap</strong></div><div class="cropProgress"><span style="width:66%"></span></div><p class="cropGap">Reported yield gap <b>16.9%</b></p></article>
+          <article class="cropTile" data-name="groundnut" data-type="gap"><div class="cropPic groundnutImage"><span>GROUNDNUT</span></div><div class="cropInfo"><div><small>YIELD GAP</small><h3>Groundnut</h3></div><strong>9.5% gap</strong></div><div class="cropProgress"><span style="width:42%"></span></div><p class="cropGap">Reported yield gap <b>9.5%</b></p></article>
+          <article class="cropTile" data-name="sorghum" data-type="revenue"><div class="cropPic sorghumImage"><span>SORGHUM</span></div><div class="cropInfo"><div><small>REVENUE HIGHLIGHT</small><h3>Sorghum</h3></div><strong>₦1.59B</strong></div><div class="cropProgress"><span style="width:18%"></span></div><p class="cropGap">Revenue value from report</p></article>
+          <article class="cropTile" data-name="millet" data-type="revenue"><div class="cropPic milletImage"><span>MILLET</span></div><div class="cropInfo"><div><small>REVENUE HIGHLIGHT</small><h3>Millet</h3></div><strong>₦1.44B</strong></div><div class="cropProgress"><span style="width:15%"></span></div><p class="cropGap">Revenue value from report</p></article>
         </div>
-        <p class="smallNote">The crop cards show selected reported values, not live market prices. Some crops in the
-          full dataset do not have a value displayed on this board.</p>
-        <div class="panel lotPanel">
-          <div>
-            <p class="smallTitle">SELL TOGETHER</p>
-            <h2>Pooled lots and buyer requests</h2>
-            <p class="muted">This part of the design is a marketplace concept. It is not connected to real buyers or
-              listings yet.</p>
-          </div>
-          <div class="lotCards">
-            <div class="smallLot"><span>YAM</span><b>Yam pooled lot</b><small>Example cooperative listing</small></div>
-            <div class="smallLot"><span>PEPPER</span><b>Pepper pooled lot</b><small>Example cooperative listing</small>
-            </div>
-            <div class="smallLot buyerLot"><span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg></span><b>Buyer requests</b><small>Find a suitable match</small></div>
-          </div>
-        </div>
+        <p class="smallNote">The crop cards show selected reported values, not live market prices. Some crops in the full dataset do not have a value displayed on this board.</p>
+        <div class="panel lotPanel"><div><p class="smallTitle">SELL TOGETHER</p><h2>Pooled lots and buyer requests</h2><p class="muted">This part of the design is a marketplace concept. It is not connected to real buyers or listings yet.</p></div><div class="lotCards"><div class="smallLot"><span>YAM</span><b>Yam pooled lot</b><small>Example cooperative listing</small></div><div class="smallLot"><span>PEPPER</span><b>Pepper pooled lot</b><small>Example cooperative listing</small></div><div class="smallLot buyerLot"><span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Buyer requests</b><small>Find a suitable match</small></div></div></div>
       </section>
 
       <section class="page" id="marketplacePage">
-        <div class="pageTitleRow">
-          <div>
-            <p class="smallTitle">THE MARKET</p>
-            <h1>Find strength in numbers</h1>
-            <p class="muted">See what’s moving, join pooled lots and respond to buyer demand.</p>
-          </div><button class="btn mainBtn" id="marketAdd">List a harvest <span><svg class="uiIcon inlineArrow"
-                viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg></span></button>
-        </div>
-        <div class="seasonPulse panel">
-          <div><span class="seasonIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3.5" y="5" width="17" height="16" rx="2" fill="none" stroke="currentColor"
-                  stroke-width="1.8" />
-                <path d="M7.5 3v4M16.5 3v4M4 9h16M8 12.5h2M14 12.5h2M8 16.5h2M14 16.5h2" stroke="currentColor"
-                  stroke-width="1.8" stroke-linecap="round" />
-              </svg></span>
-            <p class="smallTitle">SEASON PULSE</p>
-            <h2>Three moments to watch</h2>
-            <p class="muted">Peaks in March, July and October. May and November are quieter.</p>
-          </div>
-          <div class="seasonBars"><span style="height:38%">Jan</span><span style="height:42%">Feb</span><span
-              class="peak" style="height:88%">Mar</span><span style="height:54%">Apr</span><span class="quiet"
-              style="height:22%">May</span><span style="height:48%">Jun</span><span class="peak"
-              style="height:100%">Jul</span><span style="height:66%">Aug</span><span style="height:48%">Sep</span><span
-              class="peak" style="height:91%">Oct</span><span class="quiet" style="height:20%">Nov</span><span
-              style="height:45%">Dec</span></div>
-        </div>
-        <div class="sectionTitle">
-          <div>
-            <p class="smallTitle">MARKET SHARE BY REVENUE</p>
-            <h2>The crop board</h2>
-          </div>
-        </div>
-        <div class="marketCrops">
-          <article class="marketCrop pepperMarket"><small>Top crop</small>
-            <h3>Pepper</h3><b>₦24.15bn</b><span class="marketCropArrow"><svg class="uiIcon inlineArrow"
-                viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg></span>
-          </article>
-          <article class="marketCrop onionMarket"><small>Top crop</small>
-            <h3>Onion</h3><b>₦24.01bn</b><span class="marketCropArrow"><svg class="uiIcon inlineArrow"
-                viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg></span>
-          </article>
-          <article class="marketCrop yamMarket"><small>Top crop</small>
-            <h3>Yam</h3><b>₦18.45bn</b><span class="marketCropArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24"
-                aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg></span>
-          </article>
-          <article class="marketCrop maizeMarket"><small>Market crop</small>
-            <h3>Maize</h3><b>₦18.92bn</b><span class="marketCropArrow"><svg class="uiIcon inlineArrow"
-                viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg></span>
-          </article>
-          <article class="marketCrop tomatoMarket"><small>Market crop</small>
-            <h3>Tomato</h3><b>Featured crop</b><span class="marketCropArrow"><svg class="uiIcon inlineArrow"
-                viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg></span>
-          </article>
-          <article class="marketCrop milletMarket"><small>Discover</small>
-            <h3>Millet</h3><b>₦1.44bn</b><span class="marketCropArrow"><svg class="uiIcon inlineArrow"
-                viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg></span>
-          </article>
-        </div>
-        <div class="marketSearchRow"><input id="lotFind" placeholder="Search pooled lots..."><span
-            class="filterCaption">FILTER</span><select id="lotCrop">
-            <option value="all">CROPS</option>
-            <option>Pepper</option>
-            <option>Onion</option>
-            <option>Yam</option>
-          </select><select id="lotPlace">
-            <option value="all">LOCATION</option>
-            <option>Nsukka LGA</option>
-            <option>Udi LGA</option>
-            <option>Enugu North LGA</option>
-          </select><select id="lotType">
-            <option value="all">FARM TYPE</option>
-            <option>Smallholder</option>
-            <option>Cooperative</option>
-          </select></div>
-        <div class="marketBottom">
-          <div>
-            <div class="sectionTitle">
-              <div>
-                <p class="smallTitle">SELL TOGETHER</p>
-                <h2>Pooled lots</h2>
-              </div><small class="muted">Cooperatives earn ₦7.88bn, more than smallholders at ₦5.03bn.</small>
-            </div>
-            <div class="lotCards" id="pooledLots">
-              <article class="smallLot" data-crop="Pepper" data-location="Nsukka LGA" data-farm-type="Smallholder"><span
-                  class="lotCropTag">PEPPER</span><b>Pepper pooled lot</b><small class="lotLocation"><svg
-                    class="uiIcon locationIcon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z" fill="currentColor" />
-                  </svg> Nsukka LGA</small>
-                <div class="lotMeta"><span>00 kg</span><span>0 farmers</span></div>
-                <div class="lotProgress"><span style="width:72%"></span></div><small class="lotType">Smallholder -
-                  Volume pooled</small><button class="btn secondBtn joinLot" data-lot="Pepper">Join lot <svg
-                    class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" />
-                  </svg></button>
-              </article>
-              <article class="smallLot" data-crop="Onion" data-location="Udi LGA" data-farm-type="Smallholder"><span
-                  class="lotCropTag">ONION</span><b>Onion pooled lot</b><small class="lotLocation"><svg
-                    class="uiIcon locationIcon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z" fill="currentColor" />
-                  </svg> Udi LGA</small>
-                <div class="lotMeta"><span>00 kg</span><span>0 farmers</span></div>
-                <div class="lotProgress"><span style="width:48%"></span></div><small class="lotType">Smallholder -
-                  Volume pooled</small><button class="btn secondBtn joinLot" data-lot="Onion">Join lot <svg
-                    class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" />
-                  </svg></button>
-              </article>
-              <article class="smallLot" data-crop="Yam" data-location="Enugu North LGA" data-farm-type="Smallholder">
-                <span class="lotCropTag">YAM</span><b>Yam pooled lot</b><small class="lotLocation"><svg
-                    class="uiIcon locationIcon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z" fill="currentColor" />
-                  </svg> Enugu North LGA</small>
-                <div class="lotMeta"><span>00 kg</span><span>0 farmers</span></div>
-                <div class="lotProgress"><span style="width:81%"></span></div><small class="lotType">Smallholder -
-                  Volume pooled</small><button class="btn secondBtn joinLot" data-lot="Yam">Join lot <svg
-                    class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" />
-                  </svg></button>
-              </article>
-            </div>
-          </div>
-          <aside class="panel buyerPanel">
-            <p class="smallTitle">LIVE DEMAND</p>
-            <h2>Buyer requests</h2>
-            <div class="buyerEmpty"><svg class="uiIcon handshakeIcon" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="m2.5 9 4-3.5 4 1.2 1.8 1.7 1.8-1.7 3.5-1.2 4 3.5-2 2.2-2.2-1.1-2.1 2.1-2-1.2-2.1 2.1-2-1.2-2.2 1.1L2.5 9Z"
-                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                <path
-                  d="m8.1 9.3 3.1 2.3c.7.5 1.5.5 2.1-.1l1.4-1.4M6.1 11.4l-1.5 1.5 2.7 2.6 1.5-1.4m2.4-.2 2.2 2.1 1.4-1.4m.6-1 1.9 1.8 2.6-2.6-1.6-1.6"
-                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              </svg></div><b>No requests yet</b>
-            <p class="muted">New buyer demand will appear here with crop, quantity and needed-by date.</p>
-          </aside>
-        </div>
+        <div class="pageTitleRow"><div><p class="smallTitle">THE MARKET</p><h1>Find strength in numbers</h1><p class="muted">See what’s moving, join pooled lots and respond to buyer demand.</p></div><button class="btn mainBtn" id="marketAdd">List a harvest <span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+        <div class="seasonPulse panel"><div><span class="seasonIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3v4M16.5 3v4M4 9h16M8 12.5h2M14 12.5h2M8 16.5h2M14 16.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><p class="smallTitle">SEASON PULSE</p><h2>Three moments to watch</h2><p class="muted">Peaks in March, July and October. May and November are quieter.</p></div><div class="seasonBars"><span style="height:38%">Jan</span><span style="height:42%">Feb</span><span class="peak" style="height:88%">Mar</span><span style="height:54%">Apr</span><span class="quiet" style="height:22%">May</span><span style="height:48%">Jun</span><span class="peak" style="height:100%">Jul</span><span style="height:66%">Aug</span><span style="height:48%">Sep</span><span class="peak" style="height:91%">Oct</span><span class="quiet" style="height:20%">Nov</span><span style="height:45%">Dec</span></div></div>
+        <div class="sectionTitle"><div><p class="smallTitle">MARKET SHARE BY REVENUE</p><h2>The crop board</h2></div></div>
+        <div class="marketCrops"><article class="marketCrop pepperMarket"><small>Top crop</small><h3>Pepper</h3><b>₦24.15bn</b><span class="marketCropArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article><article class="marketCrop onionMarket"><small>Top crop</small><h3>Onion</h3><b>₦24.01bn</b><span class="marketCropArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article><article class="marketCrop yamMarket"><small>Top crop</small><h3>Yam</h3><b>₦18.45bn</b><span class="marketCropArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article><article class="marketCrop maizeMarket"><small>Market crop</small><h3>Maize</h3><b>₦18.92bn</b><span class="marketCropArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article><article class="marketCrop tomatoMarket"><small>Market crop</small><h3>Tomato</h3><b>Featured crop</b><span class="marketCropArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article><article class="marketCrop milletMarket"><small>Discover</small><h3>Millet</h3><b>₦1.44bn</b><span class="marketCropArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article></div>
+        <div class="marketSearchRow"><input id="lotFind" placeholder="Search pooled lots..."><span class="filterCaption">FILTER</span><select id="lotCrop"><option value="all">CROPS</option><option>Pepper</option><option>Onion</option><option>Yam</option></select><select id="lotPlace"><option value="all">LOCATION</option><option>Nsukka LGA</option><option>Udi LGA</option><option>Enugu North LGA</option></select><select id="lotType"><option value="all">FARM TYPE</option><option>Smallholder</option><option>Cooperative</option></select></div>
+        <div class="marketBottom"><div><div class="sectionTitle"><div><p class="smallTitle">SELL TOGETHER</p><h2>Pooled lots</h2></div><small class="muted">Cooperatives earn ₦7.88bn, more than smallholders at ₦5.03bn.</small></div><div class="lotCards" id="pooledLots"><article class="smallLot" data-crop="Pepper" data-location="Nsukka LGA" data-farm-type="Smallholder"><span class="lotCropTag">PEPPER</span><b>Pepper pooled lot</b><small class="lotLocation"><svg class="uiIcon locationIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z" fill="currentColor"/></svg> Nsukka LGA</small><div class="lotMeta"><span>00 kg</span><span>0 farmers</span></div><div class="lotProgress"><span style="width:72%"></span></div><small class="lotType">Smallholder - Volume pooled</small><button class="btn secondBtn joinLot" data-lot="Pepper">Join lot <svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="smallLot" data-crop="Onion" data-location="Udi LGA" data-farm-type="Smallholder"><span class="lotCropTag">ONION</span><b>Onion pooled lot</b><small class="lotLocation"><svg class="uiIcon locationIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z" fill="currentColor"/></svg> Udi LGA</small><div class="lotMeta"><span>00 kg</span><span>0 farmers</span></div><div class="lotProgress"><span style="width:48%"></span></div><small class="lotType">Smallholder - Volume pooled</small><button class="btn secondBtn joinLot" data-lot="Onion">Join lot <svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="smallLot" data-crop="Yam" data-location="Enugu North LGA" data-farm-type="Smallholder"><span class="lotCropTag">YAM</span><b>Yam pooled lot</b><small class="lotLocation"><svg class="uiIcon locationIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z" fill="currentColor"/></svg> Enugu North LGA</small><div class="lotMeta"><span>00 kg</span><span>0 farmers</span></div><div class="lotProgress"><span style="width:81%"></span></div><small class="lotType">Smallholder - Volume pooled</small><button class="btn secondBtn joinLot" data-lot="Yam">Join lot <svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article></div></div><aside class="panel buyerPanel"><p class="smallTitle">LIVE DEMAND</p><h2>Buyer requests</h2><div class="buyerEmpty"><svg class="uiIcon handshakeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 4-3.5 4 1.2 1.8 1.7 1.8-1.7 3.5-1.2 4 3.5-2 2.2-2.2-1.1-2.1 2.1-2-1.2-2.1 2.1-2-1.2-2.2 1.1L2.5 9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m8.1 9.3 3.1 2.3c.7.5 1.5.5 2.1-.1l1.4-1.4M6.1 11.4l-1.5 1.5 2.7 2.6 1.5-1.4m2.4-.2 2.2 2.1 1.4-1.4m.6-1 1.9 1.8 2.6-2.6-1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>No requests yet</b><p class="muted">New buyer demand will appear here with crop, quantity and needed-by date.</p></aside></div>
       </section>
       <section class="page" id="farmPage">
-        <div class="pageTitleRow">
-          <div>
-            <p class="smallTitle">MY FARM</p>
-            <h1>Grow with better signals</h1>
-            <p class="muted">Track your harvest, understand losses and plan around the season.</p>
-          </div><button class="btn mainBtn" id="farmAddHarvest">Add harvest <span><svg class="uiIcon inlineArrow"
-                viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg></span></button>
-        </div>
-        <div class="farmEmpty">
-          <div class="farmIcon"><svg class="uiIcon wheatIcon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 21V4M12 8 8 5M12 12 7 9M12 16 7 13M12 8l4-3M12 12l5-3M12 16l5-3" fill="none"
-                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              <path
-                d="M8 5c-2.5.2-3.2-1.2-3.4-3.1C7 2 8.1 3 8 5ZM7 9c-2.5.2-3.2-1.2-3.4-3.1C6 6 7.1 7 7 9ZM7 13c-2.5.2-3.2-1.2-3.4-3.1C6 10 7.1 11 7 13ZM16 5c2.5.2 3.2-1.2 3.4-3.1C17 2 15.9 3 16 5ZM17 9c2.5.2 3.2-1.2 3.4-3.1C18 6 16.9 7 17 9ZM17 13c2.5.2 3.2-1.2 3.4-3.1C18 10 16.9 11 17 13Z"
-                fill="currentColor" />
-            </svg></div>
-          <div>
-            <p class="smallTitle">YOUR HARVEST</p>
-            <h2 id="harvestTitle">Add your first harvest</h2>
-            <p id="harvestText">You have not added a harvest yet. Start tracking yield and find farmers to sell with.
-            </p>
-          </div>
-        </div>
-        <div class="farmTabs"><button class="active" data-farm-tab="yield">Yield tracker</button><button
-            data-farm-tab="health">Farm health</button><button data-farm-tab="calendar">Seasonal
-            calendar</button><button data-farm-tab="coops">My cooperatives</button></div>
-        <div class="farmContent" id="farmTabContent">
-          <div class="benchPanel">
-            <div>
-              <p class="smallTitle">BENCHMARKS</p>
-              <h2>Know what good looks like</h2>
-            </div>
-            <div><small>Platform average gap</small><strong>15.1%</strong></div>
-            <div><small>Widest gap</small><strong>Onion - 21.6%</strong></div>
-            <div><small>Best result</small><strong>Plantain - 5.2%</strong></div>
-          </div>
-          <div class="farmNote">
-            <div class="farmIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2.8C9.2 7 5.2 10.7 5.2 15a6.8 6.8 0 0 0 13.6 0C18.8 10.7 14.8 7 12 2.8Z" fill="none"
-                  stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-                <path d="M12 8.7c-1.5 2.2-3.4 4-3.4 6.1a3.4 3.4 0 0 0 6.8 0c0-2.1-1.9-3.9-3.4-6.1Z" fill="none"
-                  stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
-              </svg></div>
-            <div>
-              <h3>No single cause dominates</h3>
-              <p>Poor soil, disease, labour shortage, storage loss and pest attack each appear in 330–352 records.</p>
-            </div>
-          </div>
+        <div class="pageTitleRow"><div><p class="smallTitle">MY FARM</p><h1>Grow with better signals</h1><p class="muted">Track your harvest, understand losses and plan around the season.</p></div><button class="btn mainBtn" id="farmAddHarvest">Add harvest <span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+        <div class="farmEmpty"><div class="farmIcon"><svg class="uiIcon wheatIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M12 8 8 5M12 12 7 9M12 16 7 13M12 8l4-3M12 12l5-3M12 16l5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 5c-2.5.2-3.2-1.2-3.4-3.1C7 2 8.1 3 8 5ZM7 9c-2.5.2-3.2-1.2-3.4-3.1C6 6 7.1 7 7 9ZM7 13c-2.5.2-3.2-1.2-3.4-3.1C6 10 7.1 11 7 13ZM16 5c2.5.2 3.2-1.2 3.4-3.1C17 2 15.9 3 16 5ZM17 9c2.5.2 3.2-1.2 3.4-3.1C18 6 16.9 7 17 9ZM17 13c2.5.2 3.2-1.2 3.4-3.1C18 10 16.9 11 17 13Z" fill="currentColor"/></svg></div><div><p class="smallTitle">YOUR HARVEST</p><h2 id="harvestTitle">Add your first harvest</h2><p id="harvestText">You have not added a harvest yet. Start tracking yield and find farmers to sell with.</p></div></div>
+        <div class="farmTabs"><button class="active" data-farm-tab="yield">Yield tracker</button><button data-farm-tab="health">Farm health</button><button data-farm-tab="calendar">Seasonal calendar</button><button data-farm-tab="coops">My cooperatives</button></div>
+        <div class="farmContent" id="farmTabContent"><div class="benchPanel"><div><p class="smallTitle">BENCHMARKS</p><h2>Know what good looks like</h2></div><div><small>Platform average gap</small><strong>15.1%</strong></div><div><small>Widest gap</small><strong>Onion - 21.6%</strong></div><div><small>Best result</small><strong>Plantain - 5.2%</strong></div></div><div class="farmNote"><div class="farmIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8C9.2 7 5.2 10.7 5.2 15a6.8 6.8 0 0 0 13.6 0C18.8 10.7 14.8 7 12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8.7c-1.5 2.2-3.4 4-3.4 6.1a3.4 3.4 0 0 0 6.8 0c0-2.1-1.9-3.9-3.4-6.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div><h3>No single cause dominates</h3><p>Poor soil, disease, labour shortage, storage loss and pest attack each appear in 330–352 records.</p></div></div>
       </section>
       <section class="page" id="insightsPage">
-        <div class="pageTitleRow">
-          <div>
-            <p class="smallTitle">AGRICULTURAL INSIGHTS</p>
-            <h1>Grow with better signals</h1>
-            <p class="muted">Use historical patterns to ask better questions and plan ahead.</p>
-          </div><span class="periodChip">Analysis period · 2018–2023</span>
-        </div>
-        <div class="insightBox">
-          <div><span class="smallTitle light">INSIGHT SUMMARY</span>
-            <h2>Turn farm data into next steps.</h2>
-            <p>These recommendations are based on the supplied historical report, not real-time farm monitoring.</p>
-          </div><span class="bannerLeaf"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.5 3.5C11 3.2 5.1 5.2 4 11c-.8 4.3 2.2 7.2 6.1 6.2 6-1.5 8.5-7.4 10.4-13.7Z" fill="none"
-                stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-              <path d="M3.5 21c4-6 8.1-9.2 13.5-12.5" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" />
-            </svg></span>
-        </div>
-        <div class="insightGrid">
-          <article class="insightText"><small>YIELD GAP</small><strong>15.1%</strong>
-            <p>Expected production compared with actual.</p>
-          </article>
-          <article class="insightText"><small>DIRECT LOSS</small><strong>64,520 t</strong>
-            <p>Reported direct quantity lost.</p>
-          </article>
-          <article class="insightText"><small>REVENUE LEADERS</small><strong>Pepper · Onion · Yam</strong>
-            <p>Top three by reported revenue.</p>
-          </article>
-          <article class="insightText"><small>FARM TYPE GAP</small><strong>88.1% / 2.8%</strong>
-            <p>Commercial vs smallholder revenue share.</p>
-          </article>
-        </div>
-        <div class="sectionTitle">
-          <div>
-            <h2>Recommendations</h2>
-            <p class="muted">Practical topics to review with your farm team</p>
-          </div><span class="softTag">Report-based</span>
-        </div>
+        <div class="pageTitleRow"><div><p class="smallTitle">AGRICULTURAL INSIGHTS</p><h1>Grow with better signals</h1><p class="muted">Use historical patterns to ask better questions and plan ahead.</p></div><span class="periodChip">Analysis period · 2018–2023</span></div>
+        <div class="insightBox"><div><span class="smallTitle light">INSIGHT SUMMARY</span><h2>Turn farm data into next steps.</h2><p>These recommendations are based on the supplied historical report, not real-time farm monitoring.</p></div><span class="bannerLeaf"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5C11 3.2 5.1 5.2 4 11c-.8 4.3 2.2 7.2 6.1 6.2 6-1.5 8.5-7.4 10.4-13.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 21c4-6 8.1-9.2 13.5-12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+        <div class="insightGrid"><article class="insightText"><small>YIELD GAP</small><strong>15.1%</strong><p>Expected production compared with actual.</p></article><article class="insightText"><small>DIRECT LOSS</small><strong>64,520 t</strong><p>Reported direct quantity lost.</p></article><article class="insightText"><small>REVENUE LEADERS</small><strong>Pepper · Onion · Yam</strong><p>Top three by reported revenue.</p></article><article class="insightText"><small>FARM TYPE GAP</small><strong>88.1% / 2.8%</strong><p>Commercial vs smallholder revenue share.</p></article></div>
+        <div class="sectionTitle"><div><h2>Recommendations</h2><p class="muted">Practical topics to review with your farm team</p></div><span class="softTag">Report-based</span></div>
         <div class="recommendList">
-          <article class="recommendCard"><span class="recNumber">01</span>
-            <div><span class="recTag">YIELD IMPROVEMENT</span>
-              <h3>Review the yield gap crop by crop</h3>
-              <p>Compare actual and expected yield for each crop and investigate input, soil, labour and weather
-                conditions before deciding on an intervention.</p>
-              <div class="recMeta"><span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" />
-                  </svg> Yield tracking</span><span>Data-based review</span></div>
-            </div><span class="recArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg></span>
-          </article>
-          <article class="recommendCard"><span class="recNumber">02</span>
-            <div><span class="recTag goldTag">POST-HARVEST</span>
-              <h3>Plan storage and transport earlier</h3>
-              <p>The report records 64,520 tons of direct losses. Review handling, storage capacity, collection timing
-                and transport arrangements around harvest.</p>
-              <div class="recMeta"><span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" />
-                  </svg> Loss prevention</span><span>Harvest planning</span></div>
-            </div><span class="recArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg></span>
-          </article>
-          <article class="recommendCard"><span class="recNumber">03</span>
-            <div><span class="recTag greenTag">CROP REVENUE</span>
-              <h3>Study high-revenue crop opportunities</h3>
-              <p>Pepper, Onion and Yam lead reported revenue. Compare costs, yield gaps and local demand before changing
-                crop choices.</p>
-              <div class="recMeta"><span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" />
-                  </svg> Revenue review</span><span>Crop comparison</span></div>
-            </div><span class="recArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg></span>
-          </article>
-          <article class="recommendCard"><span class="recNumber">04</span>
-            <div><span class="recTag brownTag">DATA QUALITY</span>
-              <h3>Keep farm records consistent</h3>
-              <p>Record crop, location, dates, quantity and loss details in a consistent format to make future
-                comparisons more reliable.</p>
-              <div class="recMeta"><span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" />
-                  </svg> Record keeping</span><span>Data quality</span></div>
-            </div><span class="recArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg></span>
-          </article>
-          <article class="recommendCard"><span class="recNumber">05</span>
-            <div><span class="recTag">SMALLHOLDER SUPPORT</span>
-              <h3>Make the platform easier for smallholder farmers</h3>
-              <p>The report says smallholders are 56% of farms but account for 2.8% of revenue, while commercial farms
-                account for 88.1%. A simpler low-data mobile flow and group selling tools can help address this gap.</p>
-              <div class="recMeta"><span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" />
-                  </svg> Mobile-first design</span><span>Group selling</span></div>
-            </div><span class="recArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg></span>
-          </article>
+          <article class="recommendCard"><span class="recNumber">01</span><div><span class="recTag">YIELD IMPROVEMENT</span><h3>Review the yield gap crop by crop</h3><p>Compare actual and expected yield for each crop and investigate input, soil, labour and weather conditions before deciding on an intervention.</p><div class="recMeta"><span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Yield tracking</span><span>Data-based review</span></div></div><span class="recArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+          <article class="recommendCard"><span class="recNumber">02</span><div><span class="recTag goldTag">POST-HARVEST</span><h3>Plan storage and transport earlier</h3><p>The report records 64,520 tons of direct losses. Review handling, storage capacity, collection timing and transport arrangements around harvest.</p><div class="recMeta"><span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Loss prevention</span><span>Harvest planning</span></div></div><span class="recArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+          <article class="recommendCard"><span class="recNumber">03</span><div><span class="recTag greenTag">CROP REVENUE</span><h3>Study high-revenue crop opportunities</h3><p>Pepper, Onion and Yam lead reported revenue. Compare costs, yield gaps and local demand before changing crop choices.</p><div class="recMeta"><span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Revenue review</span><span>Crop comparison</span></div></div><span class="recArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+          <article class="recommendCard"><span class="recNumber">04</span><div><span class="recTag brownTag">DATA QUALITY</span><h3>Keep farm records consistent</h3><p>Record crop, location, dates, quantity and loss details in a consistent format to make future comparisons more reliable.</p><div class="recMeta"><span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Record keeping</span><span>Data quality</span></div></div><span class="recArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+          <article class="recommendCard"><span class="recNumber">05</span><div><span class="recTag">SMALLHOLDER SUPPORT</span><h3>Make the platform easier for smallholder farmers</h3><p>The report says smallholders are 56% of farms but account for 2.8% of revenue, while commercial farms account for 88.1%. A simpler low-data mobile flow and group selling tools can help address this gap.</p><div class="recMeta"><span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Mobile-first design</span><span>Group selling</span></div></div><span class="recArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
         </div>
-        <div class="noticePanel"><span class="noticeMark">i</span>
-          <p><b>Interpretation note:</b> These are planning prompts from a historical dataset. They do not identify the
-            cause of a particular farmer’s yield or loss.</p>
-        </div>
+        <div class="noticePanel"><span class="noticeMark">i</span><p><b>Interpretation note:</b> These are planning prompts from a historical dataset. They do not identify the cause of a particular farmer’s yield or loss.</p></div>
       </section>
 
       <section class="page" id="accountPage">
-        <div class="pageTitleRow">
-          <div>
-            <p class="smallTitle">MY PROFILE</p>
-            <h1>Your Account</h1>
-            <p class="muted">Manage your account here</p>
-          </div>
-        </div>
-        <div class="accountInfo panel"><span class="accountAvatar" id="userPic">NE</span>
-          <div>
-            <h2 id="userName">Farmer Name</h2>
-            <p id="userEmail" class="muted">Smallholder Farmer - Enugu State</p>
-          </div><button class="btn outlineBtn" id="editProfile">Edit details</button>
-        </div>
+        <div class="pageTitleRow"><div><p class="smallTitle">MY PROFILE</p><h1>Your Account</h1><p class="muted">Manage your account here</p></div></div>
+        <div class="accountInfo panel"><span class="accountAvatar" id="userPic">NE</span><div><h2 id="userName">Farmer Name</h2><p id="userEmail" class="muted">Smallholder Farmer - Enugu State</p></div><button class="btn outlineBtn" id="editProfile">Edit details</button></div>
         <div class="accountCols">
-          <form class="panel profileForm" id="profileForm">
-            <div class="panelTitle">
-              <div>
-                <p class="smallTitle">MY DETAILS</p>
-                <h2>Personal information</h2>
-              </div><span class="profileEditMark"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 5H5a2 2 0 0 0-2 2v12h12a2 2 0 0 0 2-2v-4M14 3h7v7M21 3l-9 9-4 1 1-4 9-9" fill="none"
-                    stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-                </svg></span>
-            </div><label>Name:<input id="myName" disabled required minlength="2"></label><label>Phone number:<input
-                id="myPhone" disabled type="tel" placeholder="Not added"></label><label>LGA:<input id="myPlace" disabled
-                placeholder="Select one of 32 LGAs"></label><label>Farm type:<select id="myFarmType" disabled>
-                <option>Smallholder</option>
-                <option>Commercial</option>
-                <option>Cooperative</option>
-                <option>Contract farmer</option>
-              </select></label><label>Farm size:<input id="myFarmSize" disabled
-                placeholder="e.g. 2 hectares"></label><label>Crops grown:<select id="myCrops" disabled>
-                <option value="">Select from 18 crops</option>
-                <option>Pepper</option>
-                <option>Onion</option>
-                <option>Yam</option>
-                <option>Maize</option>
-                <option>Tomato</option>
-                <option>Plantain</option>
-                <option>Millet</option>
-                <option>Groundnut</option>
-                <option>Sorghum</option>
-              </select></label><label class="emailField">Email<input id="myEmail" type="email" disabled></label><button
-              class="btn mainBtn" type="submit">Save changes <span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24"
-                  aria-hidden="true">
-                  <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg></span></button>
-            <p class="formStatus" id="myStatus"></p>
-          </form>
-          <div class="accountSide">
-            <div class="panel accountPrefs">
-              <div class="panelTitle">
-                <div>
-                  <p class="smallTitle">SETTINGS</p>
-                  <h2>Preferences</h2>
-                </div>
-              </div><label class="settingRow"><span class="settingLead"><span class="settingIcon"><svg class="uiIcon"
-                      viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" fill="none" stroke="currentColor"
-                        stroke-width="1.7" />
-                      <path
-                        d="m19.4 13.7 1.2 1-1.7 3-1.5-.6a7.7 7.7 0 0 1-1.5.9l-.3 1.6h-3.5l-.3-1.6a7.7 7.7 0 0 1-1.5-.9l-1.5.6-1.7-3 1.2-1a7.1 7.1 0 0 1 0-1.8l-1.2-1 1.7-3 1.5.6a7.7 7.7 0 0 1 1.5-.9l.3-1.6h3.5l.3 1.6a7.7 7.7 0 0 1 1.5.9l1.5-.6 1.7 3-1.2 1a7.1 7.1 0 0 1 0 1.8Z"
-                        fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
-                    </svg></span><span><b>Language</b><small>English</small></span></span><select id="myLanguage"
-                  aria-label="Language">
-                  <option>English</option>
-                  <option>Igbo</option>
-                  <option>Yoruba</option>
-                  <option>Hausa</option>
-                </select></label><label class="settingRow"><span class="settingLead"><span class="settingIcon"><svg
-                      class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M18 9.5a6 6 0 0 0-12 0c0 7-2 7-2 8.5h16c0-1.5-2-1.5-2-8.5Z" fill="none"
-                        stroke="currentColor" stroke-width="1.7" />
-                      <path d="M9.5 21h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-                    </svg></span><span><b>Notifications</b><small>Past alerts, seasonal reminders,
-                      offers</small></span></span><input type="checkbox" id="myNotifications" checked></label><label
-                class="settingRow"><span class="settingLead"><span class="settingIcon"><svg class="uiIcon"
-                      viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"
-                        stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-                      <circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="1.7" />
-                    </svg></span><span><b>Data saver</b><small>Reduce image and chart data</small></span></span><input
-                  type="checkbox" id="saveData"></label>
-            </div>
-            <div class="panel supportPrefs">
-              <p class="smallTitle">HELP &amp; SUPPORT</p><button class="settingRow settingBtn" id="helpButton"><span
-                  class="settingLead"><span class="settingIcon"><svg class="uiIcon" viewBox="0 0 24 24"
-                      aria-hidden="true">
-                      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7" />
-                      <path d="M9.5 9a2.6 2.6 0 1 1 4.3 2c-1.1.9-1.8 1.2-1.8 2.7M12 17.2v.1" fill="none"
-                        stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-                    </svg></span><span><b>FAQs</b></span></span><span class="settingArrow"><svg
-                    class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" />
-                  </svg></span></button><button class="settingRow settingBtn" id="contactButton"><span
-                  class="settingLead"><span class="settingIcon"><svg class="uiIcon" viewBox="0 0 24 24"
-                      aria-hidden="true">
-                      <path d="m3 10 4-3 4 1 2-1 5 1 3 3-2.5 2-2-1-2 2-2-1-2 2-2-1-2 1.5L3 13.5z" fill="none"
-                        stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
-                      <path d="m8 8 3 2 2.5-.8 4 2.5" fill="none" stroke="currentColor" stroke-width="1.5"
-                        stroke-linecap="round" />
-                    </svg></span><span><b>Contact Support</b></span></span><span class="settingArrow"><svg
-                    class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" />
-                  </svg></span></button><button class="settingRow settingBtn dangerRow" id="logoutAccount"><span
-                  class="settingLead"><span class="settingIcon"><svg class="uiIcon" viewBox="0 0 24 24"
-                      aria-hidden="true">
-                      <path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10" fill="none"
-                        stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-                      <path d="M13 8l4 4-4 4M17 12H8" fill="none" stroke="currentColor" stroke-width="1.7"
-                        stroke-linecap="round" stroke-linejoin="round" />
-                    </svg></span><span><b>Log out</b></span></span><span class="settingArrow"><svg
-                    class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" />
-                  </svg></span></button>
-            </div>
-          </div>
+          <form class="panel profileForm" id="profileForm"><div class="panelTitle"><div><p class="smallTitle">MY DETAILS</p><h2>Personal information</h2></div><span class="profileEditMark"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5H5a2 2 0 0 0-2 2v12h12a2 2 0 0 0 2-2v-4M14 3h7v7M21 3l-9 9-4 1 1-4 9-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><label>Name:<input id="myName" disabled required minlength="2"></label><label>Phone number:<input id="myPhone" disabled type="tel" placeholder="Not added"></label><label>LGA:<input id="myPlace" disabled placeholder="Select one of 32 LGAs"></label><label>Farm type:<select id="myFarmType" disabled><option>Smallholder</option><option>Commercial</option><option>Cooperative</option><option>Contract farmer</option></select></label><label>Farm size:<input id="myFarmSize" disabled placeholder="e.g. 2 hectares"></label><label>Crops grown:<select id="myCrops" disabled><option value="">Select from 18 crops</option><option>Pepper</option><option>Onion</option><option>Yam</option><option>Maize</option><option>Tomato</option><option>Plantain</option><option>Millet</option><option>Groundnut</option><option>Sorghum</option></select></label><label class="emailField">Email<input id="myEmail" type="email" disabled></label><button class="btn mainBtn" type="submit">Save changes <span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><p class="formStatus" id="myStatus"></p></form>
+          <div class="accountSide"><div class="panel accountPrefs"><div class="panelTitle"><div><p class="smallTitle">SETTINGS</p><h2>Preferences</h2></div></div><label class="settingRow"><span class="settingLead"><span class="settingIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m19.4 13.7 1.2 1-1.7 3-1.5-.6a7.7 7.7 0 0 1-1.5.9l-.3 1.6h-3.5l-.3-1.6a7.7 7.7 0 0 1-1.5-.9l-1.5.6-1.7-3 1.2-1a7.1 7.1 0 0 1 0-1.8l-1.2-1 1.7-3 1.5.6a7.7 7.7 0 0 1 1.5-.9l.3-1.6h3.5l.3 1.6a7.7 7.7 0 0 1 1.5.9l1.5-.6 1.7 3-1.2 1a7.1 7.1 0 0 1 0 1.8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span><b>Language</b><small>English</small></span></span><select id="myLanguage" aria-label="Language"><option>English</option><option>Igbo</option><option>Yoruba</option><option>Hausa</option></select></label><label class="settingRow"><span class="settingLead"><span class="settingIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9.5a6 6 0 0 0-12 0c0 7-2 7-2 8.5h16c0-1.5-2-1.5-2-8.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 21h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><b>Notifications</b><small>Past alerts, seasonal reminders, offers</small></span></span><input type="checkbox" id="myNotifications" checked></label><label class="settingRow"><span class="settingLead"><span class="settingIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span><b>Data saver</b><small>Reduce image and chart data</small></span></span><input type="checkbox" id="saveData"></label></div><div class="panel supportPrefs"><p class="smallTitle">HELP &amp; SUPPORT</p><button class="settingRow settingBtn" id="helpButton"><span class="settingLead"><span class="settingIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 9a2.6 2.6 0 1 1 4.3 2c-1.1.9-1.8 1.2-1.8 2.7M12 17.2v.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><b>How to use AgroMetrics</b></span></span><span class="settingArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><button class="settingRow settingBtn" id="contactButton"><span class="settingLead"><span class="settingIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 4-3 4 1 2-1 5 1 3 3-2.5 2-2-1-2 2-2-1-2 2-2-1-2 1.5L3 13.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8 8 3 2 2.5-.8 4 2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span><b>Contact Support</b></span></span><span class="settingArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><button class="settingRow settingBtn dangerRow" id="logoutAccount"><span class="settingLead"><span class="settingIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M13 8l4 4-4 4M17 12H8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Sign out</b><small>End this session on this browser</small></span></span><span class="settingArrow"><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div></div>
         </div>
-        <div class="profileSummaryGrid">
-          <article class="panel profileSummary">
-            <p class="smallTitle">MY ACTIVITY</p>
-            <h3>Know what good looks like</h3>
-            <div class="summaryEmpty"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7" />
-                <path d="m8 12 2.5 2.5L16.5 9" fill="none" stroke="currentColor" stroke-width="1.7"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg><span>Yield benchmarks and farm performance</span></div>
-          </article>
-          <article class="panel profileSummary">
-            <p class="smallTitle">EARNINGS</p>
-            <h3>Revenue history</h3>
-            <div class="summaryEmpty"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 19V9m6 10V5m6 14v-7m4 7V3" fill="none" stroke="currentColor" stroke-width="1.7"
-                  stroke-linecap="round" />
-              </svg><span>Your earning will appear here</span></div>
-          </article>
-          <article class="panel profileSummary">
-            <p class="smallTitle">COOPERATIVE MEMBERSHIP</p>
-            <h3>Orders and offers</h3>
-            <div class="summaryEmpty"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6" />
-                <circle cx="17" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6" />
-                <path d="M3.5 19c.4-3.2 2.3-5 5.5-5s5.1 1.8 5.5 5M14 14.5c3.6-.9 6.1.8 6.5 3.8" fill="none"
-                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-              </svg><span>You are not in a cooperative yet</span></div>
-          </article>
-        </div>
-
+        <div class="profileSummaryGrid"><article class="panel profileSummary"><p class="smallTitle">MY ACTIVITY</p><h3>Know what good looks like</h3><div class="summaryEmpty"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16.5 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Yield benchmarks and farm performance</span></div></article><article class="panel profileSummary"><p class="smallTitle">EARNINGS</p><h3>Revenue history</h3><div class="summaryEmpty"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m6 10V5m6 14v-7m4 7V3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Your earning will appear here</span></div></article><article class="panel profileSummary"><p class="smallTitle">COOPERATIVE MEMBERSHIP</p><h3>Orders and offers</h3><div class="summaryEmpty"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 19c.4-3.2 2.3-5 5.5-5s5.1 1.8 5.5 5M14 14.5c3.6-.9 6.1.8 6.5 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>You are not in a cooperative yet</span></div></article></div>
+        
       </section>
     </main>
-    <nav class="phoneNav"><button class="active" data-page="dashboard"><span><svg class="uiIcon" viewBox="0 0 24 24"
-            aria-hidden="true">
-            <path d="M3 10.8 12 3l9 7.8v9.1a1.1 1.1 0 0 1-1.1 1.1H4.1A1.1 1.1 0 0 1 3 19.9z" fill="currentColor" />
-            <path d="M9 21v-7h6v7" fill="#24451a" stroke="#24451a" stroke-width=".5" />
-          </svg></span>Home</button><button data-page="marketplace"><span><svg class="uiIcon" viewBox="0 0 24 24"
-            aria-hidden="true">
-            <path d="M4 9.5h16v10.8H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-            <path
-              d="M3 9.5 5.1 4h13.8L21 9.5a2.4 2.4 0 0 1-4.2 1.3 2.4 2.4 0 0 1-4.8 0 2.4 2.4 0 0 1-4.8 0A2.4 2.4 0 0 1 3 9.5Z"
-              fill="currentColor" />
-            <path d="M8 20.3v-5.6h4.5v5.6" fill="none" stroke="currentColor" stroke-width="1.6" />
-          </svg></span>Market</button><button data-page="farm"><span><svg class="uiIcon tractorIcon" viewBox="0 0 24 24"
-            aria-hidden="true">
-            <path d="M3 13.2h9.1l2.4 3.2h3.7v-5.1l-3-2.4h-4.1V6.5H6.4v6.7" fill="none" stroke="currentColor"
-              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M12.2 8.9h3.2l3 2.4h2.1v5.1h-2.5" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="6.6" cy="17.1" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8" />
-            <circle cx="17.2" cy="17.1" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8" />
-            <path d="M2.5 13.2h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-          </svg></span>My Farm</button></nav>
+    <nav class="phoneNav"><button class="active" data-page="dashboard"><span><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.1a1.1 1.1 0 0 1-1.1 1.1H4.1A1.1 1.1 0 0 1 3 19.9z" fill="currentColor"/><path d="M9 21v-7h6v7" fill="#24451a" stroke="#24451a" stroke-width=".5"/></svg></span>Home</button><button data-page="marketplace"><span><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16v10.8H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 9.5 5.1 4h13.8L21 9.5a2.4 2.4 0 0 1-4.2 1.3 2.4 2.4 0 0 1-4.8 0 2.4 2.4 0 0 1-4.8 0A2.4 2.4 0 0 1 3 9.5Z" fill="currentColor"/><path d="M8 20.3v-5.6h4.5v5.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>Market</button><button data-page="farm"><span><svg class="uiIcon tractorIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.2h9.1l2.4 3.2h3.7v-5.1l-3-2.4h-4.1V6.5H6.4v6.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 8.9h3.2l3 2.4h2.1v5.1h-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.6" cy="17.1" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="17.1" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 13.2h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>My Farm</button></nav>
   </div>
 
   <div class="modalBg" id="harvestBox">
-    <div class="modalBox"><button class="closeModal" id="closeHarvestBox" aria-label="Close"><svg class="uiIcon"
-          viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-        </svg></button>
-      <p class="smallTitle">FARM RECORD</p>
-      <h2>Add a harvest</h2>
-      <p class="muted">Save a harvest entry to your account.</p>
-      <form id="harvestForm" class="harvestForm"><label>Crop<select id="cropName" required>
-            <option value="">Choose crop</option>
-            <option>Pepper</option>
-            <option>Onion</option>
-            <option>Yam</option>
-            <option>Maize</option>
-            <option>Millet</option>
-            <option>Sorghum</option>
-            <option>Plantain</option>
-            <option>Groundnut</option>
-            <option>Banana</option>
-          </select></label><label>Quantity (tons)<input id="cropAmount" type="number" min="0.01" step="0.01" required
-            placeholder="e.g. 2.5"></label><label>Harvest date<input id="cropDate" type="date"
-            required></label><label>Location / LGA<input id="cropPlace" placeholder="Enter LGA"></label><button
-          class="btn mainBtn fullWidth" type="submit">Save harvest <span><svg class="uiIcon inlineArrow"
-              viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" />
-            </svg></span></button>
-        <p class="formStatus" id="cropStatus"></p>
-      </form>
-    </div>
+    <div class="modalBox"><button class="closeModal" id="closeHarvestBox" aria-label="Close"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><p class="smallTitle">FARM RECORD</p><h2>Add a harvest</h2><p class="muted">Save a harvest entry to your account.</p><form id="harvestForm" class="harvestForm"><label>Crop<select id="cropName" required><option value="">Choose crop</option><option>Pepper</option><option>Onion</option><option>Yam</option><option>Maize</option><option>Millet</option><option>Sorghum</option><option>Plantain</option><option>Groundnut</option><option>Banana</option></select></label><label>Quantity (tons)<input id="cropAmount" type="number" min="0.01" step="0.01" required placeholder="e.g. 2.5"></label><label>Harvest date<input id="cropDate" type="date" required></label><label>Location / LGA<input id="cropPlace" placeholder="Enter LGA"></label><button class="btn mainBtn fullWidth" type="submit">Save harvest <span><svg class="uiIcon inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><p class="formStatus" id="cropStatus"></p></form></div>
   </div>
   <div class="toast" id="toast" role="status"></div>
   <script src="script.js"></script>
 </body>
-
 </html>
