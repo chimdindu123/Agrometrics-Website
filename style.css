@@ -680,3 +680,98 @@
 .farmEmpty .wheatIcon{width:25px;height:25px}
 .farmNote .farmIcon{color:#875b0d}
 @media(max-width:820px){.farmEmpty{grid-template-columns:40px minmax(0,1fr)}}
+
+/* Authentication screens: close mobile match to the supplied AgroMetrics Figma frames. */
+.loginPage { min-height:100vh; min-height:100svh; padding:92px 24px 28px; }
+.loginPage .bgPhoto {
+  background-image:linear-gradient(rgba(17,38,10,.77),rgba(17,38,10,.77)),url('assets/vegetables.png');
+  background-position:center center; background-size:cover;
+}
+.loginPage .logo { top:77px; left:34px; }
+.loginPage .logo img { width:126px; max-width:42vw; }
+.loginBox { width:min(100%,654px); padding:30px 24px 22px; border-radius:17px; background:rgba(198,193,151,.34); border:1px solid rgba(246,247,226,.72); backdrop-filter:blur(13px); -webkit-backdrop-filter:blur(13px); }
+.loginBox h1 { font-family:'DM Sans',Arial,sans-serif; font-size:17px; font-weight:500; letter-spacing:0; line-height:1.3; margin:0 0 4px; }
+.loginBox .introText { font-size:10px; line-height:1.45; margin:0 0 15px; }
+.loginBox .userForm { gap:9px; }
+.loginBox .userForm label { gap:5px; font-size:12px; line-height:1.2; }
+.loginBox .userForm label > input,
+.loginBox .authInputWrap > input { min-height:36px; height:36px; padding:8px 12px 8px 39px; border-radius:8px; background-color:#fbfbfc; border:1px solid #e2e5dc; font-size:11px; font-weight:400; }
+.loginBox .userForm input::placeholder { color:#9da1a5; opacity:1; }
+.loginBox .authInputWrap { position:relative; display:block; }
+.loginBox .authInputWrap:before { content:""; position:absolute; z-index:2; left:12px; top:50%; transform:translateY(-50%); width:17px; height:17px; background-repeat:no-repeat; background-position:center; background-size:contain; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23999d9d' d='M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1zm2 0h6V7a3 3 0 0 0-6 0v3z'/%3E%3C/svg%3E"); }
+.loginBox .passwordToggle { position:absolute; z-index:3; right:9px; top:50%; transform:translateY(-50%); width:23px; height:25px; padding:3px; border:0; background:transparent; color:#999d9d; display:grid; place-items:center; }
+.loginBox .passwordToggle .uiIcon { width:17px; height:17px; }
+.loginBox #loginForm > label:first-child input,
+.loginBox #signupForm > label:nth-child(1) input,
+.loginBox #signupForm > label:nth-child(2) input,
+.loginBox #forgotForm label input { padding-left:39px; background-repeat:no-repeat; background-position:11px center; background-size:17px 17px; }
+.loginBox #loginForm > label:first-child input,
+.loginBox #signupForm > label:nth-child(2) input,
+.loginBox #forgotForm label input { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='5' width='18' height='14' rx='2' fill='none' stroke='%23999d9d' stroke-width='1.6'/%3E%3Cpath d='m4 7 8 6 8-6' fill='none' stroke='%23999d9d' stroke-width='1.6'/%3E%3C/svg%3E"); }
+.loginBox #signupForm > label:nth-child(1) input { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='5' width='18' height='14' rx='2' fill='none' stroke='%23999d9d' stroke-width='1.6'/%3E%3Cpath d='m4 7 8 6 8-6' fill='none' stroke='%23999d9d' stroke-width='1.6'/%3E%3C/svg%3E"); }
+.loginBox .mainBtn { min-height:36px; height:36px; padding:8px 12px; border:0; border-radius:8px; font-size:10px; font-weight:500; }
+.loginBox .mainBtn span { display:none; }
+.loginBox .orLine { display:flex; align-items:center; justify-content:center; gap:14px; margin:0; font-size:9px; line-height:1; }
+.loginBox .orLine span { width:58px; height:1px; }
+.loginBox .socialBtns { display:flex; flex-direction:column; gap:5px; }
+.loginBox .socialBtn { min-height:28px; height:28px; padding:4px 10px; border:1px solid rgba(241,245,224,.78); border-radius:8px; font-size:10px; font-weight:500; }
+.loginBox .socialIcon { width:16px; height:16px; }
+.loginBox .formSwitch { margin:0; font-size:8px; line-height:1.3; }
+.loginBox .textBtn { font-size:inherit; font-weight:500; }
+.loginBox .checkLabel { font-size:9px !important; }
+.loginBox .checkLabel input { width:13px; height:13px; min-height:13px; margin:0; }
+.loginBox #loginForm .formRow.between { margin-top:-1px; }
+.loginBox .messageBox { margin:6px 0 0; font-size:10px; text-align:center; }
+.loginBox .legalText, .loginPage .formFooter { display:none !important; }
+.loginBox:has(#loginForm:not(.hide)) { max-width:340px; padding:17px 23px 15px; }
+.loginBox:has(#loginForm:not(.hide)) h1 { font-size:17px; }
+.loginBox:has(#loginForm:not(.hide)) .introText { margin-bottom:14px; }
+.loginBox:has(#loginForm:not(.hide)) #loginForm { gap:9px; }
+.loginBox:has(#signupForm:not(.hide)) { max-width:342px; padding:17px 24px 15px; }
+.loginBox:has(#signupForm:not(.hide)) #signupForm { gap:9px; }
+.loginBox:has(#signupForm:not(.hide)) .introText { margin-bottom:13px; }
+.loginBox:has(#signupForm:not(.hide)) .userForm label { gap:5px; }
+.loginBox:has(#verifyForm:not(.hide)) { max-width:340px; padding:17px 23px 14px; }
+.loginBox:has(#verifyForm:not(.hide)) .mailPic,
+.loginBox:has(#resetForm:not(.hide)) .mailPic,
+.loginBox:has(#forgotForm:not(.hide)) .mailPic { width:25px; height:25px; margin:0 auto 9px; border:1px solid rgba(244,247,224,.8); background:rgba(222,235,191,.16); color:#eaf0d9; box-shadow:0 0 0 3px rgba(234,241,211,.07); }
+.loginBox:has(#verifyForm:not(.hide)) .mailPic .uiIcon,
+.loginBox:has(#resetForm:not(.hide)) .mailPic .uiIcon,
+.loginBox:has(#forgotForm:not(.hide)) .mailPic .uiIcon { width:13px; height:13px; }
+.loginBox:has(#verifyForm:not(.hide)) h1 { font-size:16px; margin-bottom:3px; }
+.loginBox:has(#verifyForm:not(.hide)) .introText { font-size:10px; margin:0; }
+.loginBox:has(#verifyForm:not(.hide)) .verifyText { font-size:10px; margin:0 0 11px; }
+.loginBox:has(#verifyForm:not(.hide)) .verifyText strong { font-size:10px; }
+.loginBox:has(#verifyForm:not(.hide)) .codeBoxes { max-width:208px; gap:7px; margin:0 auto 11px; }
+.loginBox:has(#verifyForm:not(.hide)) .codeBoxes .codeBox { height:36px; min-height:36px; padding:0; border-radius:8px; font-size:16px; }
+.loginBox:has(#verifyForm:not(.hide)) .mainBtn { min-height:36px; height:36px; font-size:10px; }
+.loginBox:has(#verifyForm:not(.hide)) .resendLine { margin:5px 0 0; }
+.loginBox:has(#verifyForm:not(.hide)) .resendLine button { font-size:8px; }
+.loginBox:has(#forgotForm:not(.hide)),
+.loginBox:has(#resetForm:not(.hide)) { max-width:340px; padding:17px 24px 15px; }
+.loginBox:has(#forgotForm:not(.hide)) h1,
+.loginBox:has(#resetForm:not(.hide)) h1 { font-size:16px; margin-bottom:3px; }
+.loginBox:has(#forgotForm:not(.hide)) .introText,
+.loginBox:has(#resetForm:not(.hide)) .introText { font-size:10px; margin:0 0 12px; }
+.loginBox:has(#forgotForm:not(.hide)) #forgotForm,
+.loginBox:has(#resetForm:not(.hide)) #resetForm { gap:9px; }
+.loginBox:has(#forgotForm:not(.hide)) .mailPic,
+.loginBox:has(#resetForm:not(.hide)) .mailPic { order:0; }
+.loginBox:has(#forgotForm:not(.hide)) #forgotForm label,
+.loginBox:has(#resetForm:not(.hide)) #resetForm label { order:3; }
+.loginBox:has(#forgotForm:not(.hide)) #forgotForm .mainBtn,
+.loginBox:has(#resetForm:not(.hide)) #resetForm .mainBtn { order:4; }
+@media (min-width:521px) {
+  .loginPage .logo { top:46px; left:64px; }
+  .loginPage .logo img { width:170px; }
+  .loginBox:has(#loginForm:not(.hide)), .loginBox:has(#signupForm:not(.hide)),
+  .loginBox:has(#verifyForm:not(.hide)), .loginBox:has(#forgotForm:not(.hide)),
+  .loginBox:has(#resetForm:not(.hide)) { max-width:480px; padding:30px 38px 24px; }
+}
+@media (max-width:520px) {
+  .loginPage { padding:82px 24px 24px; }
+  .loginPage .logo { top:77px; left:34px; }
+  .loginPage .logo img { width:126px; }
+  .loginBox:has(#loginForm:not(.hide)) { transform:translateY(0); }
+}
