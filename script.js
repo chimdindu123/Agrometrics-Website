@@ -139,7 +139,7 @@ function showApp(user) {
   document.getElementById('myPhone').value = user.phone || '';
   document.getElementById('myFarmSize').value = user.farmSize || '';
   const savedCrops = String(user.cropsGrown || '').split(',').map(function (crop) { return crop.trim(); });
-  Array.from(document.getElementById('myCrops').options).forEach(function (option) { option.selected = savedCrops.includes(option.value); });
+  document.getElementById('myCrops').value = savedCrops[0] || ''; 
 
   showPage('dashboard');
   loadHarvests();
@@ -473,14 +473,16 @@ function openHarvestModal() {
 function closeHarvestModal() {
   harvestModal.classList.remove('show');
 }
-document.getElementById('addHarvest').addEventListener('click', openHarvestModal);
+const accountAddHarvest = document.getElementById('addHarvest');
+if (accountAddHarvest) accountAddHarvest.addEventListener('click', openHarvestModal);
 document.getElementById('marketAdd').addEventListener('click', function () {
   showToast('This saves a harvest record. Live marketplace listings are not connected yet.');
   openHarvestModal();
 });
 document.getElementById('farmAddHarvest').addEventListener('click', openHarvestModal);
 document.getElementById('firstHarvest').addEventListener('click', openHarvestModal);
-document.getElementById('recordHarvest').addEventListener('click', openHarvestModal);
+const farmRecordHarvest = document.getElementById('recordHarvest');
+if (farmRecordHarvest) farmRecordHarvest.addEventListener('click', openHarvestModal);
 document.getElementById('cropDate').valueAsDate = new Date();
 document.getElementById('closeHarvestBox').addEventListener('click', closeHarvestModal);
 harvestModal.addEventListener('click', function (event) {
@@ -510,12 +512,12 @@ async function loadHarvests() {
   const list = document.getElementById('harvestList');
   try {
     const result = await apiRequest('/api/harvests', 'GET');
-    list.innerHTML = '';
+    if (list) list.innerHTML = '';
     const farmList = document.getElementById('farmHarvestList');
-    farmList.innerHTML = '';
+    if (farmList) farmList.innerHTML = '';
     if (!result.harvests.length) {
-      list.innerHTML = '<p class="emptyRecords">No harvest records yet. Use “Add harvest” to save your first entry.</p>';
-      farmList.innerHTML = '<p class="emptyRecords">No harvest records yet. Add your first harvest to start tracking.</p>';
+      if (list) list.innerHTML = '<p class="emptyRecords">No harvest records yet. Use “Add harvest” to save your first entry.</p>';
+      if (farmList) farmList.innerHTML = '<p class="emptyRecords">No harvest records yet. Add your first harvest to start tracking.</p>';
       document.getElementById('harvestTitle').textContent = 'Add your first harvest';
       document.getElementById('harvestText').textContent = 'You have not added a harvest yet. Start tracking yield and find farmers to sell with.';
       return;
@@ -537,13 +539,12 @@ async function loadHarvests() {
       quantity.textContent = harvest.quantity + ' tons';
       row.appendChild(details);
       row.appendChild(quantity);
-      list.appendChild(row);
-      const farmRow = row.cloneNode(true);
-      farmList.appendChild(farmRow);
+      if (list) list.appendChild(row);
+      if (farmList) farmList.appendChild(row.cloneNode(true));
     });
   } catch (error) {
-    list.innerHTML = '<p class="emptyRecords">Please sign in again to view your harvest records.</p>';
-    document.getElementById('farmHarvestList').innerHTML = '<p class="emptyRecords">Please sign in again to view your harvest records.</p>';
+    if (list) list.innerHTML = '<p class="emptyRecords">Please sign in again to view your harvest records.</p>';
+    if (document.getElementById('farmHarvestList')) document.getElementById('farmHarvestList').innerHTML = '<p class="emptyRecords">Please sign in again to view your harvest records.</p>';
   }
 }
 

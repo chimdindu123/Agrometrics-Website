@@ -520,3 +520,149 @@
 }
 @media (max-width: 820px) { .topBar { margin-left: -18px; margin-right: -18px; } }
 @media (max-width: 520px) { .topBar { margin-left: -14px; margin-right: -14px; } }
+
+
+/* Figma-aligned authentication, brand wordmark and account controls */
+.loginPage {
+  display:flex; align-items:center; justify-content:center; min-height:100vh;
+  padding:110px 24px 48px; background:#1c3212; isolation:isolate;
+}
+.loginPage .bgPhoto {
+  position:absolute; inset:0; z-index:-2; min-height:0; border-radius:0;
+  background:linear-gradient(0deg,rgba(17,37,10,.78),rgba(17,37,10,.78)),url('assets/vegetables.png') center/cover no-repeat;
+  box-shadow:none;
+}
+.loginPage .bgPhoto:after { display:none; }
+.loginPage .logo { top:46px; left:64px; z-index:2; }
+.loginPage .logo img { width:184px; max-width:48vw; }
+.loginBox {
+  position:relative; z-index:1; width:min(654px,100%); max-width:654px;
+  margin:auto; padding:42px 68px 38px; border:1px solid rgba(242,246,224,.62);
+  border-radius:24px; background:rgba(196,190,143,.27);
+  box-shadow:0 18px 50px rgba(10,25,5,.14); backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px);
+  color:#f3f1df;
+}
+.loginBox h1 { color:#e9ebd5; text-align:center; font-size:26px; font-weight:600; margin-bottom:8px; }
+.loginBox .stepText { display:none; }
+.loginBox .introText { color:#f0efdf; text-align:center; font-size:15px; line-height:1.5; margin:0 0 20px; }
+.loginBox .userForm label { color:#e9ebd7; font-size:14px; font-weight:500; }
+.loginBox .userForm input, .loginBox .userForm select {
+  min-height:42px; padding:10px 14px; background:#fff; border:1px solid #e9ebdf;
+  border-radius:10px; color:#263022; font-size:14px;
+}
+.loginBox .userForm input::placeholder { color:#a2a59f; }
+.loginBox .mainBtn { background:#a8bd68; color:#182a0f; border:1px solid rgba(241,245,221,.5); min-height:52px; border-radius:12px; font-size:14px; font-weight:600; }
+.loginBox .mainBtn:hover { background:#b5ca78; }
+.loginBox .formSwitch, .loginBox .resendLine { color:#efefdf; }
+.loginBox .textBtn { color:#f4f3e4; }
+.loginBox .orLine { color:#e8ebd8; }
+.loginBox .orLine span { background:rgba(238,241,219,.65); }
+.loginBox .socialBtn { color:#f5f3e7; border-color:rgba(241,245,224,.8); border-radius:10px; font-size:12px; min-height:44px; }
+.loginBox .checkLabel { font-size:13px !important; color:#f1f0df !important; }
+.loginBox .checkLabel input { accent-color:#a8bd68; }
+.loginBox:has(#verifyForm:not(.hide)) { display:flex; flex-direction:column; padding:42px 68px 38px; }
+.loginBox:has(#verifyForm:not(.hide)) #verifyForm { display:contents; }
+.loginBox:has(#verifyForm:not(.hide)) .mailPic { order:0; width:58px; height:58px; margin:0 auto 34px; color:#183016; background:#dce9b7; border:1px solid rgba(244,247,224,.75); box-shadow:0 0 0 8px rgba(234,241,211,.08); }
+.loginBox:has(#verifyForm:not(.hide)) h1 { order:1; margin:0 0 4px; font-size:25px; }
+.loginBox:has(#verifyForm:not(.hide)) .introText { order:2; margin:0; font-size:15px; }
+.loginBox:has(#verifyForm:not(.hide)) .verifyText { order:3; margin:0 0 24px; color:#f5f2e2; font-size:15px; text-align:center; line-height:1.3; }
+.loginBox:has(#verifyForm:not(.hide)) .verifyText strong { display:block; margin-top:3px; color:#fff; font-size:15px; }
+.loginBox:has(#verifyForm:not(.hide)) .visuallyHiddenLabel { order:4; display:block; font-size:0; }
+.loginBox:has(#verifyForm:not(.hide)) .codeBoxes { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(14px,2.5vw,38px); max-width:455px; margin:0 auto 24px; }
+.loginBox:has(#verifyForm:not(.hide)) .codeBoxes .codeBox { height:60px; min-height:60px; padding:0; border-radius:10px; background:#fff; border:1px solid #e9ebdf; font-size:24px; text-align:center; }
+.loginBox:has(#verifyForm:not(.hide)) #testCode { order:5; }
+.loginBox:has(#verifyForm:not(.hide)) #verifyForm > .mainBtn { order:6; }
+.loginBox:has(#verifyForm:not(.hide)) .resendLine { order:7; text-align:center; margin:8px 0 0; }
+.loginBox:has(#verifyForm:not(.hide)) .resendLine button { color:#f3f1df; font-size:13px; font-weight:500; }
+.loginBox:has(#verifyForm:not(.hide)) .resendLine strong { color:#fff; font-weight:800; }
+.loginBox:has(#forgotForm:not(.hide)) h1,
+.loginBox:has(#resetForm:not(.hide)) h1 { text-align:center; }
+#forgotMail { padding-left:46px !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6h18v12H3zM3 7l9 7 9-7' fill='none' stroke='%239ca49a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-size:19px; background-position:14px center; }
+#forgotForm .formSwitch { margin-top:0; }
+#loginForm .formRow.between { display:flex; flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:nowrap; gap:12px; }
+#loginForm .formRow.between .checkLabel { flex:1; white-space:nowrap; }
+#loginForm .formRow.between > .textBtn { white-space:nowrap; flex:0 0 auto; }
+#pooledLots.lotCards { display:grid; }
+#accountPage .profileForm select,
+#accountPage .profileForm #myPlace { appearance:none; -webkit-appearance:none; padding-right:38px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5' fill='none' stroke='%2390998a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-size:15px; background-position:right 13px center; }
+#accountPage .profileForm select { cursor:pointer; }
+#accountPage .profileForm select[multiple] { min-height:42px; }
+#accountPage .profileForm #myPlace { background-color:#fffdf9; }
+#accountPage .profileForm label { position:relative; }
+#accountPage .profileForm .emailField input { background:#f7f8f5; }
+#accountPage .accountHarvest, #farmPage .accountHarvest { display:none !important; }
+@media (max-width:820px) {
+  .loginPage { display:flex; min-height:100svh; padding:94px 18px 28px; }
+  .loginPage .logo { top:24px; left:22px; }
+  .loginPage .logo img { width:150px; }
+  .loginBox { padding:30px 24px 26px; border-radius:22px; }
+  .loginBox .introText { font-size:13px; }
+  .loginBox:has(#verifyForm:not(.hide)) { padding:30px 38px 28px; }
+  .loginBox:has(#verifyForm:not(.hide)) .mailPic { margin-bottom:26px; }
+  .loginBox:has(#verifyForm:not(.hide)) .codeBoxes { gap:12px; }
+  .loginBox:has(#verifyForm:not(.hide)) .codeBoxes .codeBox { height:58px; min-height:58px; }
+  #pooledLots.lotCards { display:flex; overflow-x:auto; gap:12px; padding:2px 2px 12px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
+  #pooledLots .smallLot { flex:0 0 245px; min-width:245px; scroll-snap-align:start; }
+}
+@media (max-width:520px) {
+  .loginPage { padding:86px 18px 26px; }
+  .loginPage .logo { top:23px; left:22px; }
+  .loginBox { padding:26px 22px 24px; }
+  .loginBox h1 { font-size:23px; }
+  .loginBox .introText { font-size:12px; }
+  .loginBox:has(#verifyForm:not(.hide)) { padding:25px 22px 22px; }
+  .loginBox:has(#verifyForm:not(.hide)) .mailPic { width:48px; height:48px; margin-bottom:24px; }
+  .loginBox:has(#verifyForm:not(.hide)) h1 { font-size:21px; }
+  .loginBox:has(#verifyForm:not(.hide)) .introText { font-size:12px; }
+  .loginBox:has(#verifyForm:not(.hide)) .verifyText { font-size:12px; margin-bottom:20px; }
+  .loginBox:has(#verifyForm:not(.hide)) .verifyText strong { font-size:12px; }
+  .loginBox:has(#verifyForm:not(.hide)) .codeBoxes { gap:9px; margin-bottom:20px; }
+  .loginBox:has(#verifyForm:not(.hide)) .codeBoxes .codeBox { height:52px; min-height:52px; border-radius:9px; }
+  .loginBox:has(#verifyForm:not(.hide)) .mainBtn { min-height:48px; font-size:12px; }
+  .loginBox:has(#verifyForm:not(.hide)) .resendLine button { font-size:11px; }
+  #loginForm .formRow.between { gap:8px; }
+  #loginForm .formRow.between .checkLabel { font-size:11px !important; }
+  #loginForm .formRow.between > .textBtn { font-size:11px; }
+  #pooledLots .smallLot { flex-basis:235px; min-width:235px; }
+}
+
+/* Recovery/reset screens follow the same icon-first hierarchy as the reference frames. */
+.loginBox:has(#forgotForm:not(.hide)),
+.loginBox:has(#resetForm:not(.hide)) { display:flex; flex-direction:column; }
+.loginBox:has(#forgotForm:not(.hide)) #forgotForm,
+.loginBox:has(#resetForm:not(.hide)) #resetForm { display:contents; }
+.loginBox:has(#forgotForm:not(.hide)) .mailPic,
+.loginBox:has(#resetForm:not(.hide)) .mailPic { order:0; margin:0 auto 30px; }
+.loginBox:has(#forgotForm:not(.hide)) h1,
+.loginBox:has(#resetForm:not(.hide)) h1 { order:1; }
+.loginBox:has(#forgotForm:not(.hide)) .introText,
+.loginBox:has(#resetForm:not(.hide)) .introText { order:2; }
+.loginBox:has(#forgotForm:not(.hide)) #forgotForm label,
+.loginBox:has(#resetForm:not(.hide)) #resetForm label { order:3; }
+.loginBox:has(#forgotForm:not(.hide)) #forgotForm .mainBtn,
+.loginBox:has(#resetForm:not(.hide)) #resetForm .mainBtn { order:4; }
+.loginBox:has(#forgotForm:not(.hide)) #forgotForm .formSwitch { order:5; }
+.loginBox:has(#resetForm:not(.hide)) #resetForm .formSwitch { order:6; }
+@media (max-width:520px) {
+  .loginBox:has(#forgotForm:not(.hide)) .mailPic,
+  .loginBox:has(#resetForm:not(.hide)) .mailPic { margin-bottom:24px; }
+}
+.loginBox:has(#verifyForm:not(.hide)) #messageText { order:8; }
+.loginBox:has(#verifyForm:not(.hide)) .legalText { order:9; }
+.loginBox:has(#forgotForm:not(.hide)) #messageText,
+.loginBox:has(#resetForm:not(.hide)) #messageText { order:7; }
+.loginBox:has(#forgotForm:not(.hide)) .legalText,
+.loginBox:has(#resetForm:not(.hide)) .legalText { order:8; }
+@media (max-width:820px) {
+  .loginBox { max-width:620px; }
+  .loginPage .logo { left:clamp(22px,8.8vw,64px); }
+  .loginPage .logo img { width:170px; }
+}
+/* Keep the verification/recovery frames free of copy not present in the supplied Figma screens. */
+.loginBox:has(#verifyForm:not(.hide)) .legalText,
+.loginBox:has(#verifyForm:not(.hide)) ~ .formFooter,
+.loginBox:has(#forgotForm:not(.hide)) .legalText,
+.loginBox:has(#forgotForm:not(.hide)) ~ .formFooter,
+.loginBox:has(#resetForm:not(.hide)) .legalText,
+.loginBox:has(#resetForm:not(.hide)) ~ .formFooter { display:none !important; }
+.loginBox .messageBox:empty { display:none; }
