@@ -101,7 +101,7 @@ function startSession(res, user) {
   setSessionCookie(res, token);
 }
 function makeCode() {
-  return String(crypto.randomInt(100000, 1000000));
+  return String(crypto.randomInt(10000, 100000));
 }
 
 const dashboardData = {
@@ -170,7 +170,7 @@ async function handleApi(req, res, url) {
     if (tooManyAttempts(req, res)) return;
     const body = await readBody(req);
     const email = cleanText(body.email, 160).toLowerCase();
-    const code = cleanText(body.code, 6);
+    const code = cleanText(body.code, 5);
     const users = readJson(USERS_FILE, []);
     const user = users.find(item => item.email === email);
     if (!user || !user.verificationCode || user.verificationCode !== code || user.verificationExpires < Date.now()) {
@@ -182,6 +182,22 @@ async function handleApi(req, res, url) {
     saveJson(USERS_FILE, users);
     startSession(res, user);
     return send(res, 200, { message: 'Email verified. Welcome to AgroMetrics!', user: publicUser(user) });
+  }
+
+  if (route === '/api/auth/resend' && req.method === 'POST') {
+    if (tooManyAttempts(req, res)) return;
+    const body = await readBody(req);
+    const email = cleanText(body.email, 160).toLowerCase();
+    const users = readJson(USERS_FILE, []);
+    const user = users.find(item => item.email === email && !item.verified);
+    if (!user) return send(res, 200, { message: 'If the account is awaiting verification, a new code has been created.' });
+    user.verificationCode = makeCode();
+    user.verificationExpires = Date.now() + 15 * 60 * 1000;
+    saveJson(USERS_FILE, users);
+    console.log('AgroMetrics email verification code for ' + email + ': ' + user.verificationCode);
+    const response = { message: 'A new verification code has been created.' };
+    if (process.env.DEMO_MODE === 'true' || process.env.NODE_ENV !== 'production') response.demoCode = user.verificationCode;
+    return send(res, 200, response);
   }
 
   if (route === '/api/auth/login' && req.method === 'POST') {
@@ -231,7 +247,7 @@ async function handleApi(req, res, url) {
     if (tooManyAttempts(req, res)) return;
     const body = await readBody(req);
     const email = cleanText(body.email, 160).toLowerCase();
-    const code = cleanText(body.code, 6);
+    const code = cleanText(body.code, 5);
     const password = String(body.password || '');
     if (password.length < 6) return send(res, 400, { message: 'New password must be at least 6 characters.' });
     const users = readJson(USERS_FILE, []);

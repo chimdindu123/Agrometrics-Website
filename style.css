@@ -420,3 +420,103 @@
 }
 /* Keep email placeholder comfortably spaced after the email icon on sign-up and sign-in. */
 #signEmail,#logEmail{padding-left:44px;padding-right:18px}
+
+/* Reference-matched authentication refinements */
+.loginBox:has(#verifyForm:not(.hide)){max-width:654px;padding:42px 68px 38px}
+.loginBox:has(#loginForm:not(.hide)){max-width:580px}
+.loginBox:has(#verifyForm:not(.hide)) h1{font-size:26px}
+.loginBox:has(#verifyForm:not(.hide)) .introText{margin-bottom:20px}
+#verifyForm{gap:14px}
+#verifyForm .mailPic{width:58px;height:58px;margin:0 auto 3px;border-color:rgba(230,238,207,.55);box-shadow:0 0 0 7px rgba(230,238,207,.08)}
+#verifyForm .mailPic .uiIcon{width:25px;height:25px}
+#verifyForm .verifyText{font-size:15px;line-height:1.55;margin:0 0 8px}
+#verifyForm .verifyText strong{font-size:14px;color:#fff;font-weight:700}
+#verifyForm .codeBoxes{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2.5vw,38px);max-width:455px;margin:0 auto}
+#verifyForm .codeBoxes .codeBox{height:60px;min-height:60px;border-radius:10px;background:#fff;border:1px solid #e9ebdf;font-size:24px}
+#verifyForm .visuallyHiddenLabel{display:block;font-size:0}
+#verifyForm .resendLine{text-align:center;margin:0;font-size:12px;color:#e7eadb}
+#verifyForm .resendLine button{font-size:12px;font-weight:500;color:#e7eadb}
+#verifyForm .resendLine button:disabled{cursor:default;opacity:1}
+#verifyForm .resendLine strong{font-weight:800;color:#fff}
+#verifyForm .mainBtn{min-height:52px;font-size:14px;border-radius:12px}
+#verifyForm .testCode{margin-top:0}
+#resendCode:not(:disabled){text-decoration:underline;text-underline-offset:3px}
+@media(max-width:820px){
+  .loginBox:has(#verifyForm:not(.hide)){max-width:100%;padding:32px 38px 28px}
+  .loginBox:has(#loginForm:not(.hide)){max-width:620px}
+  #verifyForm .codeBoxes{gap:12px}
+  #verifyForm .codeBoxes .codeBox{height:58px;min-height:58px}
+}
+@media(max-width:520px){
+  .loginBox:has(#verifyForm:not(.hide)){padding:25px 22px 22px}
+  #verifyForm{gap:12px}
+  #verifyForm .mailPic{width:48px;height:48px}
+  #verifyForm .verifyText{font-size:12px;margin-bottom:4px}
+  #verifyForm .verifyText strong{font-size:12px}
+  #verifyForm .codeBoxes{gap:9px}
+  #verifyForm .codeBoxes .codeBox{height:52px;min-height:52px;border-radius:9px}
+  #verifyForm .mainBtn{min-height:48px;font-size:12px}
+  #verifyForm .resendLine button{font-size:11px}
+}
+
+/* Desktop proportions and phone chrome from the supplied Figma frames */
+@media (min-width: 1200px) {
+  .sideMenu { width: 320px; padding: 25px 37px 16px; }
+  .brand { padding-left: 9px; padding-bottom: 38px; }
+  .brand img { width: 180px; }
+  .navLink { min-height: 47px; padding: 13px 14px; font-size: 13px; }
+  .navLink.active { background: #a6bd68; color: #243d18; }
+  .navLink.active span { color: #f7f5e9; }
+  .mainArea { padding-left: 37px; padding-right: 40px; }
+  .topBar { height: 92px; }
+  .page { padding-top: 14px; }
+}
+@media (max-width: 820px) {
+  .mainArea { padding-top: 0; padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+  .topBar {
+    position: sticky; top: 0; z-index: 32; height: 70px;
+    margin: 0 -14px; padding: 0 17px; background: #24451a;
+    border: 0; color: #f6f5e9;
+  }
+  .topBar .menuBtn, .topBar .searchBox, .topBar .topDate { display: none; }
+  .phoneGreeting { display: flex; align-items: center; padding: 0; margin: 0; }
+  .phoneGreeting img { width: 142px; max-width: 55vw; }
+  .topRight { gap: 12px; }
+  .topRight .iconBtn { display: grid; background: transparent; border: 0; color: #e7eddc; width: 30px; height: 34px; }
+  .topRight .avatar { width: 31px; height: 31px; }
+  .page { padding-top: 20px; }
+  .phoneNav {
+    position: fixed; z-index: 40; left: 32px; right: 32px; bottom: calc(22px + env(safe-area-inset-bottom));
+    width: auto; max-width: 620px; margin: 0 auto; height: 76px;
+    border: 0; border-radius: 42px; background: #24451a;
+    box-shadow: 0 9px 28px rgba(25,48,15,.22); padding: 7px 12px;
+    justify-content: space-around; align-items: center;
+  }
+  .phoneNav button { color: #f0f1e6; font-size: 11px; min-width: 88px; gap: 4px; padding: 6px 10px; border-radius: 28px; }
+  .phoneNav button span { display: grid; place-items: center; width: 64px; height: 36px; border-radius: 24px; color: #f3f4e8; }
+  .phoneNav button .uiIcon { width: 23px; height: 23px; }
+  .phoneNav button.active { color: #fff; background: transparent; }
+  .phoneNav button.active span { background: #c8dca5; color: #24451a; }
+}
+@media (max-width: 520px) {
+  .topBar { margin-left: -14px; margin-right: -14px; padding-left: 16px; padding-right: 16px; }
+  .phoneNav { left: 18px; right: 18px; bottom: calc(15px + env(safe-area-inset-bottom)); height: 70px; }
+  .phoneNav button { min-width: 76px; font-size: 10px; }
+  .phoneNav button span { width: 58px; height: 33px; }
+}
+@media (min-width: 821px) {
+  .loginBox:has(#signupForm:not(.hide)),
+  .loginBox:has(#loginForm:not(.hide)),
+  .loginBox:has(#forgotForm:not(.hide)),
+  .loginBox:has(#resetForm:not(.hide)) { max-width: 654px; padding: 42px 68px 38px; }
+}
+#forgotForm .mailPic, #resetForm .mailPic { width: 58px; height: 58px; margin: 0 auto 7px; border-color: rgba(230,238,207,.55); box-shadow: 0 0 0 7px rgba(230,238,207,.08); }
+#forgotForm .mailPic .uiIcon, #resetForm .mailPic .uiIcon { width: 25px; height: 25px; }
+#forgotForm .mainBtn, #resetForm .mainBtn { min-height: 52px; }
+#signName { padding-left: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='4' fill='none' stroke='%239ca49a' stroke-width='2'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0' fill='none' stroke='%239ca49a' stroke-width='2'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-size:18px; background-position:14px center; }
+@media(max-width:520px) {
+  #forgotForm .mailPic, #resetForm .mailPic { width:48px; height:48px; }
+  #forgotForm .mainBtn, #resetForm .mainBtn { min-height:48px; }
+}
+@media (max-width: 820px) { .topBar { margin-left: -18px; margin-right: -18px; } }
+@media (max-width: 520px) { .topBar { margin-left: -14px; margin-right: -14px; } }

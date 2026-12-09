@@ -17,6 +17,37 @@ const authMessage = document.getElementById('messageText');
 let pendingEmail = '';
 let currentUser = null;
 let toastTimer;
+let resendInterval = null;
+
+function maskEmail(email) {
+  const parts = String(email || '').split('@');
+  if (parts.length !== 2) return email || '';
+  const visible = parts[0].slice(0, Math.min(6, Math.max(2, parts[0].length)));
+  return visible + '*'.repeat(Math.max(4, parts[0].length - visible.length)) + '@' + parts[1];
+}
+
+function startResendCountdown(seconds) {
+  const button = document.getElementById('resendCode');
+  const timer = document.getElementById('resendTimer');
+  if (!button || !timer) return;
+  clearInterval(resendInterval);
+  let remaining = seconds || 300;
+  button.disabled = true;
+  const tick = function () {
+    const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const secs = String(remaining % 60).padStart(2, '0');
+    timer.textContent = mins + ':' + secs;
+    if (remaining <= 0) {
+      clearInterval(resendInterval);
+      button.disabled = false;
+      button.textContent = 'Resend code';
+      return;
+    }
+    remaining -= 1;
+  };
+  tick();
+  resendInterval = setInterval(tick, 1000);
+}
 
 function showToast(message) {
   const toast = document.getElementById('toast');
@@ -55,7 +86,7 @@ function showAuthForm(formName) {
 
   const titles = {
     signup: ['NEW USER?', 'New User?', 'Enter your details to make an account.'],
-    login: ['WELCOME BACK', 'Welcome Back!', 'Let’s get you right where you left off'],
+    login: ['WELCOME BACK', 'Welcome back!', 'Let’s get you right back where you left off'],
     verify: ['EMAIL VERIFICATION', 'Verify your email', 'We have sent code to your email'],
     forgot: ['ACCOUNT RECOVERY', 'Need help with your account?', 'Enter the email address associated with your account and we will send you a link to reset your password.'],
     reset: ['RESET PASSWORD', 'Create a new password', 'Let’s create a new and secure password. Use a minimum of 6 characters, with a mix of letters and numbers.']
@@ -159,12 +190,12 @@ codeDigits.forEach(function (digit, index) {
     if (event.key === 'Backspace' && !this.value && index > 0) codeDigits[index - 1].focus();
   });
   digit.addEventListener('paste', function (event) {
-    const pasted = (event.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+    const pasted = (event.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 5);
     if (!pasted) return;
     event.preventDefault();
     codeDigits.forEach(function (box, boxIndex) { box.value = pasted[boxIndex] || ''; });
     document.getElementById('codeValue').value = pasted;
-    codeDigits[Math.min(pasted.length, 5)].focus();
+    codeDigits[Math.min(pasted.length, codeDigits.length - 1)].focus();
   });
 });
 
@@ -188,7 +219,7 @@ document.getElementById('signupForm').addEventListener('submit', async function 
     });
 
     pendingEmail = result.email;
-    document.getElementById('codeEmail').textContent = pendingEmail;
+    document.getElementById('codeEmail').textContent = maskEmail(pendingEmail);
     document.getElementById('codeValue').value = '';
     document.querySelectorAll('.codeBox').forEach(function (digit) { digit.value = ''; });
 
@@ -200,6 +231,7 @@ document.getElementById('signupForm').addEventListener('submit', async function 
       demoCode.classList.add('hide');
     }
     showAuthForm('verify');
+    startResendCountdown(300);
     showAuthMessage(result.message, false);
   } catch (error) {
     showAuthMessage(error.message, true);
@@ -208,8 +240,8 @@ document.getElementById('signupForm').addEventListener('submit', async function 
 
 document.getElementById('verifyForm').addEventListener('submit', async function (event) {
   event.preventDefault();
-  if (document.getElementById('codeValue').value.trim().length !== 6) {
-    showAuthMessage('Enter all six digits of your verification code.', true);
+  if (document.getElementById('codeValue').value.trim().length !== 5) {
+    showAuthMessage('Enter all five digits of your verification code.', true);
     return;
   }
   try {
@@ -220,6 +252,24 @@ document.getElementById('verifyForm').addEventListener('submit', async function 
     showApp(result.user);
     showToast(result.message);
   } catch (error) {
+    showAuthMessage(error.message, true);
+  }
+});
+
+document.getElementById('resendCode').addEventListener('click', async function () {
+  const button = this;
+  button.disabled = true;
+  try {
+    const result = await apiRequest('/api/auth/resend', 'POST', { email: pendingEmail });
+    if (result.demoCode) {
+      const demoCode = document.getElementById('testCode');
+      demoCode.textContent = 'Demo verification code: ' + result.demoCode;
+      demoCode.classList.remove('hide');
+    }
+    startResendCountdown(300);
+    showAuthMessage(result.message, false);
+  } catch (error) {
+    button.disabled = false;
     showAuthMessage(error.message, true);
   }
 });
