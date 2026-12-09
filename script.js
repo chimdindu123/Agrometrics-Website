@@ -480,7 +480,8 @@ document.getElementById('marketAdd').addEventListener('click', function () {
   openHarvestModal();
 });
 document.getElementById('farmAddHarvest').addEventListener('click', openHarvestModal);
-document.getElementById('firstHarvest').addEventListener('click', openHarvestModal);
+const firstHarvestButton = document.getElementById('firstHarvest');
+if (firstHarvestButton) firstHarvestButton.addEventListener('click', openHarvestModal);
 const farmRecordHarvest = document.getElementById('recordHarvest');
 if (farmRecordHarvest) farmRecordHarvest.addEventListener('click', openHarvestModal);
 document.getElementById('cropDate').valueAsDate = new Date();
