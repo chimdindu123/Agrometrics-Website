@@ -959,3 +959,152 @@ button:focus-visible,input:focus-visible,select:focus-visible { outline-color:va
   .loginBox:has(#forgotForm:not(.hide)) #forgotForm,
   .loginBox:has(#resetForm:not(.hide)) #resetForm { row-gap:12px; }
 }
+
+/* Authentication glass panels: match the muted olive-green Figma glass surface. */
+.loginBox:has(#loginForm:not(.hide)),
+.loginBox:has(#signupForm:not(.hide)),
+.loginBox:has(#forgotForm:not(.hide)),
+.loginBox:has(#resetForm:not(.hide)) {
+  background: rgba(104, 103, 68, .82);
+  border-color: rgba(231, 235, 210, .72);
+}
+.loginBox:has(#loginForm:not(.hide)) .userForm input,
+.loginBox:has(#signupForm:not(.hide)) .userForm input,
+.loginBox:has(#forgotForm:not(.hide)) .userForm input,
+.loginBox:has(#resetForm:not(.hide)) .userForm input {
+  background-color: #fff;
+}
+
+
+/* Restore the original pre-brand-colour-update authentication colours only.
+   Main application palette and all non-authentication screens remain unchanged. */
+.loginPage:has(#loginForm:not(.hide)),
+.loginPage:has(#signupForm:not(.hide)),
+.loginPage:has(#forgotForm:not(.hide)) {
+  background:#1c3212;
+}
+.loginPage:has(#loginForm:not(.hide)) .loginBox,
+.loginPage:has(#signupForm:not(.hide)) .loginBox,
+.loginPage:has(#forgotForm:not(.hide)) .loginBox {
+  background:rgba(198,193,151,.34);
+  border-color:rgba(246,247,226,.72);
+  color:#f3f1df;
+}
+.loginPage:has(#loginForm:not(.hide)) .loginBox h1,
+.loginPage:has(#signupForm:not(.hide)) .loginBox h1,
+.loginPage:has(#forgotForm:not(.hide)) .loginBox h1 { color:#e9ebd5; }
+.loginPage:has(#loginForm:not(.hide)) .loginBox .introText,
+.loginPage:has(#signupForm:not(.hide)) .loginBox .introText,
+.loginPage:has(#forgotForm:not(.hide)) .loginBox .introText { color:#f0efdf; }
+.loginPage:has(#loginForm:not(.hide)) .loginBox .userForm label,
+.loginPage:has(#signupForm:not(.hide)) .loginBox .userForm label,
+.loginPage:has(#forgotForm:not(.hide)) .loginBox .userForm label { color:#e9ebd7; }
+.loginPage:has(#loginForm:not(.hide)) .loginBox .userForm input,
+.loginPage:has(#signupForm:not(.hide)) .loginBox .userForm input,
+.loginPage:has(#forgotForm:not(.hide)) .loginBox .userForm input {
+  background-color:#fff;
+  border-color:#e9ebdf;
+  color:#263022;
+}
+.loginPage:has(#loginForm:not(.hide)) .loginBox .userForm input::placeholder,
+.loginPage:has(#signupForm:not(.hide)) .loginBox .userForm input::placeholder,
+.loginPage:has(#forgotForm:not(.hide)) .loginBox .userForm input::placeholder { color:#a2a59f; }
+.loginPage:has(#loginForm:not(.hide)) .loginBox .mainBtn,
+.loginPage:has(#signupForm:not(.hide)) .loginBox .mainBtn,
+.loginPage:has(#forgotForm:not(.hide)) .loginBox .mainBtn {
+  background:#a8bd68;
+  color:#182a0f;
+  border:1px solid rgba(241,245,221,.5);
+}
+.loginPage:has(#loginForm:not(.hide)) .loginBox .mainBtn:hover,
+.loginPage:has(#signupForm:not(.hide)) .loginBox .mainBtn:hover,
+.loginPage:has(#forgotForm:not(.hide)) .loginBox .mainBtn:hover { background:#b5ca78; color:#182a0f; }
+.loginPage:has(#loginForm:not(.hide)) .loginBox .mainBtn:active,
+.loginPage:has(#signupForm:not(.hide)) .loginBox .mainBtn:active,
+.loginPage:has(#forgotForm:not(.hide)) .loginBox .mainBtn:active { background:#a8bd68; color:#182a0f; }
+.loginPage:has(#loginForm:not(.hide)) .loginBox .formSwitch,
+.loginPage:has(#loginForm:not(.hide)) .loginBox .textBtn,
+.loginPage:has(#signupForm:not(.hide)) .loginBox .formSwitch,
+.loginPage:has(#signupForm:not(.hide)) .loginBox .textBtn,
+.loginPage:has(#forgotForm:not(.hide)) .loginBox .formSwitch,
+.loginPage:has(#forgotForm:not(.hide)) .loginBox .textBtn { color:#f4f3e4; }
+.loginPage:has(#loginForm:not(.hide)) .loginBox .checkLabel,
+.loginPage:has(#signupForm:not(.hide)) .loginBox .checkLabel { color:#f1f0df !important; }
+.loginPage:has(#loginForm:not(.hide)) .loginBox .checkLabel input,
+.loginPage:has(#signupForm:not(.hide)) .loginBox .checkLabel input { accent-color:#a8bd68; }
+.loginPage:has(#loginForm:not(.hide)) .loginBox .orLine,
+.loginPage:has(#signupForm:not(.hide)) .loginBox .orLine { color:#e8ebd8; }
+.loginPage:has(#loginForm:not(.hide)) .loginBox .orLine span,
+.loginPage:has(#signupForm:not(.hide)) .loginBox .orLine span { background:rgba(238,241,219,.65); }
+.loginPage:has(#loginForm:not(.hide)) .loginBox .socialBtn,
+.loginPage:has(#signupForm:not(.hide)) .loginBox .socialBtn {
+  color:#f5f3e7;
+  border-color:rgba(241,245,224,.8);
+}
+
+/* Verification screen: restore the original pre-colour-update appearance. */
+.loginPage:has(#verifyForm:not(.hide)) {
+  background:#1c3212;
+}
+.loginPage:has(#verifyForm:not(.hide)) .loginBox {
+  background:rgba(196,190,143,.27);
+  border-color:rgba(242,246,224,.62);
+  color:#f3f1df;
+}
+.loginPage:has(#verifyForm:not(.hide)) .loginBox .mainBtn {
+  background:#a8bd68;
+  color:#182a0f;
+  border:1px solid rgba(241,245,221,.5);
+}
+.loginPage:has(#verifyForm:not(.hide)) .loginBox .mainBtn:hover {
+  background:#b5ca78;
+  color:#182a0f;
+}
+.loginPage:has(#verifyForm:not(.hide)) .loginBox .mainBtn:active {
+  background:#a8bd68;
+  color:#182a0f;
+}
+.loginPage:has(#verifyForm:not(.hide)) .loginBox .resendLine,
+.loginPage:has(#verifyForm:not(.hide)) .loginBox .resendLine button {
+  color:#f3f1df;
+}
+.loginPage:has(#verifyForm:not(.hide)) .loginBox .resendLine strong {
+  color:#fff;
+}
+
+/* Forgot-password / account-email help screen: clearer, even component spacing. */
+.loginBox:has(#forgotForm:not(.hide)) .introText {
+  margin-bottom:22px !important;
+}
+.loginBox:has(#forgotForm:not(.hide)) #forgotForm {
+  row-gap:18px;
+}
+.loginBox:has(#forgotForm:not(.hide)) #forgotForm .mailPic {
+  margin-bottom:9px;
+}
+.loginBox:has(#forgotForm:not(.hide)) #forgotForm label {
+  gap:9px;
+}
+.loginBox:has(#forgotForm:not(.hide)) #forgotForm .mainBtn {
+  margin-top:3px;
+  min-height:52px;
+}
+.loginBox:has(#forgotForm:not(.hide)) #forgotForm .formSwitch {
+  margin-top:4px;
+  padding-top:2px;
+}
+@media(max-width:520px) {
+  .loginBox:has(#forgotForm:not(.hide)) .introText {
+    margin-bottom:19px !important;
+  }
+  .loginBox:has(#forgotForm:not(.hide)) #forgotForm {
+    row-gap:16px;
+  }
+  .loginBox:has(#forgotForm:not(.hide)) #forgotForm .mainBtn {
+    margin-top:2px;
+    min-height:49px;
+  }
+  .loginBox:has(#forgotForm:not(.hide)) #forgotForm .formSwitch {
+    margin-top:3px;
+  }
+}
