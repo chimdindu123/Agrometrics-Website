@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--green:#24451a;--green2:#315a24;--green3:#6d963e;--lime:#b7d28a;--cream:#fbf7ee;--paper:#fffdf8;--soft:#f1f4e8;--gold:#d6a33a;--gold-light:#f6e7b9;--brown:#8b6035;--ink:#263022;--muted:#78806f;--line:#e7e9df;--danger:#a9483b;--shadow:0 10px 32px rgba(38,48,34,.06)}
+:root{--green:#1b2a0c;--green2:#283e12;--green3:#43681e;--lime:#b9d272;--cream:#fffcf1;--paper:#ffffff;--soft:#f1f6e3;--gold:#f29f05;--gold-light:#fceccd;--brown:#8b5e3c;--ink:#1b2a0c;--muted:#6f7668;--line:#e3e8d8;--danger:#832523;--shadow:0 10px 32px rgba(27,42,12,.07)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d6a33a88;outline-offset:2px}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:Manrope,'DM Sans',sans-serif;letter-spacing:-.035em}h1{font-size:clamp(25px,3vw,34px);line-height:1.2;margin-bottom:9px}h2{font-size:18px;margin-bottom:6px}h3{font-size:16px;margin-bottom:6px}.muted{color:var(--muted);line-height:1.55;margin-bottom:0}.smallTitle{font-size:10px;font-weight:800;letter-spacing:.15em;color:var(--green3);margin-bottom:9px}.smallTitle.light{color:#d9e7b9}.smallNote{font-size:11px;color:var(--muted);line-height:1.6;margin:18px 0}.hide{display:none!important}.btn{border:0;border-radius:10px;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:12px;transition:transform .18s,background .18s;white-space:nowrap}.btn:hover{transform:translateY(-1px)}.mainBtn{background:var(--green);color:white}.mainBtn:hover{background:var(--green2)}.mainBtn span{font-size:16px}.secondBtn{background:#e7efd8;color:var(--green)}.outlineBtn{background:transparent;border:1px solid #cfd7c5;color:var(--green)}.fullWidth{width:100%}.textBtn{border:0;background:transparent;color:var(--green3);font-weight:700;padding:0}.optional{color:var(--muted);font-weight:400;font-size:11px}
 
 .loginPage{min-height:100vh;display:grid;grid-template-columns:minmax(280px,1fr) minmax(360px,480px);align-items:center;gap:6vw;padding:50px 8vw;position:relative;background:var(--cream);overflow:hidden}.logo{position:absolute;top:32px;left:8vw;display:flex;align-items:center;gap:10px;color:var(--green);text-decoration:none;font:800 18px Manrope}.logo>span:last-child>span{font-weight:500}.brandSymbol{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--green);color:#f5d36b;border-radius:10px;font-size:21px}.bgPhoto{min-height:490px;border-radius:28px;background:linear-gradient(180deg,rgba(36,69,26,.05),rgba(22,44,15,.75)),url('assets/vegetables.png') center/cover;position:relative;box-shadow:var(--shadow)}.bgPhoto:after{content:'Better farm decisions start with better signals.';position:absolute;bottom:38px;left:38px;right:38px;color:white;font:700 clamp(24px,3vw,36px) Manrope;max-width:390px}.loginBox{background:var(--paper);border:1px solid #eeede4;border-radius:22px;padding:32px 34px;box-shadow:var(--shadow);width:100%;max-width:480px}.stepText{font-size:9px;letter-spacing:.15em;font-weight:800;color:var(--green3);margin-bottom:13px}.loginBox h1{font-size:29px}.introText{font-size:13px;line-height:1.6;color:var(--muted);margin-bottom:23px}.userForm{display:flex;flex-direction:column;gap:12px}.userForm label,.profileForm label,.harvestForm label{display:flex;flex-direction:column;gap:7px;font-size:11px;font-weight:700;color:#505a48}.userForm input,.userForm select,.profileForm input,.profileForm select,.harvestForm input,.harvestForm select{width:100%;border:1px solid #e1e5d8;background:#fffdf9;border-radius:9px;padding:12px 13px;color:var(--ink);font-size:12px;font-weight:500;min-height:42px}.userForm input::placeholder{color:#a6aa9f}.formSwitch{text-align:center;color:var(--muted);font-size:11px;margin:5px 0 0}.legalText{font-size:9px;color:#a2a69a;line-height:1.6;text-align:center;margin:19px 0 0}.formFooter{position:absolute;bottom:24px;left:8vw;color:#a5aa9a;font-size:9px;letter-spacing:.16em;font-weight:700}.formRow{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.checkLabel{display:flex!important;flex-direction:row!important;align-items:center;gap:7px!important;font-size:10px!important;font-weight:500!important}.checkLabel input{width:auto;min-height:auto}.mailPic{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#eff4e5;color:var(--green);font-size:21px;margin:3px auto 10px}.verifyText{font-size:12px;color:var(--muted);line-height:1.6;text-align:center}.testCode{padding:10px;background:#f4eed9;color:#745313;border-radius:8px;font-size:12px;text-align:center;font-weight:800;letter-spacing:.15em}
@@ -864,3 +864,98 @@
 @media(max-width:820px){.sideAccountMenu{bottom:calc(100% + 8px)}.logoutConfirm{bottom:58px}}
 .menuActionIcon .uiIcon{width:15px;height:15px;display:block}
 @media(max-width:820px){.logoutConfirm{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);width:min(260px,calc(100vw - 40px))}}
+
+
+/* AgroMetrics Figma colour tokens and authentication spacing refinements.
+   Presentation-only overrides: no markup, script, or application behaviour changes. */
+:root {
+  --brand-primary-900:#1b2a0c; --brand-primary-800:#283e12; --brand-primary-700:#355318;
+  --brand-primary-600:#43681e; --brand-primary-500:#507d24; --brand-primary-400:#8aa86d;
+  --brand-primary-300:#a7be91; --brand-primary-200:#c5d4b6; --brand-primary-100:#dce5d3;
+  --brand-secondary-900:#3e4626; --brand-secondary-800:#5c6939; --brand-secondary-700:#7b8c4c;
+  --brand-secondary-600:#9aaf5f; --brand-secondary-500:#b9d272; --brand-secondary-400:#d0e1a1;
+  --brand-secondary-300:#dce8b8; --brand-secondary-200:#e8f0d0; --brand-secondary-100:#f1f6e3;
+  --brand-accent-700:#a16a03; --brand-accent-600:#ca8404; --brand-accent-500:#f29f05;
+  --brand-accent-300:#f8cf82; --brand-accent-100:#fceccd;
+}
+
+/* Core surfaces, typography and navigation */
+body,.mainArea,.loginPage { background-color:var(--cream); color:var(--ink); }
+.sideMenu,.phoneNav { background:var(--brand-primary-900); }
+.brand,.logo { color:#f1f6e3; }
+.brand>span:last-child>span { color:var(--brand-primary-200); }
+.brandSymbol { background:var(--brand-primary-300); color:var(--brand-primary-900); }
+.sideCaption { color:var(--brand-primary-300); }
+.navLink { color:var(--brand-primary-100); }
+.navLink span { color:var(--brand-primary-300); }
+.navLink:hover,.navLink.active { background:var(--brand-secondary-600); color:var(--brand-primary-900); }
+.navLink.active span { color:var(--brand-primary-900); }
+.sideBottom { border-top-color:var(--brand-primary-700); }
+.sideUser b { color:#fff; }
+.sideUser small { color:var(--brand-primary-200); }
+.phoneNav button { color:var(--brand-primary-100); }
+.phoneNav button.active span { background:var(--brand-primary-300); color:var(--brand-primary-900); }
+.topBar { border-bottom-color:var(--line); }
+.searchBox,.cropFind,.periodChip,.smallSelect { background:#fff; border-color:var(--line); color:var(--muted); }
+.iconBtn { background:#fff; border-color:var(--line); color:var(--brand-primary-800); }
+
+/* Figma primary action: sage green, with darker hover and pressed feedback */
+.mainBtn,.greenBtn { background:var(--brand-secondary-600); color:var(--brand-primary-900); }
+.mainBtn:hover,.greenBtn:hover { background:var(--brand-secondary-700); color:#fff; }
+.mainBtn:active,.greenBtn:active { background:var(--brand-secondary-800); color:#fff; transform:translateY(0); }
+.secondBtn { background:var(--brand-secondary-100); color:var(--brand-primary-800); }
+.secondBtn:hover { background:var(--brand-secondary-200); }
+.outlineBtn { border-color:var(--brand-primary-300); color:var(--brand-primary-800); }
+.outlineBtn:hover { background:var(--brand-secondary-100); }
+.textBtn { color:var(--brand-primary-600); }
+.textBtn:hover { color:var(--brand-primary-800); }
+button:focus-visible,input:focus-visible,select:focus-visible { outline-color:var(--brand-accent-300); }
+
+/* Cards, inputs, tabs, and information panels */
+.panel,.statCard,.cropTile,.benchPanel,.profileCard,.profileSummary,.settingCard,.modalBox { background:#fff; border-color:var(--line); }
+.userForm input,.userForm select,.profileForm input,.profileForm select,.harvestForm input,.harvestForm select { background:#fff; border-color:var(--line); color:var(--ink); }
+.userForm input:focus,.userForm select:focus,.profileForm input:focus,.profileForm select:focus { border-color:var(--brand-primary-400); }
+.userForm input::placeholder,.profileForm input::placeholder { color:#92998b; }
+.filterTabs { background:var(--brand-secondary-100); }
+.filterBtn { color:var(--brand-secondary-800); }
+.filterBtn.active { color:var(--brand-primary-900); background:#fff; }
+.farmEmpty,.farmNote,.yieldNote,.recommendStrip { background:#fbf3df; }
+.farmIcon,.noticeMark,.recommendIcon { background:var(--brand-accent-100); color:var(--brand-accent-700); }
+.farmEmpty .farmIcon,.farmNote .farmIcon { color:var(--brand-accent-700); }
+.brownBtn { background:var(--brand-accent-700); color:#fff; }
+.brownBtn:hover { background:#794f02; }
+.farmTabs { border-bottom-color:var(--line); }
+.farmTabs button { color:var(--muted); }
+.farmTabs button.active { border-bottom-color:var(--brand-primary-600); color:var(--brand-primary-800); }
+.benchPanel>div:not(:first-child) { border-left-color:var(--line); }
+.softTag { background:var(--brand-secondary-100); color:var(--brand-primary-600); }
+.chartBar,.legendDot,.yieldFill { background:var(--brand-primary-500); }
+.barGold { background:var(--brand-accent-500); }
+.barLight { background:var(--brand-primary-300); }
+.statIcon.gold { background:var(--brand-accent-100); color:var(--brand-accent-700); }
+.statIcon.green,.statIcon.lightgreen { background:var(--brand-secondary-100); color:var(--brand-primary-600); }
+
+/* Authentication CTA and link colours stay aligned with the Figma sage palette. */
+.loginBox .mainBtn { background:var(--brand-secondary-600); color:var(--brand-primary-900); }
+.loginBox .mainBtn:hover { background:var(--brand-secondary-500); color:var(--brand-primary-900); }
+.loginBox .mainBtn:active { background:var(--brand-secondary-700); }
+.loginBox .checkLabel input { accent-color:var(--brand-secondary-600); }
+
+/* Restore comfortable breathing room between intro copy, fields and CTAs. */
+.loginBox .introText { margin-bottom:18px !important; }
+.loginBox .userForm { row-gap:12px; }
+.loginBox .userForm .mainBtn { margin-top:4px; }
+.loginBox:has(#loginForm:not(.hide)) .introText,
+.loginBox:has(#signupForm:not(.hide)) .introText { margin-bottom:18px !important; }
+.loginBox:has(#forgotForm:not(.hide)) .introText,
+.loginBox:has(#resetForm:not(.hide)) .introText { margin-bottom:18px !important; }
+.loginBox:has(#forgotForm:not(.hide)) #forgotForm,
+.loginBox:has(#resetForm:not(.hide)) #resetForm { row-gap:13px; }
+.loginBox:has(#forgotForm:not(.hide)) #forgotForm .mainBtn { margin-top:5px; }
+@media(max-width:520px) {
+  .loginBox .introText { margin-bottom:17px !important; }
+  .loginBox .userForm { row-gap:11px; }
+  .loginBox .userForm .mainBtn { margin-top:4px; }
+  .loginBox:has(#forgotForm:not(.hide)) #forgotForm,
+  .loginBox:has(#resetForm:not(.hide)) #resetForm { row-gap:12px; }
+}
