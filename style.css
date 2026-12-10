@@ -1108,3 +1108,13 @@ button:focus-visible,input:focus-visible,select:focus-visible { outline-color:va
     margin-top:3px;
   }
 }
+
+
+/* Final requested refinements: logo wordmark and authentication form spacing only. */
+.loginBox .userForm { row-gap: 13px; }
+.loginBox .userForm label:not(.checkLabel) { gap: 8px; }
+.loginBox .userForm .formSwitch { margin-top: 3px; }
+@media (max-width: 520px) {
+  .loginBox .userForm { row-gap: 12px; }
+  .loginBox .userForm label:not(.checkLabel) { gap: 8px; }
+}
