@@ -565,10 +565,6 @@ function closeHarvestModal() {
 }
 const accountAddHarvest = document.getElementById('addHarvest');
 if (accountAddHarvest) accountAddHarvest.addEventListener('click', openHarvestModal);
-document.getElementById('marketAdd').addEventListener('click', function () {
-  showToast('This saves a harvest record. Live marketplace listings are not connected yet.');
-  openHarvestModal();
-});
 document.getElementById('farmAddHarvest').addEventListener('click', openHarvestModal);
 const firstHarvestButton = document.getElementById('firstHarvest');
 if (firstHarvestButton) firstHarvestButton.addEventListener('click', openHarvestModal);

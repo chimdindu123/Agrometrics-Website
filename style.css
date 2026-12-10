@@ -1160,3 +1160,49 @@ button:focus-visible,input:focus-visible,select:focus-visible { outline-color:va
   color: #fff;
   border-color: #28451c;
 }
+
+/* Authentication backdrop: use the supplied vegetable photograph across the full viewport. */
+.loginPage {
+  position: relative;
+  isolation: isolate;
+  background: #1c3212;
+}
+.loginPage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(17, 37, 10, .70), rgba(17, 37, 10, .70)),
+    url("assets/vegetables.png");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.loginPage > .bgPhoto { display: none !important; }
+.loginPage > .logo { z-index: 2; }
+.loginPage > .loginBox { z-index: 1; }
+
+/* Logout confirmation readability: green message and Cancel text on the light overlay. */
+.logoutConfirm p { color: #28451c; }
+.logoutConfirmActions button:first-child { color: #28451c; }
+
+
+/* Requested market/profile button refinements. */
+#editProfile {
+  background: var(--brand-secondary-600, #9caf60);
+  color: var(--brand-primary-900, #263d15);
+  border: 1px solid transparent;
+}
+#editProfile:hover {
+  background: var(--brand-secondary-700, #879b4e);
+}
+.marketBottom .smallLot .joinLot {
+  background: #fff !important;
+  color: var(--brand-primary-800, #345122) !important;
+  border: 1px solid #d7ddcf !important;
+}
+.marketBottom .smallLot .joinLot:hover {
+  background: #fff !important;
+}
