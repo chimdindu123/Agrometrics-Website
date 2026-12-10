@@ -565,7 +565,8 @@ function closeHarvestModal() {
 }
 const accountAddHarvest = document.getElementById('addHarvest');
 if (accountAddHarvest) accountAddHarvest.addEventListener('click', openHarvestModal);
-document.getElementById('farmAddHarvest').addEventListener('click', openHarvestModal);
+const farmAddHarvestButton = document.getElementById('farmAddHarvest');
+if (farmAddHarvestButton) farmAddHarvestButton.addEventListener('click', openHarvestModal);
 const firstHarvestButton = document.getElementById('firstHarvest');
 if (firstHarvestButton) firstHarvestButton.addEventListener('click', openHarvestModal);
 const farmRecordHarvest = document.getElementById('recordHarvest');
