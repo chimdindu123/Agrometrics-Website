@@ -401,8 +401,17 @@ document.getElementById('confirmLogout').addEventListener('click', signOut);
 document.getElementById('logoutAccount').addEventListener('click', openLogoutConfirmation);
 document.addEventListener('click', function (event) {
   const sideBottom = document.querySelector('.sideBottom');
-  if (!sideBottom.contains(event.target)) {
-    closeAccountMenu();
+  const logoutPrompt = document.getElementById('logoutConfirm');
+
+  // The profile's Sign out button lives outside the sidebar. Do not immediately
+  // dismiss the confirmation dialog on the same click that opens it.
+  if (!sideBottom.contains(event.target)) closeAccountMenu();
+
+  // Keep the confirmation visible while interacting with it, and close it only
+  // when the user clicks elsewhere (not on the Sign out trigger itself).
+  const clickedLogoutTrigger = event.target.closest('#logoutAccount, [data-account-action="logout"]');
+  if (logoutPrompt && !logoutPrompt.hidden &&
+      !logoutPrompt.contains(event.target) && !clickedLogoutTrigger) {
     closeLogoutConfirmation();
   }
 });
