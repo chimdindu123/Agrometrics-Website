@@ -1309,3 +1309,47 @@ button:focus-visible,input:focus-visible,select:focus-visible { outline-color:va
     height: 22px;
   }
 }
+
+
+/* My Farm: place the plain arrow inside the harvest card. */
+#farmPage .farmEmpty {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+}
+#farmPage .farmEmpty .listHarvestBtn {
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  color: #1c2a12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: none;
+}
+#farmPage .farmEmpty .listHarvestBtn:hover,
+#farmPage .farmEmpty .listHarvestBtn:focus-visible {
+  background: transparent !important;
+  color: #486b2c;
+  transform: none;
+}
+#farmPage .farmEmpty .listHarvestBtn .uiIcon {
+  width: 29px;
+  height: 29px;
+}
+@media (max-width: 820px) {
+  #farmPage .farmEmpty {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+  }
+  #farmPage .farmEmpty .listHarvestBtn {
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    padding: 6px;
+    border-radius: 0;
+  }
+}
