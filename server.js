@@ -296,6 +296,22 @@ async function handleApi(req, res, url) {
     return send(res, 200, { message: 'Your new email address has been verified successfully.' });
   }
 
+  if (route === '/api/auth/reset/resend' && req.method === 'POST') {
+    if (tooManyAttempts(req, res)) return;
+    const body = await readBody(req);
+    const email = cleanText(body.email, 160).toLowerCase();
+    const users = readJson(USERS_FILE, []);
+    const user = users.find(item => item.email === email);
+    if (!user) return send(res, 200, { message: 'If that account exists, a new reset code has been created.' });
+    user.resetCode = makeCode();
+    user.resetExpires = Date.now() + 15 * 60 * 1000;
+    saveJson(USERS_FILE, users);
+    console.log('AgroMetrics password reset code for ' + email + ': ' + user.resetCode);
+    const response = { message: 'A new password reset code has been created.' };
+    if (process.env.DEMO_MODE === 'true' || process.env.NODE_ENV !== 'production') response.demoCode = user.resetCode;
+    return send(res, 200, response);
+  }
+
   if (route === '/api/auth/reset' && req.method === 'POST') {
     if (tooManyAttempts(req, res)) return;
     const body = await readBody(req);

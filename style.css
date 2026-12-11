@@ -1251,3 +1251,22 @@ button:focus-visible,input:focus-visible,select:focus-visible { outline-color:va
 /* Recovery screen spacing requested: separate email field and Send link button. */
 #forgotForm label { margin-bottom: 8px; }
 #forgotForm .mainBtn { margin-top: 12px !important; }
+
+
+/* Requested My Farm and profile button refinements */
+#farmPage .listHarvestBtn {
+  transform: translateY(5px);
+}
+#farmPage .listHarvestBtn:hover {
+  transform: translateY(4px);
+}
+#editProfile {
+  background: #9eb45f !important;
+  color: #1c2a12 !important;
+  border: 1px solid transparent !important;
+}
+#editProfile:hover,
+#editProfile:focus-visible {
+  background: #a9bf6a !important;
+  color: #1c2a12 !important;
+}

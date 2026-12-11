@@ -15,6 +15,8 @@ const authScreen = document.getElementById('loginPage');
 const app = document.getElementById('app');
 const authMessage = document.getElementById('messageText');
 let pendingEmail = '';
+let pendingResetPassword = '';
+let pendingResetDemoCode = '';
 
 let verificationPurpose = 'signup';
 let currentUser = null;
@@ -257,12 +259,15 @@ document.getElementById('verifyForm').addEventListener('submit', async function 
     return;
   }
   try {
-    if (verificationPurpose === 'replacement') {
-      const result = await apiRequest('/api/auth/recover-email/verify', 'POST', {
+    if (verificationPurpose === 'reset') {
+      const result = await apiRequest('/api/auth/reset', 'POST', {
         email: pendingEmail,
-        code: document.getElementById('codeValue').value.trim()
+        code: document.getElementById('codeValue').value.trim(),
+        password: pendingResetPassword
       });
       clearInterval(resendInterval);
+      pendingResetPassword = '';
+      pendingResetDemoCode = '';
       showAuthForm('login');
       document.getElementById('logEmail').value = pendingEmail;
       showAuthMessage(result.message, false);
@@ -286,7 +291,9 @@ document.getElementById('resendCode').addEventListener('click', async function (
   try {
     const result = verificationPurpose === 'replacement'
       ? await apiRequest('/api/auth/recover-email/resend', 'POST', { email: pendingEmail })
-      : await apiRequest('/api/auth/resend', 'POST', { email: pendingEmail });
+      : verificationPurpose === 'reset'
+        ? await apiRequest('/api/auth/reset/resend', 'POST', { email: pendingEmail })
+        : await apiRequest('/api/auth/resend', 'POST', { email: pendingEmail });
     if (result.demoCode) {
       const demoCode = document.getElementById('testCode');
       demoCode.textContent = 'Demo verification code: ' + result.demoCode;
@@ -326,16 +333,13 @@ document.getElementById('loginForm').addEventListener('submit', async function (
 document.getElementById('forgotForm').addEventListener('submit', async function (event) {
   event.preventDefault();
   try {
-    const email = document.getElementById('forgotMail').value;
+    const email = document.getElementById('forgotMail').value.trim();
     const result = await apiRequest('/api/auth/forgot', 'POST', { email: email });
     pendingEmail = email;
+    pendingResetPassword = '';
+    pendingResetDemoCode = result.demoCode || '';
     showAuthForm('reset');
-    if (result.demoCode) {
-      document.getElementById('newCode').value = result.demoCode;
-      showAuthMessage(result.message + ' Demo reset code: ' + result.demoCode, false);
-    } else {
-      showAuthMessage(result.message, false);
-    }
+    showAuthMessage('Enter your new password, then verify your email with the code sent to you.', false);
   } catch (error) {
     showAuthMessage(error.message, true);
   }
@@ -345,22 +349,8 @@ document.getElementById('forgotEmailForm').addEventListener('submit', async func
   event.preventDefault();
   const email = document.getElementById('replacementEmail').value.trim();
   try {
-    const result = await apiRequest('/api/auth/recover-email', 'POST', { email: email });
-    pendingEmail = email;
-    verificationPurpose = 'replacement';
-    document.getElementById('codeEmail').textContent = maskEmail(email);
-    document.getElementById('codeValue').value = '';
-    document.querySelectorAll('.codeBox').forEach(function (digit) { digit.value = ''; });
-    const demoCode = document.getElementById('testCode');
-    if (result.demoCode) {
-      demoCode.textContent = 'Demo verification code: ' + result.demoCode;
-      demoCode.classList.remove('hide');
-    } else {
-      demoCode.classList.add('hide');
-    }
-    showAuthForm('verify');
-    startResendCountdown(300);
-    showAuthMessage(result.message, false);
+    await apiRequest('/api/auth/recover-email', 'POST', { email: email });
+    showAuthMessage('Your new email address has been submitted.', false);
   } catch (error) {
     showAuthMessage(error.message, true);
   }
@@ -372,18 +362,21 @@ document.getElementById('resetForm').addEventListener('submit', async function (
     showAuthMessage('Your new passwords do not match.', true);
     return;
   }
-  try {
-    const result = await apiRequest('/api/auth/reset', 'POST', {
-      email: pendingEmail,
-      code: document.getElementById('newCode').value.trim(),
-      password: document.getElementById('newPass').value
-    });
-    showAuthForm('login');
-    document.getElementById('logEmail').value = pendingEmail;
-    showAuthMessage(result.message, false);
-  } catch (error) {
-    showAuthMessage(error.message, true);
+  pendingResetPassword = document.getElementById('newPass').value;
+  verificationPurpose = 'reset';
+  document.getElementById('codeEmail').textContent = maskEmail(pendingEmail);
+  document.getElementById('codeValue').value = '';
+  document.querySelectorAll('.codeBox').forEach(function (digit) { digit.value = ''; });
+  const demoCode = document.getElementById('testCode');
+  if (pendingResetDemoCode) {
+    demoCode.textContent = 'Demo verification code: ' + pendingResetDemoCode;
+    demoCode.classList.remove('hide');
+  } else {
+    demoCode.classList.add('hide');
   }
+  showAuthForm('verify');
+  startResendCountdown(300);
+  showAuthMessage('Enter the five-digit code to confirm your password change.', false);
 });
 
 function closeAccountMenu() {
