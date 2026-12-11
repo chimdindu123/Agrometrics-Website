@@ -1211,3 +1211,39 @@ button:focus-visible,input:focus-visible,select:focus-visible { outline-color:va
 /* Profile Edit details button: match the site's primary green button treatment. */
 #editProfile { background: var(--green) !important; color: #fff !important; border: 1px solid transparent; }
 #editProfile:hover, #editProfile:focus-visible { background: var(--green2) !important; color: #fff !important; }
+
+
+/* My Farm harvest listing button */
+#farmPage .farmTitleRow{flex-direction:row;align-items:center;gap:20px}
+#farmPage .farmTitleRow>div{min-width:0}
+#farmPage .listHarvestBtn{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-shrink:0;min-width:230px;min-height:72px;padding:18px 24px 18px 28px;border:0;border-radius:25px;background:#9eb45f;color:#1c2a12;font:800 18px Manrope, sans-serif;cursor:pointer;transition:transform .16s ease,background .16s ease}
+#farmPage .listHarvestBtn:hover{background:#a9bf6a;transform:translateY(-1px)}
+#farmPage .listHarvestBtn .uiIcon{width:25px;height:25px;flex-shrink:0}
+@media(max-width:820px){#farmPage .farmTitleRow{flex-direction:row;align-items:center;gap:12px}#farmPage .listHarvestBtn{min-width:142px;min-height:44px;padding:11px 13px 11px 16px;border-radius:14px;gap:10px;font-size:11px}#farmPage .listHarvestBtn .uiIcon{width:18px;height:18px}}
+@media(max-width:420px){#farmPage .farmTitleRow{align-items:flex-start}#farmPage .farmTitleRow>div{flex:1}#farmPage .listHarvestBtn{min-width:118px;padding:10px 10px 10px 12px;font-size:10px}}
+
+
+/* Account recovery pages: keep clear space between the email/password field and its action button. */
+.loginBox #forgotForm > .mainBtn,
+.loginBox #resetForm > .mainBtn {
+  margin-top: 10px;
+}
+
+
+/* Forgot-email replacement step: styling limited to this recovery screen. */
+.loginBox:has(#forgotEmailForm:not(.hide)) { max-width:340px; padding:17px 24px 15px; }
+.loginBox:has(#forgotEmailForm:not(.hide)) .mailPic { width:25px; height:25px; margin:0 auto 9px; border:1px solid rgba(244,247,224,.8); background:rgba(222,235,191,.16); color:#eaf0d9; box-shadow:0 0 0 3px rgba(234,241,211,.07); }
+.loginBox:has(#forgotEmailForm:not(.hide)) .mailPic .uiIcon { width:13px; height:13px; }
+.loginBox:has(#forgotEmailForm:not(.hide)) h1 { font-size:16px; margin-bottom:3px; }
+.loginBox:has(#forgotEmailForm:not(.hide)) .introText { font-size:10px; margin:0 0 12px; }
+.loginBox:has(#forgotEmailForm:not(.hide)) #forgotEmailForm { gap:10px; }
+.loginBox:has(#forgotEmailForm:not(.hide)) #forgotEmailForm label { gap:5px; }
+.loginBox:has(#forgotEmailForm:not(.hide)) #forgotEmailForm input { min-height:40px; }
+.loginBox:has(#forgotEmailForm:not(.hide)) #forgotEmailForm .recoveryNote { margin:0; font-size:11px; line-height:1.5; text-align:center; color:#f0efdf; }
+.loginPage:has(#forgotEmailForm:not(.hide)) .loginBox { background:rgba(62,75,39,.72); border-color:rgba(240,243,218,.75); }
+.loginPage:has(#forgotEmailForm:not(.hide)) .loginBox h1,
+.loginPage:has(#forgotEmailForm:not(.hide)) .loginBox .introText,
+.loginPage:has(#forgotEmailForm:not(.hide)) .loginBox .userForm label { color:#e9ebd7; }
+.loginPage:has(#forgotEmailForm:not(.hide)) .loginBox .userForm input { background:#fff; color:#27301f; }
+.loginPage:has(#forgotEmailForm:not(.hide)) .loginBox .mainBtn { background:#b5ca78; color:#182a0f; }
+@media (min-width:521px) { .loginBox:has(#forgotEmailForm:not(.hide)) { max-width:480px; padding:30px 38px 24px; } }

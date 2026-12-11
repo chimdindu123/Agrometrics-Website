@@ -15,6 +15,8 @@ const authScreen = document.getElementById('loginPage');
 const app = document.getElementById('app');
 const authMessage = document.getElementById('messageText');
 let pendingEmail = '';
+let pendingRecoveryPhone = '';
+let verificationPurpose = 'signup';
 let currentUser = null;
 let toastTimer;
 let resendInterval = null;
@@ -28,9 +30,11 @@ function maskEmail(email) {
 
 function startResendCountdown(seconds) {
   const button = document.getElementById('resendCode');
-  const timer = document.getElementById('resendTimer');
-  if (!button || !timer) return;
+  if (!button) return;
   clearInterval(resendInterval);
+  button.innerHTML = 'Resend code in <strong id="resendTimer">05:00</strong>';
+  const timer = document.getElementById('resendTimer');
+  if (!timer) return;
   let remaining = seconds || 300;
   button.disabled = true;
   const tick = function () {
@@ -89,7 +93,8 @@ function showAuthForm(formName) {
     login: ['WELCOME BACK', 'Welcome back!', 'Let’s get you right back where you left off'],
     verify: ['EMAIL VERIFICATION', 'Verify your email', 'We have sent code to your email'],
     forgot: ['ACCOUNT RECOVERY', 'Need help with your account?', 'Enter the email address associated with your account and we will send you a link to reset your password.'],
-    reset: ['RESET PASSWORD', 'Create a new password', 'Let’s create a new and secure password. Use a minimum of 6 characters, with a mix of letters and numbers.']
+    reset: ['RESET PASSWORD', 'Create a new password', 'Let’s create a new and secure password. Use a minimum of 6 characters, with a mix of letters and numbers.'],
+    forgotEmail: ['EMAIL RECOVERY', 'Forgot your email?', 'Enter the phone number linked to your account and the new email address you want to use.']
   };
   const title = titles[formName] || titles.signup;
   document.getElementById('stepText').textContent = title[0];
@@ -178,7 +183,7 @@ document.querySelectorAll('[data-auth]').forEach(function (button) {
     showAuthForm(button.dataset.auth);
   });
 });
-document.getElementById('mailHelp').addEventListener('click', function () { showAuthMessage('Please use the email address you registered with. Contact your project support team if you no longer have access to it.', true); });
+document.getElementById('mailHelp').addEventListener('click', function () { showAuthForm('forgotEmail'); });
 document.querySelectorAll('[data-provider]').forEach(function (button) {
   button.addEventListener('click', function () {
     showAuthMessage(button.dataset.provider + ' sign-in is shown in the design, but provider authentication has not been configured for this project. Use email and password for now.', true);
@@ -196,7 +201,7 @@ codeDigits.forEach(function (digit, index) {
     if (event.key === 'Backspace' && !this.value && index > 0) codeDigits[index - 1].focus();
   });
   digit.addEventListener('paste', function (event) {
-    const pasted = (event.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 5);
+    const pasted = (event.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
     if (!pasted) return;
     event.preventDefault();
     codeDigits.forEach(function (box, boxIndex) { box.value = pasted[boxIndex] || ''; });
@@ -225,6 +230,7 @@ document.getElementById('signupForm').addEventListener('submit', async function 
     });
 
     pendingEmail = result.email;
+    verificationPurpose = 'signup';
     document.getElementById('codeEmail').textContent = maskEmail(pendingEmail);
     document.getElementById('codeValue').value = '';
     document.querySelectorAll('.codeBox').forEach(function (digit) { digit.value = ''; });
@@ -246,11 +252,24 @@ document.getElementById('signupForm').addEventListener('submit', async function 
 
 document.getElementById('verifyForm').addEventListener('submit', async function (event) {
   event.preventDefault();
-  if (document.getElementById('codeValue').value.trim().length !== 5) {
-    showAuthMessage('Enter all five digits of your verification code.', true);
+  if (document.getElementById('codeValue').value.trim().length !== 6) {
+    showAuthMessage('Enter all six digits of your verification code.', true);
     return;
   }
   try {
+    if (verificationPurpose === 'replacement') {
+      const result = await apiRequest('/api/auth/recover-email/verify', 'POST', {
+        phone: pendingRecoveryPhone,
+        email: pendingEmail,
+        code: document.getElementById('codeValue').value.trim()
+      });
+      clearInterval(resendInterval);
+      showAuthForm('login');
+      document.getElementById('logEmail').value = pendingEmail;
+      showAuthMessage(result.message + ' You can now sign in with your new email address.', false);
+      verificationPurpose = 'signup';
+      return;
+    }
     const result = await apiRequest('/api/auth/verify', 'POST', {
       email: pendingEmail,
       code: document.getElementById('codeValue').value.trim()
@@ -266,7 +285,9 @@ document.getElementById('resendCode').addEventListener('click', async function (
   const button = this;
   button.disabled = true;
   try {
-    const result = await apiRequest('/api/auth/resend', 'POST', { email: pendingEmail });
+    const result = verificationPurpose === 'replacement'
+      ? await apiRequest('/api/auth/recover-email/resend', 'POST', { phone: pendingRecoveryPhone, email: pendingEmail })
+      : await apiRequest('/api/auth/resend', 'POST', { email: pendingEmail });
     if (result.demoCode) {
       const demoCode = document.getElementById('testCode');
       demoCode.textContent = 'Demo verification code: ' + result.demoCode;
@@ -316,6 +337,33 @@ document.getElementById('forgotForm').addEventListener('submit', async function 
     } else {
       showAuthMessage(result.message, false);
     }
+  } catch (error) {
+    showAuthMessage(error.message, true);
+  }
+});
+
+document.getElementById('forgotEmailForm').addEventListener('submit', async function (event) {
+  event.preventDefault();
+  const phone = document.getElementById('recoveryPhone').value.trim();
+  const email = document.getElementById('replacementEmail').value.trim();
+  try {
+    const result = await apiRequest('/api/auth/recover-email', 'POST', { phone: phone, email: email });
+    pendingRecoveryPhone = phone;
+    pendingEmail = email;
+    verificationPurpose = 'replacement';
+    document.getElementById('codeEmail').textContent = maskEmail(email);
+    document.getElementById('codeValue').value = '';
+    document.querySelectorAll('.codeBox').forEach(function (digit) { digit.value = ''; });
+    const demoCode = document.getElementById('testCode');
+    if (result.demoCode) {
+      demoCode.textContent = 'Demo verification code: ' + result.demoCode;
+      demoCode.classList.remove('hide');
+    } else {
+      demoCode.classList.add('hide');
+    }
+    showAuthForm('verify');
+    startResendCountdown(300);
+    showAuthMessage(result.message, false);
   } catch (error) {
     showAuthMessage(error.message, true);
   }
