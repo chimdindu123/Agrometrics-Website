@@ -1247,3 +1247,7 @@ button:focus-visible,input:focus-visible,select:focus-visible { outline-color:va
 .loginPage:has(#forgotEmailForm:not(.hide)) .loginBox .userForm input { background:#fff; color:#27301f; }
 .loginPage:has(#forgotEmailForm:not(.hide)) .loginBox .mainBtn { background:#b5ca78; color:#182a0f; }
 @media (min-width:521px) { .loginBox:has(#forgotEmailForm:not(.hide)) { max-width:480px; padding:30px 38px 24px; } }
+
+/* Recovery screen spacing requested: separate email field and Send link button. */
+#forgotForm label { margin-bottom: 8px; }
+#forgotForm .mainBtn { margin-top: 12px !important; }

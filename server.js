@@ -9,6 +9,7 @@ const ROOT = __dirname;
 const DATA = path.join(ROOT, 'data');
 const USERS_FILE = path.join(DATA, 'users.json');
 const HARVEST_FILE = path.join(DATA, 'harvests.json');
+const RECOVERY_FILE = path.join(DATA, 'email-recovery.json');
 const PORT = process.env.PORT || 3000;
 const sessions = new Map();
 const authAttempts = new Map();
@@ -16,6 +17,7 @@ const authAttempts = new Map();
 if (!fs.existsSync(DATA)) fs.mkdirSync(DATA, { recursive: true });
 if (!fs.existsSync(USERS_FILE)) fs.writeFileSync(USERS_FILE, '[]');
 if (!fs.existsSync(HARVEST_FILE)) fs.writeFileSync(HARVEST_FILE, '{}');
+if (!fs.existsSync(RECOVERY_FILE)) fs.writeFileSync(RECOVERY_FILE, '{}');
 
 function readJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
@@ -106,7 +108,7 @@ function startSession(res, user) {
   setSessionCookie(res, token);
 }
 function makeCode() {
-  return String(crypto.randomInt(100000, 1000000));
+  return String(crypto.randomInt(10000, 100000));
 }
 
 const dashboardData = {
@@ -175,7 +177,7 @@ async function handleApi(req, res, url) {
     if (tooManyAttempts(req, res)) return;
     const body = await readBody(req);
     const email = cleanText(body.email, 160).toLowerCase();
-    const code = cleanText(body.code, 6);
+    const code = cleanText(body.code, 5);
     const users = readJson(USERS_FILE, []);
     const user = users.find(item => item.email === email);
     if (!user || !user.verificationCode || user.verificationCode !== code || user.verificationExpires < Date.now()) {
@@ -251,65 +253,54 @@ async function handleApi(req, res, url) {
   if (route === '/api/auth/recover-email' && req.method === 'POST') {
     if (tooManyAttempts(req, res)) return;
     const body = await readBody(req);
-    const phone = normalizePhone(body.phone);
     const email = cleanText(body.email, 160).toLowerCase();
-    if (!phone || !validEmail(email)) return send(res, 400, { message: 'Enter your registered phone number and a valid new email address.' });
+    if (!validEmail(email)) return send(res, 400, { message: 'Enter a valid new email address.' });
     const users = readJson(USERS_FILE, []);
     if (users.some(item => item.email === email)) return send(res, 409, { message: 'That email address is already linked to an AgroMetrics account.' });
-    const user = users.find(item => normalizePhone(item.phone) === phone);
-    if (!user) return send(res, 404, { message: 'We could not find an account with that phone number. Check the number saved on your profile.' });
-    user.replacementEmail = email;
-    user.replacementCode = makeCode();
-    user.replacementExpires = Date.now() + 5 * 60 * 1000;
-    saveJson(USERS_FILE, users);
-    console.log('AgroMetrics replacement email verification code for ' + email + ': ' + user.replacementCode);
+    const recovery = readJson(RECOVERY_FILE, {});
+    recovery[email] = { code: makeCode(), expires: Date.now() + 5 * 60 * 1000 };
+    saveJson(RECOVERY_FILE, recovery);
+    console.log('AgroMetrics replacement email verification code for ' + email + ': ' + recovery[email].code);
     const response = { message: 'A verification code has been created for your new email address.' };
-    if (process.env.DEMO_MODE === 'true' || process.env.NODE_ENV !== 'production') response.demoCode = user.replacementCode;
+    if (process.env.DEMO_MODE === 'true' || process.env.NODE_ENV !== 'production') response.demoCode = recovery[email].code;
     return send(res, 200, response);
   }
 
   if (route === '/api/auth/recover-email/resend' && req.method === 'POST') {
     if (tooManyAttempts(req, res)) return;
     const body = await readBody(req);
-    const phone = normalizePhone(body.phone);
     const email = cleanText(body.email, 160).toLowerCase();
-    const users = readJson(USERS_FILE, []);
-    const user = users.find(item => normalizePhone(item.phone) === phone && item.replacementEmail === email);
-    if (!user) return send(res, 404, { message: 'Please restart email recovery and try again.' });
-    user.replacementCode = makeCode();
-    user.replacementExpires = Date.now() + 5 * 60 * 1000;
-    saveJson(USERS_FILE, users);
-    console.log('AgroMetrics replacement email verification code for ' + email + ': ' + user.replacementCode);
+    if (!validEmail(email)) return send(res, 400, { message: 'Enter a valid email address.' });
+    const recovery = readJson(RECOVERY_FILE, {});
+    if (!recovery[email]) return send(res, 404, { message: 'Please restart email recovery and try again.' });
+    recovery[email] = { code: makeCode(), expires: Date.now() + 5 * 60 * 1000 };
+    saveJson(RECOVERY_FILE, recovery);
+    console.log('AgroMetrics replacement email verification code for ' + email + ': ' + recovery[email].code);
     const response = { message: 'A new verification code has been created.' };
-    if (process.env.DEMO_MODE === 'true' || process.env.NODE_ENV !== 'production') response.demoCode = user.replacementCode;
+    if (process.env.DEMO_MODE === 'true' || process.env.NODE_ENV !== 'production') response.demoCode = recovery[email].code;
     return send(res, 200, response);
   }
 
   if (route === '/api/auth/recover-email/verify' && req.method === 'POST') {
     if (tooManyAttempts(req, res)) return;
     const body = await readBody(req);
-    const phone = normalizePhone(body.phone);
     const email = cleanText(body.email, 160).toLowerCase();
-    const code = cleanText(body.code, 6);
-    const users = readJson(USERS_FILE, []);
-    const user = users.find(item => normalizePhone(item.phone) === phone && item.replacementEmail === email);
-    if (!user || !user.replacementCode || user.replacementCode !== code || user.replacementExpires < Date.now()) {
+    const code = cleanText(body.code, 5);
+    const recovery = readJson(RECOVERY_FILE, {});
+    const pending = recovery[email];
+    if (!pending || pending.code !== code || pending.expires < Date.now()) {
       return send(res, 400, { message: 'That verification code is incorrect or has expired. Request a new code and try again.' });
     }
-    user.email = email;
-    user.verified = true;
-    delete user.replacementEmail;
-    delete user.replacementCode;
-    delete user.replacementExpires;
-    saveJson(USERS_FILE, users);
-    return send(res, 200, { message: 'Your account email has been updated successfully.' });
+    delete recovery[email];
+    saveJson(RECOVERY_FILE, recovery);
+    return send(res, 200, { message: 'Your new email address has been verified successfully.' });
   }
 
   if (route === '/api/auth/reset' && req.method === 'POST') {
     if (tooManyAttempts(req, res)) return;
     const body = await readBody(req);
     const email = cleanText(body.email, 160).toLowerCase();
-    const code = cleanText(body.code, 6);
+    const code = cleanText(body.code, 5);
     const password = String(body.password || '');
     if (password.length < 6) return send(res, 400, { message: 'New password must be at least 6 characters.' });
     const users = readJson(USERS_FILE, []);
