@@ -1270,3 +1270,42 @@ button:focus-visible,input:focus-visible,select:focus-visible { outline-color:va
   background: #a9bf6a !important;
   color: #1c2a12 !important;
 }
+
+
+/* My Farm: arrow-only harvest action, matching the supplied reference */
+#farmPage .listHarvestBtn {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  min-height: 72px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  background: #9eb45f;
+  color: #1c2a12;
+  transform: translateY(5px);
+}
+#farmPage .listHarvestBtn:hover {
+  background: #a9bf6a;
+  transform: translateY(4px);
+}
+#farmPage .listHarvestBtn .uiIcon {
+  width: 29px;
+  height: 29px;
+}
+@media (max-width: 820px) {
+  #farmPage .listHarvestBtn {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    min-height: 48px;
+    padding: 0;
+    border-radius: 15px;
+  }
+  #farmPage .listHarvestBtn .uiIcon {
+    width: 22px;
+    height: 22px;
+  }
+}
